@@ -32,6 +32,21 @@
 </div>
 </div>
 <section class="section">
+  <details class="timing-comparison"><summary>Observed timing comparison</summary>
+  <p class="note">Direct-child intervals for each entry span, from the same retained snapshot as this comparison. Overlapping calls are counted once in coverage. These are two examples, not a performance distribution or proof of a cause. Unattributed wall time is not CPU or self time.</p>
+  <div class="comparison-operations"><div class="table-wrap" role="region" aria-label="Observed timing comparison" tabindex="0">
+  <table class="operation-comparison" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col">Measure</th><th scope="col">Trace with evidence</th><th scope="col">Successful trace</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">Observed scope</th><td role="cell"><span class="usage-label" aria-hidden="true">Trace with evidence</span>{{with .SourceTiming.Unavailable}}{{.}}{{else}}{{.SourceTiming.DirectChildren}} direct children in the retained span set{{end}}</td><td role="cell"><span class="usage-label" aria-hidden="true">Successful trace</span>{{with .BaselineTiming.Unavailable}}{{.}}{{else}}{{.BaselineTiming.DirectChildren}} direct children in the retained span set{{end}}</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Covered by direct children</th><td role="cell"><span class="usage-label" aria-hidden="true">Trace with evidence</span>{{duration .SourceTiming.ChildCoveredNS}}</td><td role="cell"><span class="usage-label" aria-hidden="true">Successful trace</span>{{duration .BaselineTiming.ChildCoveredNS}}</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Child overlap</th><td role="cell"><span class="usage-label" aria-hidden="true">Trace with evidence</span>{{duration .SourceTiming.ChildOverlapNS}}</td><td role="cell"><span class="usage-label" aria-hidden="true">Successful trace</span>{{duration .BaselineTiming.ChildOverlapNS}}</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Unattributed wall time</th><td role="cell"><span class="usage-label" aria-hidden="true">Trace with evidence</span>{{duration .SourceTiming.UnaccountedNS}}</td><td role="cell"><span class="usage-label" aria-hidden="true">Successful trace</span>{{duration .BaselineTiming.UnaccountedNS}}</td></tr>
+    </tbody>
+  </table></div></div>
+  </details>
+</section>
+<section class="section">
   <h2>Span operation differences</h2>
   <p class="note">{{if .Manual}}You selected this retained HTTP 2xx trace without failure evidence.{{else}}The baseline is the latest retained HTTP 2xx trace without failure evidence.{{end}} It matches the entry operation, service, application, namespace and environment. Timing differences between two examples do not establish a regression or a cause.</p>
   <p class="note">Repeated calls to the same operation are grouped by service identity and span kind. Total span durations are inclusive and may overlap; they are not request duration or proof of a cause.</p>

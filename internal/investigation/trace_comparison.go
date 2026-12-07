@@ -2,6 +2,7 @@ package investigation
 
 import (
 	"errors"
+
 	"github.com/YunusEmreAlps/geko/internal/telemetry"
 )
 
@@ -18,6 +19,10 @@ type ComparisonSpan struct {
 	Namespace, Environment string
 	Kind                   telemetry.SpanKind
 	HasEvidence            bool
+	// Positions support same-snapshot timing without exporting new wire fields.
+	ParentID       string `json:"-"`
+	StartNS, EndNS int64  `json:"-"`
+	PositionKnown  bool   `json:"-"`
 }
 
 type TraceComparison struct {

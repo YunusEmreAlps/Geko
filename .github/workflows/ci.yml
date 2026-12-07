@@ -42,6 +42,11 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Test release smoke validation
+        run: python scripts/test-release-smoke.py
       - name: Build release archives without publishing
         uses: goreleaser/goreleaser-action@v7
         with:
@@ -68,6 +73,12 @@ jobs:
           tar -xzf "${archive[0]}" -C "$unpacked"
           reported=$("$unpacked/geko" version)
           [[ "$reported" == "Geko $version (linux/amd64, "* ]]
+          python ../scripts/release-smoke.py "$unpacked/geko" --version "$version" --output release-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snapshot-release-smoke
+          path: dist/release-smoke.json
 
   browser:
     runs-on: ubuntu-latest

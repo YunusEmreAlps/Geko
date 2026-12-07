@@ -129,7 +129,7 @@ func (s *Store) traceComparison(ctx context.Context, id telemetry.TraceID, selec
 func comparisonSpans(ctx context.Context, tx *sql.Tx, id telemetry.TraceID) ([]investigation.ComparisonSpan, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT s.span_id,s.service_name,s.name,s.http_status,s.start_ns,s.end_ns,`+evidenceApplication+`,
  s.service_namespace,`+spanEnvironment("s")+`,s.kind,
- EXISTS(SELECT 1 FROM span_evidence e WHERE e.trace_id=s.trace_id AND e.span_id=s.span_id)
+ EXISTS(SELECT 1 FROM span_evidence e WHERE e.trace_id=s.trace_id AND e.span_id=s.span_id),s.parent_span_id
  FROM spans s LEFT JOIN trace_applications ta ON ta.trace_id=s.trace_id
  LEFT JOIN service_applications sa ON sa.service_name=s.service_name
  WHERE s.trace_id=? ORDER BY s.start_ns,s.span_id LIMIT ?`, id[:], investigation.MapSpanLimit)
@@ -141,11 +141,15 @@ func comparisonSpans(ctx context.Context, tx *sql.Tx, id telemetry.TraceID) ([]i
 	for rows.Next() {
 		var summary spanSummaryRow
 		var span investigation.ComparisonSpan
-		fields := append(summary.fields(), &span.Namespace, &span.Environment, &span.Kind, &span.HasEvidence)
+		var parent []byte
+		fields := append(summary.fields(), &span.Namespace, &span.Environment, &span.Kind, &span.HasEvidence, &parent)
 		if err := rows.Scan(fields...); err != nil {
 			return nil, err
 		}
 		span.SpanSummary = *summary.summary()
+		span.ParentID = hex.EncodeToString(parent)
+		span.StartNS, span.EndNS = summary.start.Int64, summary.end.Int64
+		span.PositionKnown = summary.start.Valid && summary.end.Valid
 		spans = append(spans, span)
 	}
 	return spans, rows.Err()

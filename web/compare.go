@@ -85,6 +85,7 @@ func (d *dashboard) compareTrace(w http.ResponseWriter, r *http.Request) {
 			OperationCount                                           int
 			CanSelect, Manual                                        bool
 			Selection, SelectionError, Path, ReturnURL, AutomaticURL string
+			SourceTiming, BaselineTiming                             investigation.SpanTiming
 		}{Source: source, Baseline: baseline, CanSelect: canSelect, Manual: manual, Selection: selection, SelectionError: selectionError, Path: "/traces/" + source.TraceID + "/compare"}
 		back := params.Get("return")
 		if back != "" {
@@ -95,6 +96,8 @@ func (d *dashboard) compareTrace(w http.ResponseWriter, r *http.Request) {
 		view.SourceURL = withReturn(evidenceLink(source), back)
 		view.Truncated, view.SpanLimit = compared.Truncated, investigation.MapSpanLimit
 		if baseline != nil {
+			view.SourceTiming = comparisonTiming(source, compared.SourceSpans)
+			view.BaselineTiming = comparisonTiming(*baseline, compared.BaselineSpans)
 			view.BaselineURL = withReturn(evidenceLink(*baseline), back)
 			view.Operations = comparisonRows(compared.SourceSpans, compared.BaselineSpans)
 			view.OperationCount = len(view.Operations)
@@ -123,4 +126,12 @@ func (d *dashboard) compareTrace(w http.ResponseWriter, r *http.Request) {
 		}
 		d.render(w, r, status, "compare", "Compare traces", view)
 	})
+}
+
+func comparisonTiming(summary investigation.TraceSummary, spans []investigation.ComparisonSpan) investigation.SpanTiming {
+	count := -1
+	if summary.Window != nil {
+		count = summary.Window.SpanCount
+	}
+	return investigation.AnalyzeComparisonTiming(summary.EntrySpan, spans, count)
 }

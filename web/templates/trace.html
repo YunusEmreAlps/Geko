@@ -76,6 +76,23 @@
     {{with .Selected.StatusDescription}}<div><dt>Status description</dt><dd class="prewrap">{{.}}</dd></div>{{end}}
   </dl>
   </details>
+  <details class="span-timing"><summary>Observed timing</summary>
+    <p class="muted">Recorded direct-child intervals only. This is not CPU time or a causal critical path. Sampling, missing spans and later arrivals can change the observed coverage.</p>
+    {{with .Timing.Unavailable}}<p class="muted" role="note">{{.}}</p>{{end}}
+    {{if .Timing.MissingParent}}<p class="muted">An ancestor is unavailable in this retained span set.</p>{{end}}
+    <dl class="properties">
+      <div><dt>Selected span duration</dt><dd>{{duration .Timing.DurationNS}}</dd></div>
+      <div><dt>Direct children observed</dt><dd>{{.Timing.DirectChildren}}{{if .Timing.Truncated}} in the loaded subset{{end}}</dd></div>
+      {{if .Timing.ChildCoveredNS}}
+      <div><dt>Covered by direct children</dt><dd>{{duration .Timing.ChildCoveredNS}}</dd></div>
+      <div><dt>Child overlap</dt><dd>{{duration .Timing.ChildOverlapNS}}<span class="subtle">Time with two or more direct children active; already included in coverage.</span></dd></div>
+      <div><dt>Without observed child coverage</dt><dd>{{duration .Timing.UnaccountedNS}}<span class="subtle">Unattributed wall time, not self time or proven application processing.</span></dd></div>
+      {{end}}
+    </dl>
+    {{if .TimingChildren}}<p class="muted">Longest observed direct children (up to 5)</p>
+    <dl class="attributes timing-children">{{range .TimingChildren}}<div><dt><a class="operation" href="{{.URL}}">{{.Operation}}</a><span class="subtle">{{serviceLabel .Application .Service}} · {{.Category}}</span><span class="subtle">{{.CategoryReason}}</span></dt><dd>{{duration .DurationNS}}</dd></div>{{end}}</dl>
+    {{else}}<p class="muted">No timed direct children in this retained span set.</p>{{end}}
+  </details>
     {{template "attributes" (attributes "Span attributes" .Selected.Attributes)}}
     {{template "attributes" (attributes "Resource attributes" .Selected.ResourceAttributes)}}
     {{with .ServiceMap.SelectedInstances}}<details><summary>Observed service instances ({{len .}})</summary><ul>{{range .}}<li><code>{{.}}</code></li>{{end}}</ul></details>{{end}}

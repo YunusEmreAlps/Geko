@@ -39,6 +39,13 @@ type traceView struct {
 	TraceLink           string
 	TraceLinkName       string
 	CanTriage           bool
+	Timing              investigation.SpanTiming
+	TimingChildren      []timingChildRow
+}
+
+type timingChildRow struct {
+	investigation.SpanSummary
+	URL, Category, CategoryReason string
 }
 
 type evidenceRow struct {
@@ -172,6 +179,17 @@ func (d *dashboard) trace(w http.ResponseWriter, r *http.Request) {
 		}
 		view.ServiceMap.EnvironmentToggle = route(path, toggle) + "#service-map"
 		view.ServiceMap.Truncated = summary.Window != nil && summary.Window.SpanCount > len(details.MapSpans)
+		view.Timing = investigation.AnalyzeSpanTiming(view.Selected, details.MapSpans, view.ServiceMap.Truncated)
+		for _, child := range view.Timing.Longest {
+			row := timingChildRow{SpanSummary: child, URL: spanLink(path, child.SpanID, nil, mergeEnvironments)}
+			for _, span := range details.MapSpans {
+				if span.SpanID == child.SpanID {
+					row.Category, row.CategoryReason = timingCategory(span)
+					break
+				}
+			}
+			view.TimingChildren = append(view.TimingChildren, row)
+		}
 		view.Rows = waterfall(page.Items, summary.Window, view.Selected, path, cursor, mergeEnvironments)
 		if summary.Window != nil {
 			ns := summary.Window.End.Sub(summary.Window.Start).Nanoseconds()

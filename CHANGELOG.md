@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Compare observed entry-span timing side by side with independent partial-data
+  scope, reusing the existing bounded read snapshot. Qualify long child spans
+  using recorded kinds/protocol keys without inferring protocols from names.
+
+- Show bounded observed timing for a selected span, with direct-child interval
+  coverage, overlap and links to long children. Suppress totals for partial or
+  inconsistent data and distinguish unattributed wall time from CPU/self time.
+- Verify referenced dashboard asset delivery in release smoke checks, including
+  modules, content types, bounded sizes and hashes; test the archived Linux
+  snapshot binary in CI. Asset delivery is separate from browser execution.
+
+- Add an opt-in, disposable-database write-stage diagnostic and record export
+  tail-latency experiments. Retain production checkpoint and writer behavior
+  because local measurements did not establish a consistent end-to-end gain.
+
 - Reserve ingest slots in FIFO order to prevent new exports overtaking queued
   requests. Return canceled/expired reservations and retain live limit changes.
 - Measure concurrency with optional fixed total work, rotated repeated rounds,

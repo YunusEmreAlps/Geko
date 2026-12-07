@@ -95,6 +95,9 @@ func (view *traceView) mapTraceLinks(convert func(string) string) {
 	for i := range view.Rows {
 		view.Rows[i].URL = convert(view.Rows[i].URL)
 	}
+	for i := range view.TimingChildren {
+		view.TimingChildren[i].URL = convert(view.TimingChildren[i].URL)
+	}
 	for i := range view.Evidence {
 		view.Evidence[i].URL = convert(view.Evidence[i].URL)
 	}

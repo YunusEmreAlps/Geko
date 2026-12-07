@@ -113,6 +113,41 @@ func BenchmarkCompareTraceWithRecentBaseline(b *testing.B) {
 	}
 }
 
+// BenchmarkTraceComparisonTiming100K includes the bounded span projections and
+// timing adapters, rather than measuring only the two trace summaries. Setup is
+// excluded; this is a warm-query cost measurement, not an ingest benchmark.
+func BenchmarkTraceComparisonTiming100K(b *testing.B) {
+	store := versionedStore(b)
+	// Historical benchExport roots end before their children. Keep that fixture
+	// unchanged and add two valid probes to exercise interval calculation rather
+	// than only its anomaly guard. The background remains 100K traces/500K spans.
+	probes := benchExport(100_000, 2)
+	for i := range probes {
+		if probes[i].ParentID == (telemetry.SpanID{}) {
+			probes[i].EndTime = probes[i].StartTime.Add(10 * time.Millisecond)
+		}
+	}
+	if err := store.WriteSpans(b.Context(), time.Now().Add(time.Second), probes); err != nil {
+		b.Fatal(err)
+	}
+	failing := probes[0].TraceID
+	b.ReportAllocs()
+	for b.Loop() {
+		compared, err := store.TraceComparison(b.Context(), failing)
+		if err != nil || compared.Baseline == nil || compared.Source.Window == nil || compared.Baseline.Window == nil {
+			b.Fatalf("comparison unavailable: %+v %v", compared, err)
+		}
+		for _, timing := range []investigation.SpanTiming{
+			investigation.AnalyzeComparisonTiming(compared.Source.EntrySpan, compared.SourceSpans, compared.Source.Window.SpanCount),
+			investigation.AnalyzeComparisonTiming(compared.Baseline.EntrySpan, compared.BaselineSpans, compared.Baseline.Window.SpanCount),
+		} {
+			if timing.Unavailable != "" {
+				b.Fatal(timing.Unavailable)
+			}
+		}
+	}
+}
+
 func BenchmarkStorageByApplication100K(b *testing.B) {
 	store := versionedStore(b)
 	b.ReportAllocs()

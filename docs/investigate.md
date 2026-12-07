@@ -73,6 +73,37 @@ deployment environment. **Merge environments** combines environments of the
 same service. It reads up to 500 spans and marks partial results; the evidence
 list and waterfall page through the whole trace.
 
+## Inspect observed span timing
+
+In source builds after v0.2.0, open **Observed timing** in **Span details**.
+The native disclosure is collapsed initially and also works without JavaScript.
+It uses the same retained snapshot as the map, up to 500 spans, with no extra
+query or background collection.
+
+- **Covered by direct children** is the union of their recorded time intervals.
+  Parallel calls are not counted twice; grandchildren are not added again.
+- **Child overlap** is time with at least two direct children active. It is
+  already part of coverage, rather than additional elapsed time.
+- **Without observed child coverage** is the selected span's recorded duration
+  minus that union. It is unattributed wall time, not measured CPU/self time,
+  lock time or proof of application processing.
+
+The five longest timed direct children link to their span inspectors, preserving
+the result filters and reader mode. Missing ancestors are disclosed. Partial
+topology, invalid timestamps, parent cycles or child intervals extending outside
+their parent suppress interval totals; recorded child durations can still be
+inspected. Sampling, missing instrumentation, span links and later arrivals mean
+this is neither complete workload coverage nor a causal critical path. Client
+load-test latency and server span duration remain different measurements.
+
+Long children also show their recorded span kind and, for CLIENT spans, an
+HTTP/database/RPC label when a retained semantic attribute supports it. The
+reason cites the attribute key, never its value. Current and legacy DB/RPC keys
+are supported; operation names, HTTP status alone and resource labels are not
+used to guess a client protocol. Missing or conflicting markers remain **Client**
+with a qualified reason. Strict redaction can leave fewer markers available.
+Producer/consumer labels describe span kind, not synchronous call behavior.
+
 ## Group multiple applications
 
 Several applications can share one Geko, even when each one names its service
@@ -138,6 +169,14 @@ Both summaries, eligibility and bounded span facts are read from one database
 snapshot. A later export, retention or mapping change can alter a subsequent
 comparison. A single successful example is not a statistical performance baseline
 or proof that a code change fixed a failure; compare repeatable runs for that.
+
+Open **Observed timing comparison** to compare entry-span direct-child coverage,
+overlap and unattributed wall time. Each side uses its own retained span count
+and the same bounded snapshot as the rest of the page. A partial source does
+not hide a fully loaded reference's recorded intervals. Missing positions in an
+older reader, an entry outside the loaded set or invalid timing make that side's
+totals unavailable. This native disclosure works without JavaScript. It compares
+two examples, not client load-test percentiles, CPU time or a causal diagnosis.
 
 **Span operation differences** also compares call counts, evidence counts and
 total observed span durations by application, namespace, service, environment,

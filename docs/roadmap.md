@@ -3,6 +3,404 @@
 This checklist distinguishes implemented functionality from planned work.
 The release used for this validation is [v0.2.0](https://github.com/YunusEmreAlps/geko/releases/tag/v0.2.0).
 
+## Proposed next phases (2026-12-07)
+
+**Status: implementation started for the slices below on 2026-12-07.**
+The user authorized continuing the other work after reporting that Geko works
+well in their test project. That is one user-reported trial, not an independently
+observed two-project or five-participant study. Phases outside the selected
+slices remain proposals; do not mark the whole sequence complete.
+The source already implements run comparisons, selected successful baselines,
+MCP investigation, dynamic settings, saved views, delivery diagnostics and
+OTLP trace import/export. Their presence in source does not establish their
+availability in a published release. Preserve the historical checklists below.
+This proposal does not reopen the closed writer optimization experiment.
+
+### Current execution slice (accepted 2026-12-07)
+
+Use the current checkout and preserve existing uncommitted work and the user's
+commit ownership. No new branch, commit, push, hosted workflow or scanner is
+authorized. Apply writing-plans, executing-plans and test-driven-development to
+these two independently verifiable tasks:
+
+1. **Packaged asset delivery (phase 20).** Extend `scripts/release-smoke.py`
+   with `validate_assets(base, documents)` and the existing Python tests. Discover
+   script/stylesheet/icon/image asset URLs from actual dashboard and All traces
+   HTML, deduplicate and verify status/content type, bounded size and SHA-256.
+   Permit only `/assets/` on the given origin, disallow redirects and cap each
+   body at 2 MiB, the set at 32 assets and its total at 8 MiB. Record additive
+   evidence fields; this checks delivery, not JavaScript execution. Keep existing
+   release workflows and MCP assertions. RED: missing `.mjs`, HTML fallback,
+   redirected/external assets and oversized bodies must fail. GREEN: complete
+   delivery and existing project-path tests pass; run a source-built binary smoke
+   without claiming it is a published release.
+2. **Selected-span timing (first phase 23 slice).** Add a pure bounded
+   `AnalyzeSpanTiming(selected, spans, truncated)` calculation in
+   `internal/investigation/span_timing.go`, using only the existing same-snapshot
+   `TraceDetails.MapSpans` (at most 500). Show direct-child interval union,
+   overlap, unaccounted observed time and the five longest direct-child spans
+   in a collapsed native disclosure on the selected-span inspector. Reuse normal
+   span links and server-rendered styles; no extra SQL, protocol, database schema,
+   write-side aggregation or JavaScript dependency. Preserve nanosecond precision;
+   invalid timestamps/parent cycles or children outside their parent suppress
+   exact attribution. Truncated input suppresses unaccounted/overlap totals.
+   Always label retained-only coverage and exclude links/asynchronous causality,
+   CPU attribution and root-cause claims. RED: nested/parallel, zero-duration,
+   malformed, clipped, missing and >500-span input plus unsafe operation text.
+   GREEN: model and web tests, existing Go/static checks and targeted browser/race
+   validation where available. Record actual limitations; do not claim the rest
+   of phase 23 or a client-side load-test percentile is implemented.
+
+Task status (validated locally 2026-12-07):
+
+- [x] Extend release-smoke asset delivery validation and wire it to the archived
+      Linux snapshot binary in CI. Eleven Python checks passed, including
+      missing modules, HTML fallbacks, redirects, unsafe URLs and byte/count caps.
+      A Windows source-built `dev` binary passed demo, project-pinned MCP setup
+      and six-asset delivery checks; this is not a published-release validation.
+- [x] Add selected-span observed timing to the existing inspector, with interval
+      union, overlap, top-five child links and qualified unavailable states.
+      Model and SQLite-backed web tests cover malformed/truncated data, nested
+      and parallel calls, safe rendering and navigation context.
+- [x] Full Windows Go tests, vet, staticcheck, `go mod tidy -diff`, actionlint,
+      17 existing Node checks and `git diff --check` passed. Linux Docker race
+      passed for investigation (1.027 s) and web (58.325 s), using complete
+      tracked source/assets plus the new source files, four CPUs and 3 GiB.
+- [x] Chromium checks passed in light/dark themes at nine widths from 320 to
+      1440px, including native keyboard disclosure, child navigation, overflow
+      and existing no-script flows. The initial launch required installing its
+      missing test browser. The initial layout attempt also found an old OTel
+      test selector included the new intentionally collapsed panel; scoping that
+      assertion to OTel panels preserved both checks and the full rerun passed.
+      Visual checks of 320px light and 1440px dark timing panels found no overflow.
+- [x] Independent read-only code review found no actionable issue. No ingest
+      query/schema, writer policy, dependency or privacy retention change.
+
+The new pure calculation's 500-child Windows/amd64 microbenchmark (i7-8750H,
+1,000 iterations, three samples) measured 247,300–272,252 ns/op and about
+145,630 B/op. This is bounded calculation cost, not end-to-end latency or an
+ingest speedup. No native/hosted benchmark baseline was changed.
+
+The custom test report has not been supplied, so phases 21–22 and producer
+adapters remain input-dependent. Offline handoff (phase 24) is not selected in
+this slice. Remaining native/platform, released-Action and participant gates
+are still open; this validation does not complete all of phase 20 or phase 23.
+
+### Next execution slice: timing comparison and explicit child categories
+
+Accepted by the user's continuation request on 2026-12-07. Preserve the current
+checkout and all previous changes; no commits, push or workflow dispatch.
+
+1. Extend the existing bounded comparison projection with parent ID and integer
+   start/end timestamps plus an explicit position-known flag. Timestamps are
+   already selected; add only the parent column. Do not fetch attributes/events,
+   add queries or change the one-read-snapshot transaction. Add
+   `AnalyzeComparisonTiming(entry, spans, retainedCount)` in investigation as a
+   bounded adapter to the existing interval calculation. Missing positions,
+   absent entry, malformed intervals and partial snapshots remain qualified.
+2. Show root-span coverage/overlap/unattributed time side by side on Compare
+   traces, with each example's own availability. These are two observed examples,
+   not a performance distribution or proof of a regression/fix. Add no percentiles
+   or timing-based CI policy. Retain reader fallback and manual baseline semantics.
+3. Label the five long children using span kind and retained protocol attributes.
+   Only CLIENT spans can be called HTTP/DB/RPC clients; missing/conflicting
+   markers stay unknown/mixed. Accept semantic key aliases but do not infer
+   types from operation text, display raw marker values or widen retention.
+4. RED/GREEN tests: parallel intervals in both examples, separate partial scope,
+   unavailable older-reader positions, zero/malformed time, ambiguous protocol
+   keys, strict-mode missing attributes, safe HTML and retained navigation.
+   Run affected/full Go checks, responsive browser checks and targeted Linux race;
+   record actual outcomes. No writer, schema or ingest changes.
+
+Existing `web/bundle.go` already transfers a failure group and its traces. Phase
+24 would extend that with run/test context, not recreate it. Its test context and
+the phases 21/22/25 custom producer still require an actual report fixture.
+
+Status: implemented and validated locally on 2026-12-07:
+
+- [x] Add bounded same-snapshot parent/position projection with explicit legacy-
+      reader availability and unchanged JSON fields. Model and SQLite-backed web
+      tests passed for parallel intervals, separate partial scope, missing entry/
+      positions, zero timestamps and safe rendering.
+- [x] Add native side-by-side observed timing and explicit CLIENT protocol labels.
+      Tests cover current/legacy keys, missing/invalid/conflicting markers,
+      non-client kinds, operation-name non-inference and no raw marker display.
+- [x] Full Windows Go suite, vet, staticcheck and module consistency passed.
+      Linux Docker race passed for investigation (1.021 s), web (65.969 s) and
+      targeted SQLite comparison/baseline tests (36.256 s). The remaining SQLite
+      race suite was not rerun because this slice changes only its bounded
+      read-only comparison projection, not ingestion or maintenance.
+- [x] Chromium passed light/dark and nine viewport widths (320–1440px), including
+      native keyboard opening, responsive comparison cells, category provenance
+      and no-script comparison. The initial new HTTP assertion exposed missing
+      method data in the synthetic fixture; adding the explicit method preserved
+      the intended unknown-protocol behavior rather than adding name inference.
+      Mobile comparison and dark inspector captures were visually checked.
+- [x] Independent read-only review found no actionable issue. No additional SQL
+      queries, write-side work, schema, privacy policy, dependency or CI failure
+      policy was introduced. No commit, push or hosted job was performed.
+
+The new `BenchmarkTraceComparisonTiming100K` reuses the existing 100,000-trace /
+500,000-span fixture and adds two five-span probes with valid containing root
+intervals. The historical fixture's roots end before their children, so the
+initial benchmark correctly reached the timing-anomaly guard; that failed
+measurement is not reported as latency evidence. The corrected benchmark passed
+100 iterations on local Windows/amd64 (i7-8750H): 2,384,321 ns/op, 43,047 B/op,
+732 allocations/op. It measures the snapshot query/projections plus both timing
+adapters, excluding fixture construction and HTML/HTTP. It is one local mean,
+not p95, a before/after gain or hosted-runner evidence. The existing fixture and
+benchmark baseline remain unchanged. No further tuning was selected.
+
+### Product direction and sequencing
+
+The proposed outcome is: **connect a surprising test result to backend evidence,
+then inspect what changed in the next run**. The target remains a developer
+working locally or in an isolated development/staging environment.
+
+Three directions were considered:
+
+| Direction | Benefit | Tradeoff | Recommendation |
+| --- | --- | --- | --- |
+| More general observability features | Familiar dashboards and more signals | Broader storage, operations and UI scope; weak evidence of demand here | Defer |
+| Built-in API fuzzing, load generation and security scanning | One executable starts the entire workflow | Separate test engines, assertion semantics and target execution policy; duplicates established tools | Defer |
+| Correlate external test results with existing trace/run evidence | Directly serves the user's form-testing workflow; reuses current investigation paths | Needs an explicit result contract and reliable trace correlation | Pilot first |
+
+This is a workflow hypothesis, not a claim that competitors cannot correlate
+tests and traces. k6 already documents request trace context and trace-ID
+metadata; Schemathesis documents structured report outputs; Playwright has its
+own test trace viewer. Geko should integrate narrowly rather than reproduce
+these tools. Official references, checked 2026-12-07:
+
+- [k6 HTTP instrumentation](https://grafana.com/docs/k6/latest/javascript-api/jslib/http-instrumentation-tempo/instrumenthttp/)
+- [Schemathesis report configuration](https://schemathesis.readthedocs.io/en/stable/reference/configuration/#reporting)
+- [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer)
+- [OpenTelemetry sampling](https://opentelemetry.io/docs/concepts/sampling/)
+
+| Phase | Priority | Deliverable | Dependency / decision gate | Indicative engineering effort |
+| --- | --- | --- | --- | --- |
+| 20 | P0 | Trustworthy packaged release and real-project trial | Existing validation workflows; record actual outcomes | 2–4 days plus external platform/participant availability |
+| 21 | P1 | One form-test result linked to backend trace evidence | Real sanitized output from the user's test tool | 4–7 days after agreeing its contract |
+| 22 | P1 | Compare declared cases and observed evidence across runs | Phase 21 and stable case identity | 3–5 days |
+| 23 | P2 | Explain observed time distribution in a slow request | Repeated user need; phase 21 only for test-result links | 5–8 days |
+| 24 | P2 | Portable investigation package | A user actually needs to hand an investigation to another person/agent | 3–5 days |
+| 25 | Conditional | One additional external-tool adapter and measured adoption | Phases 21–22 prove useful; select one real producer | 2–4 days per adapter, plus participant sessions |
+
+Effort ranges are planning estimates for one engineer, including relevant tests
+and documentation, not delivery dates. Re-estimate after inspecting real input.
+Do not implement all phases as one release or run every phase in parallel.
+The five-developer study remains a real-participant gate; start recruitment in
+phase 20 and use observed problems to select UI changes throughout the sequence.
+
+### Phase 20: close release and real-project confidence gaps
+
+**Outcome:** a developer can install the advertised package and investigate a
+failure in their own application, without relying on a source checkout.
+
+User feedback (2026-12-07): Geko worked well in the user's test project. Count
+this as one user-reported successful trial. Its topology, time-to-evidence and
+packaging/platform coverage were not supplied; do not infer the second project
+trial or participant study from this report.
+
+- [ ] Use the existing release-validation workflow and smoke scripts to close
+      outstanding native macOS, Scoop and released-Action evidence gates. Record
+      version, platform, checksums and actual results; do not claim an unrun job.
+- [ ] Validate complete packaged assets, including `.mjs`, against the same
+      binary used for smoke/browser checks. Existing asset tests already caught
+      the earlier disposable-copy omission: fix the copying/build procedure,
+      rather than add a second test for the same assertion. Avoid extension-
+      filtered source copies; keep source and release-artifact evidence separate.
+- [ ] Trial two actual projects: one monolith and one multi-service application.
+      Check namespace/environment identity, explicit exporter flush, correct
+      failure/expected-error handling and trace-to-run association. Record
+      blockers and time to the first useful evidence; no production incident
+      or participant result should be inferred from synthetic fixtures.
+- [ ] Continue the existing nightly benchmark with commit/harness/workload
+      provenance. Compare repeated runs on the same commit before attributing
+      changes to code. Keep the current baseline, regression threshold, FULL
+      commits and bounded admission. Do not create a new tuning loop.
+- [ ] Recruit the existing five-developer study and collect initial tasks before
+      choosing additional navigation/filter changes. Stars and page views are
+      not substitutes for task completion or repeat use.
+
+**Acceptance:** tested installation paths are documented individually; a packaged
+browser check loads all required assets; both real-project trials have recorded
+outcomes and remaining blockers. Partial platform coverage remains explicitly
+partial. Reuse `release-validation.yml`, `release-smoke.py`, `browser-checks.mjs`,
+the current benchmark and study harness instead of introducing parallel systems.
+
+### Phase 21: test-case evidence pilot
+
+**Outcome:** select a surprising result from the user's form-test tool and open
+the relevant backend evidence, including a successful HTTP response with child
+error evidence. Geko does not generate requests or execute security payloads.
+
+- [ ] Obtain one sanitized real report and confirm whether the producer can
+      emit stable case/attempt IDs, expected versus actual outcomes, client
+      durations and explicit trace IDs. This input has not yet been supplied.
+      Do not promise an automatic adapter before seeing it.
+- [ ] Define a versioned, bounded test-result contract alongside the existing
+      `run.json` snapshot, without silently changing that snapshot's semantics.
+      Candidate fields: producer/version, run ID, case ID, attempt ID, scenario
+      category, method/route template, declared expectation/result, client
+      duration, time and zero or more trace IDs. Keep producer-reported verdicts
+      distinct from independently observed trace facts. Raw bodies, headers,
+      cookies, credentials, full URLs and executable assertion expressions are
+      outside the initial contract.
+- [ ] Begin with local file validation and a CLI/JSON joined report. Reuse run
+      filters, point trace lookups and existing evidence models. Do not add an
+      ingest-time table or public upload endpoint for the pilot. Exact caps and
+      interfaces must be fixed in its implementation plan after the real fixture
+      is inspected; enforce bounds while decoding, not after huge allocations.
+- [ ] Design correlation explicitly. Propagated trace context can connect client
+      and server spans, but `traceparent` does not carry `geko.run.id`, and run
+      resource attributes do not automatically reach an already-running server.
+      Prefer explicit trace IDs and an instrumented runner/client where feasible.
+      Time/route similarity alone must not create a claimed match. Any new OTel
+      attributes need an explicit retention/privacy decision.
+- [ ] Separate assertion outcome, telemetry evidence and observation availability.
+      Expected 400 with actual 400 can pass while still showing backend evidence;
+      actual 500 versus expected 400 is an expectation mismatch; HTTP 200 with an
+      exception is observed evidence, not automatically a failed test. A 500 is
+      not proof of a vulnerability. No trace means unavailable evidence, not pass.
+
+**Acceptance:** one real form-test workflow and deterministic fixtures cover an
+expected rejection, unexpected 500, successful response with child exception,
+timeout without a trace, delayed arrival, duplicate case IDs/attempts and multiple
+traces. Malformed/oversized reports are bounded; strict redaction and auth rules
+remain intact. The original test process exit code is preserved. Measure case-
+to-evidence navigation before adding a dedicated page or sidebar item.
+
+### Phase 22: case-aware comparison across test runs
+
+**Outcome:** compare the same declared scenarios before and after a change,
+without interpreting a smaller test selection as a fix.
+
+- [ ] Match stable case IDs and attempts, not translated titles or exception
+      messages. Show unchanged, newly failing, passing in the candidate,
+      not executed/skipped and unavailable observations separately.
+- [ ] Compare declared test selection, relevant producer/configuration profile,
+      application/environment and workload fingerprint before presenting a
+      like-for-like delta. Explicitly list changed/missing scenarios. A matching
+      manifest is a producer claim, not proof that every request was exported.
+- [ ] Keep test outcomes distinct from the existing retained-only run-group
+      comparison. Do not relabel `not_observed` as resolved or remove its `partial`
+      qualification. Evidence links may be unavailable after retention/eviction.
+- [ ] Present client-duration deltas separately from server-span durations.
+      Show counts, retries, warmups and load settings when reported. Do not infer
+      p95 or statistical confidence from one request per case.
+- [ ] Extend the current CLI/API/MCP comparison and Action report incrementally;
+      reuse authorization and bounded snapshots. Add an opt-in CI failure policy
+      only if explicitly requested later, not as a side effect of importing tests.
+
+**Acceptance:** changed selection, skipped cases, retries, differing environment,
+missing baseline, stale/evicted traces and incomplete producer reports never
+become an automatic improvement claim. Repeat one actual failing-case → source
+change → repeated-case comparison and report the outcome without claiming a
+general proof of correctness or security.
+
+### Phase 23: observed time distribution for slow requests
+
+**Outcome:** reduce the manual work of reading a waterfall to identify which
+observed operations occupy time in a slow request.
+
+First implementation slice (2026-12-07): selected-span interval coverage,
+overlap, unattributed observed time and direct-child links are implemented and
+validated as recorded above. The continuation adds root timing comparison and
+explicit retained protocol labels. Neither slice implements a causal critical
+path, client load-test reports or the full phase scope.
+
+- [x] Prototype a read-only explanation in the existing trace/compare view:
+      longest observed operations, downstream-call intervals, overlap and
+      unattributed time. Use explicit span/resource attributes for classifications;
+      do not infer a database call from arbitrary operation text.
+- [x] Avoid double-counting parallel/nested spans. Missing parents, asynchronous
+      links, clock anomalies and truncated span sets must qualify or suppress
+      calculations. Unattributed wall time is not CPU time, lock time or proven
+      application processing. Do not claim a causal critical path without evidence.
+- [ ] For a test result, link client-reported slow attempts to sample traces.
+      Client latency includes effects absent from a server span; sampling means
+      retained traces do not represent the complete load-test distribution.
+- [x] Reuse the bounded one-snapshot comparison and existing pagination first.
+      Do not add per-span write-side aggregates or widen existing graph limits
+      before profiling a demonstrated query bottleneck.
+
+**Acceptance:** sequential, parallel, nested, async, missing-parent and partial
+fixtures preserve stated timing semantics. A user can reach the cited span from
+each explanation. Measure query latency and memory on the existing large fixture;
+apply the stability-first acceptance boundary rather than a new absolute-ms target.
+Proceed only if trial/study users repeatedly struggle with the current waterfall.
+
+### Phase 24: portable investigation package
+
+**Outcome:** hand another developer or agent a bounded record of an investigation,
+with enough context to understand its limitations after the live data expires.
+
+- [ ] Compose the existing OTLP JSON export and Markdown/JSON run reports with
+      selected test results, comparison context, timestamps, provenance and a
+      versioned manifest. This extends current exports; it is not a new trace
+      export implementation or a general attachment store.
+- [ ] Start with a local directory of bounded files and explicit export preview.
+      Do not export auth/configuration secrets, arbitrary filesystem paths, raw
+      test payloads or extra unretained attributes. Best-effort redaction remains
+      best effort; never promise a secret-free archive.
+- [ ] If restoration is added, validate versions, IDs, total bytes/counts and
+      relative paths before import. Reject traversal/symlink escapes and active
+      content. Checksums detect modification; they do not authenticate the author.
+      Imported text remains untrusted for HTML rendering and MCP consumers.
+- [ ] Preserve capture-time partial/missing states and the distinction between
+      a recorded observation and a current server link. No automatic network
+      fetch, request replay, code execution or ticket publishing.
+
+**Acceptance:** round-trip selected evidence without adding excluded data;
+malformed packages fail safely; strict-mode exports keep their existing privacy
+semantics. An offline reader can identify test outcome, observed evidence and
+what is unavailable. Build only after a concrete handoff need is recorded.
+
+### Phase 25: one external adapter and adoption evidence
+
+**Outcome:** prove the workflow serves users beyond the first custom test tool.
+
+- [ ] Select one producer from actual demand. k6 is a candidate for explicit
+      trace-ID correlation; Schemathesis is a candidate for structured outcome
+      import. JUnit alone does not guarantee trace IDs or one record per generated
+      request, and a Playwright `trace.zip` is not an OTLP distributed trace.
+- [ ] Normalize through phase 21's contract, not tool-specific database schemas.
+      Use explicit setup and versioned example fixtures. Keep optional tooling
+      outside the Geko binary and do not create a generic plugin runtime.
+- [ ] Run the existing study with real participants: find a surprising test,
+      reach backend evidence, compare a repeated scenario and explain missing
+      data. Record success, time, navigation and incorrect conclusions; repeat
+      selected tasks after a supported improvement. Agent reviews cannot complete
+      this gate or establish developer preference.
+- [ ] Ship one reproducible, clearly synthetic demonstration and a short technical
+      article based on the recorded workflow. Track voluntarily reported installs,
+      first useful evidence and repeat use separately from stars. No usage
+      telemetry is enabled by default and no visibility or star outcome is promised.
+
+**Acceptance:** another developer completes the documented workflow with one
+external producer; the five-participant observations are recorded honestly.
+Use those results to select the next feature, rather than automatically building
+every remaining adapter or redesign candidate.
+
+### Release slices and decision rules
+
+1. Close phase 20 evidence and collect the first report fixture.
+2. Deliver the phase 21 CLI pilot as an opt-in source feature; validate it on
+   the user's form-testing workflow before promising a released integration.
+3. Add phase 22 only when case identity and comparison semantics are stable.
+4. Select phase 23 or 24 according to observed investigation or sharing friction;
+   neither is a prerequisite for the pilot.
+5. Add one phase 25 adapter after the pilot proves useful; run participant work
+   throughout, rather than waiting until all features are implemented.
+
+Do not assign release numbers/dates before scope and validation are agreed.
+Keep one independently testable change set at a time. Preserve the user's
+commit ownership; proposals alone authorize no commit, push, workflow dispatch
+or implementation. Subsequent user-authorized execution slices are recorded
+above. Do not add a fuzzing/load/scanning engine, arbitrary replay,
+logs/metrics backend, distributed storage, cloud multi-tenancy, automatic
+remediation or unsupported AI root-cause claims to this sequence.
+
 ## Next phases after v0.2.0 (planned 2026-11-23)
 
 The new release closes the preceding code review findings. The next objective
@@ -851,3 +1249,72 @@ host caveats. Full Windows Go/static/module checks, 18 Python benchmark tests,
 actionlint, independent review and Linux OTLP race (including 100 stress repeats)
 passed. CI now measures 512 attempted exports per level in three rotated rounds;
 its existing native baseline was retained. No hosted run, commit or push.
+
+## Export tail-latency investigation (accepted 2026-11-28)
+
+- [x] Split sequential write timing into begin/capacity, insert and commit with
+      32 warmups/512 exports; compare default vs disabled auto-checkpoint only in
+      disposable diagnostics. Observe WAL size without triggering checkpoints.
+- [x] Test narrowly bounded reuse of the full 128-span INSERT via a DB-prepared
+      statement acquired before BeginTx, retaining the single writer and durable
+      commit acknowledgment. Partial chunks retain the original query path.
+      Retry failed/canceled preparation; preserve duplicate/cancel/capacity behavior.
+- [x] Run same-host isolated A/B measurements and source reviews. Adopt only if
+      supported by data; keep WAL/synchronous defaults unchanged. Record variance
+      and separate local results from the hosted Linux p95 observation.
+- [x] Run relevant/full correctness, static and race checks and update evidence.
+      No baseline replacement, commit, push or hosted workflow dispatch.
+
+Windows result: no production optimization adopted. Disabling auto-checkpoint
+reduced commit p95 but not total p95 consistently and grew WAL to 190.88 MiB.
+Three alternating native pairs did not support retaining the prepared INSERT:
+across-round export p95 medians were 55.23 ms original / 60.64 ms candidate,
+with direction varying by pair. Candidate source and raw observations are
+preserved in [the report](benchmarks/2026-11-28-export-tail.md); the production
+writer is unchanged. Full Windows Go/static checks passed. The Linux follow-up
+below completed the remaining comparison and race coverage; the hosted Linux
+regression's cause is still not established.
+
+Linux follow-up: four alternating pairs showed original/candidate p95 medians
+of 60.06/53.69 ms, while parallel throughput medians were 5,427/5,246 spans/s
+with direction changing between pairs. The disposable benchmark builds shared
+an omitted `.mjs` asset; the HTTP/API-only observations are diagnostic evidence,
+not release-package/browser validation. Linux stage checks reproduced lower
+commit p95 with checkpoints disabled but WAL growth to 190.88 MiB. No writer or
+checkpoint change met the cross-platform acceptance criteria.
+
+The full Linux race attempt passed every package except web, which detected
+the missing asset in the disposable copy. After restoring complete tracked
+assets, CLI and web race reruns passed. This is combined package coverage, not
+a claim that one full-suite command passed cleanly. Exact commands, the initial
+failure, corrected rerun and environment limitations are in the report and
+its Linux JSON. Existing CI baseline/thresholds and production behavior remain
+unchanged. No hosted workflow, commit or push was performed.
+
+### Stability-first acceptance boundary
+
+Keep the existing writer as the accepted implementation for this iteration.
+There is no absolute millisecond target: Windows and hosted Linux measurements
+are not interchangeable, and the present samples do not establish a repeatable
+production regression. Further optimization requires all of these conditions:
+
+- Preserve FULL synchronous commits, automatic WAL checkpoints, bounded
+  admission and commit-before-acknowledgment. Do not trade persistence or raise
+  concurrency merely to improve benchmark numbers.
+- Compare the same workload on the same host with fresh databases and alternating
+  original/candidate order. Use at least three pairs and an order-reversal check;
+  report every round and spread. This is an experimental minimum, not a claim
+  of statistical significance. Inconsistent results mean keep the original.
+- Demonstrate a repeatable improvement in the targeted latency without a
+  repeatable throughput regression, new refusals, incorrect row counts or
+  unbounded memory/WAL growth. Preserve cancellation, duplicate handling,
+  rollback, capacity eviction/rejection and shared-write failure isolation.
+- Pass relevant regression tests, full Go/static checks and the Linux race gate
+  before adopting a writer change. Retain the existing CI baseline and its
+  regression threshold; do not relax either to accommodate a candidate.
+
+This iteration is closed with measurements and diagnostics, without a production
+writer change. Linux comparison and race coverage are recorded above, including
+the packaging limitation and corrected rerun. There is no remaining implementation
+item in this iteration. A future optimization needs a new measured hypothesis;
+this does not authorize an open-ended tuning loop.

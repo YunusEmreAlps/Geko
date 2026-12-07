@@ -105,6 +105,7 @@ try {
   child.parentSpanId = "0100000000000000";
   child.name = "POST /inventory/reserve";
   child.kind = 3;
+  child.attributes.push({ key: "http.request.method", value: { stringValue: "POST" } });
   child.attributes.find(({ key }) => key === "http.route").value.stringValue = "/inventory/reserve";
   child.events = [{
     name: "exception", timeUnixNano: "2000000",
@@ -232,11 +233,20 @@ try {
   assert(await connectionPage.getByRole('link',{name:chosenSuccess,exact:true}).isVisible(),'manual comparison can select an older success');
   assert(!(await connectionPage.getByRole('link',{name:newestSuccess,exact:true}).count()),'manual choice is not replaced by automatic reference');
   assert.equal(new URL(await connectionPage.locator('.crumb').getAttribute('href'),base).searchParams.get('return'),filteredURL,'selection preserves results context');
+  const timingComparison = connectionPage.locator('.timing-comparison');
+  assert.equal(await timingComparison.getAttribute('open'), null, 'comparison timing is optional initially');
+  await timingComparison.locator('summary').focus();
+  await connectionPage.keyboard.press('Enter');
+  const timingRegion = connectionPage.getByRole('region',{name:'Observed timing comparison',exact:true});
+  assert(await timingRegion.isVisible(), 'comparison timing opens from the keyboard');
+  assert((await timingComparison.innerText()).includes('not a performance distribution'), 'two examples are not presented as a statistical benchmark');
   for (const theme of ['light','dark']) {
     await connectionPage.evaluate(value=>document.documentElement.dataset.theme=value,theme);
     for (const width of [320,360,390,440,760,761,768,1280,1440]) {
       await connectionPage.setViewportSize({width,height:844});
       await assertControlsFit(connectionPage.locator('.baseline-form :is(input:not([type=hidden]),button,a)'),'.baseline-selector',`baseline selector fits at ${width}px in ${theme}`);
+      await assertControlsFit(timingRegion.locator('tbody :is(th,td)'), '.table-wrap', `timing comparison fits at ${width}px in ${theme}`);
+      if ([320,1440].includes(width)) await timingComparison.screenshot({path:`dist/browser-checks/timing-comparison-${theme}-${width}.png`,animations:'disabled'});
     }
   }
   await connectionPage.getByLabel('Successful trace ID',{exact:true}).fill(id);
@@ -591,6 +601,24 @@ try {
         }
         assert(await page.locator("main").innerText().then((text) => text.includes(contents)), path);
         if (name === "trace") {
+          await page.goto(base + path + "?span=0100000000000000");
+          const timing = page.locator("#span-details .span-timing");
+          assert.equal(await timing.getAttribute("open"), null, "timing does not crowd the initial evidence view");
+          await timing.locator("summary").focus();
+          await page.keyboard.press("Enter");
+          assert(await timing.getByText("Covered by direct children", { exact: true }).isVisible(), "direct-child coverage is accessible without a chart");
+          assert((await timing.innerText()).includes("not CPU time"), "timing states its observation limits");
+          assert((await timing.innerText()).includes("HTTP client"), "retained HTTP markers classify the recorded client span");
+          assert((await timing.innerText()).includes("retained http.request.method attribute"), "protocol labeling cites the recorded key");
+          await assertControlsFit(timing.locator(".properties > div, .timing-children > div"), "#span-details", `timing fits at ${width}px`);
+          if ([320, 1440].includes(width)) {
+            await timing.screenshot({ path: `dist/browser-checks/observed-timing-${theme}-${width}.png`, animations: "disabled" });
+          }
+          const childTiming = timing.locator(".timing-children a.operation").first();
+          assert(await childTiming.isVisible(), "longest child has a direct evidence link");
+          await childTiming.click();
+          assert.equal(new URL(page.url()).searchParams.get("span"), "0200000000000000", "timing opens the selected child span");
+          await page.goto(base + path);
           const featured = page.locator('#evidence > .evidence-list a.operation');
           assert(await featured.isVisible(), "primary evidence is immediately visible");
           await featured.click();
@@ -623,7 +651,10 @@ try {
           const linkedSpan = page.locator('#span-details details').filter({has:page.locator('summary').filter({hasText:/^Span links/})}).locator('a[href="/traces/'+id+'?span=0100000000000000#span-details"]');
           assert.equal(await linkedSpan.count(),1,'captured link preserves trace/span destination');
           await linkedSpan.evaluate(element=>element.closest('details').open=true);
-          await assertControlsFit(page.locator('#span-details details .properties > div'), '#span-details', `OTel metadata fits at ${width}px`);
+          const otelProperties = page.locator('#span-details details').filter({
+            has: page.locator('summary').filter({hasText:/^(Span links|OTel context|SDK-reported drops|Geko filtering)/}),
+          }).locator('.properties > div');
+          await assertControlsFit(otelProperties, '#span-details', `OTel metadata fits at ${width}px`);
           await otelSummaries.evaluateAll(elements=>elements.forEach(summary=>summary.parentElement.open=false));
 
           if ([320, 390, 1440].includes(width)) {
@@ -830,6 +861,8 @@ try {
   await noScript.getByRole('button',{name:'Compare selected trace',exact:true}).click();
   assert.equal(new URL(noScript.url()).searchParams.get('baseline'),chosenSuccess,'reference selection works without JavaScript');
   assert(await noScript.getByRole('link',{name:chosenSuccess,exact:true}).isVisible());
+  await noScript.locator('.timing-comparison > summary').click();
+  assert(await noScript.getByRole('region',{name:'Observed timing comparison',exact:true}).isVisible(),'timing comparison works without JavaScript');
   await noScript.getByRole('link',{name:'Use automatic match',exact:true}).click();
   assert(!new URL(noScript.url()).searchParams.has('baseline'),'automatic reset works without JavaScript');
   await noScript.goto(base + "/settings");
