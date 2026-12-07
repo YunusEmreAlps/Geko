@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Extend the existing synthetic run/MCP walkthrough with opt-in strict evidence
+  packaging and integrity checks for both phases, preserving partial comparison
+  semantics and separate child exit codes. Add contract tests to CI.
+
+- Add offline `geko evidence preview`, `pack` and `inspect` for bounded run-report
+  handoff, with a versioned SHA-256 manifest, recomputed optional comparisons and
+  strict trace redaction by default. Preserve unknown counts and declared scope.
+- Validate rooted regular files and captured bytes, refuse existing output paths
+  and omit unrelated source files. Integrity checks do not verify privacy,
+  authorship, test outcomes or automatic run-membership restoration.
+
 - Compare observed entry-span timing side by side with independent partial-data
   scope, reusing the existing bounded read snapshot. Qualify long child spans
   using recorded kinds/protocol keys without inferring protocols from names.

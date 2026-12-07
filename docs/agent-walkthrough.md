@@ -84,6 +84,40 @@ exception in a captured candidate alone does not prove a general fix or full
 export coverage. Counts describe retained evidence. This tiny fixture makes no
 latency, throughput, production reliability, or agent-performance claims.
 
+## Include a portable evidence package
+
+The source build also supports an opt-in offline handoff. Use a **new** work
+directory and add `--package-evidence` to both phases:
+
+```sh
+python scripts/agent-walkthrough.py --binary bin/geko-walkthrough --work-dir bin/packaged-investigation --phase baseline --package-evidence
+# Inspect the evidence, then repair only source/quote.go as described above.
+python scripts/agent-walkthrough.py --binary bin/geko-walkthrough --work-dir bin/packaged-investigation --phase verify --package-evidence
+```
+
+Each phase runs `geko evidence preview`, `pack` and `inspect` after the actual
+run/MCP checks. It creates `baseline-package/` or `verify-package/` beside the
+reports, with strict trace redaction, and records `evidence-package.json` inside
+the corresponding report. Existing package directories are refused. An error or
+timeout fails the harness and leaves any partial output for inspection; use a
+fresh work directory on retry. Without the flag the existing walkthrough is
+unchanged. These commands require a source build and are not in v0.2.0.
+
+The baseline package contains one failing trace. The verify package contains no
+failing trace files and includes the recomputed `comparison.json`. Both snapshots
+still describe two retained traces; passing traces are not automatically added
+to the failure report. The child's baseline exit 1 and verify exit 0 remain in
+`command.json`, separate from the package's integrity result. This is not a
+portable test-result contract: packages exclude command output, MCP transcripts,
+source code, credentials and the original arbitrary Markdown report.
+
+Integrity verification does not verify privacy or authorship. Strict trace
+redaction does not remove all sensitive labels from snapshot metadata; review
+files before sharing. The comparison remains `partial` and `not_observed` does
+not mean a generally proven fix. See [offline package semantics](agents.md#share-a-captured-run-offline).
+No hosted model or test adapter is invoked, and repeating this scripted workflow
+does not record another independent agent or participant investigation.
+
 ## Recorded investigation on 2026-11-27
 
 See the [compact observation](benchmarks/2026-11-27-agent-walkthrough.json) for

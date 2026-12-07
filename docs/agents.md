@@ -164,6 +164,59 @@ failure-count PR comment. It preserves the child command's exit code. The report
 quotes every telemetry value as code, so a planted
 mention, link or image in an exception message stays plain text.
 
+## Share a captured run offline
+
+**Unreleased source feature:** build from this checkout; these commands are not
+in v0.2.0. After `geko run --report after -- <your test command>` finishes:
+
+```sh
+geko evidence preview --from after --json
+geko evidence pack --from after --out investigation-package
+geko evidence inspect --from investigation-package --json
+```
+
+The output directory must be new and its parent must already exist. Preview
+validates and lists the proposed files without writing them. Pack leaves the
+source unchanged, creates files with mode 0600 (subject to platform permissions)
+and publishes
+`manifest.json` last. An interrupted write can leave an incomplete directory;
+choose a new output path on retry. Do not pack while the producer is updating
+its report: files are read sequentially, not as an atomic database snapshot.
+
+Packages contain canonical `run.json`, `report.json`, a generated `README.md`,
+up to 25 single-trace OTLP JSON files and, when present, a comparison recomputed
+from its two snapshots. Other source files, including arbitrary Markdown,
+configuration and credentials, are ignored. Trace files must match their IDs;
+known report counts must match the files. Unavailable counts stay unknown even
+when some trace files were collected. Test assertion results are not included.
+
+Trace redaction defaults to `strict`, removing exception messages/stacks in
+favor of the existing type/hash representation. `--redaction best_effort` is an
+explicit alternative for preview/pack. Both reapply the default retained-field
+policy, so custom retained fields can be omitted. Snapshot labels and other
+metadata remain as captured and can still contain sensitive data. Review the
+files before sharing; neither mode promises a secret-free package.
+
+The `geko.evidence/v1` manifest records capture context, partial-data status,
+redaction policy and each file's size/SHA-256. Inspect checks the captured bytes,
+paths, IDs and metadata without loading Geko config, contacting a server,
+restoring data or executing content. `integrity_verified: true` confirms this
+check; `privacy_verified` remains false. Hashes do not authenticate the author.
+Coverage is retained-only and run membership is declared by the source report;
+missing failures do not prove a fix. Restore individual `traces/*.json` files
+through **Traces > All traces > Restore a trace** if needed; original run
+membership is not automatically restored.
+
+Inputs are bounded: 4 MiB and 2,048 spans per trace, 2 MiB for the run snapshot,
+64 KiB for report metadata, 5 MiB for a comparison, 128 KiB for the manifest,
+and 64 MiB total package payload. Pack buffers the bounded output; inspect
+retains the checksum-verified input for semantic validation. These are file
+limits, not a promise about process memory. Symlinks, nonregular files,
+unexpected package files and unsafe paths are rejected.
+
+Try the [packaged synthetic walkthrough](agent-walkthrough.md#include-a-portable-evidence-package)
+for a reproducible failing-run, source-repair and comparison example.
+
 ## Compare two runs
 
 **Unreleased source feature:** the commands and `baseline` Action input below

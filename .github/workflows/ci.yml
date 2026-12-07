@@ -47,6 +47,8 @@ jobs:
           python-version: '3.13'
       - name: Test release smoke validation
         run: python scripts/test-release-smoke.py
+      - name: Test packaged walkthrough validation
+        run: python scripts/test-agent-walkthrough.py
       - name: Build release archives without publishing
         uses: goreleaser/goreleaser-action@v7
         with:

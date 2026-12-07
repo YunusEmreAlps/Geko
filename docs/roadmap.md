@@ -151,6 +151,111 @@ adapters, excluding fixture construction and HTML/HTTP. It is one local mean,
 not p95, a before/after gain or hosted-runner evidence. The existing fixture and
 benchmark baseline remain unchanged. No further tuning was selected.
 
+### Phase 24 execution slice: offline run evidence packages (accepted 2026-12-07)
+
+The user requested other phases after committing `cdd1d93`. Implement a local,
+opt-in handoff of existing `geko run --report` artifacts; no custom test-result
+format, receiver, database, network fetch or replay is added. Keep commit ownership
+with the user. The missing producer fixture still gates phases 21–22/25.
+
+- [x] Add `geko evidence preview --from REPORT`, `pack --from REPORT --out NEW`
+      and `inspect --from PACKAGE`, with `--json`. Preview/pack accept
+      `--redaction strict|best_effort` (strict default). No config/credentials are
+      loaded by these offline commands. Pack refuses any existing output path;
+      it never deletes or replaces user data. Write the manifest last so failed
+      I/O cannot create a valid-looking package. Incomplete new output may remain.
+- [x] Add focused CLI/build/inspection files under `cmd/geko`, reuse
+      `ValidateRunSnapshot`, `CompareRunSnapshots`, the bounded OTLP restore parser
+      and `EncodeTraceJSON`. An in-memory span sink validates/sanitizes one trace
+      at a time; no SQLite writes. Limit to 25 trace files, 4 MiB per trace,
+      2 MiB snapshot, 64 KiB report metadata, 5 MiB optional comparison and
+      64 MiB total output; manifest at most 128 KiB. Pack buffers bounded output
+      before creating the destination; preview retains only digests/metadata.
+- [x] Canonicalize only run.json/report.json, optional comparison.json, selected
+      `traces/<canonical-id>.json` and a generated README.md. Ignore unrelated
+      source files and never copy an arbitrary source Markdown/config file.
+      Recompute comparison classifications from its two validated snapshots.
+      Reject filename/trace-ID mismatches and inconsistent run/report IDs/counts.
+      Unavailable reports keep unknown counts; partial trace files stay partial.
+- [x] Manifest `geko.evidence/v1` records run ID, capture/creation context,
+      declared collection/report states, exported count, redaction, canonical
+      relative filenames, bytes and SHA-256. Coverage is retained-only, run
+      membership report-declared, test results not included. Trace redaction is
+      reapplied; run metadata remains as captured. Checksums do not authenticate
+      authors, prove privacy or establish workload/exporter completeness.
+- [x] Access files through `os.Root`, reject symlinks/nonregular files and bound
+      directory enumeration. Inspect permits only declared fixed-format paths,
+      verifies every raw checksum/size, rejects extra package files and validates
+      semantic IDs/OTLP against the same captured bytes. Comparison candidate
+      metadata must equal the packaged run snapshot. It reports integrity verification, never privacy
+      verification. No automatic restoration or new zip/archive parser.
+- [x] RED/GREEN: command preview/pack/inspect round-trip, strict message removal,
+      omitted private/active source files, unknown versus zero, optional comparison
+      recomputation, existing output preservation, mismatched IDs, modified files,
+      unsafe manifest paths, oversized input, symlinks and cancellation. Then
+      full Go/static checks, focused Linux race and one independent review.
+
+Validation (2026-12-07): initial public-command tests failed with the missing
+command before implementation. The same-ID/conflicting comparison-candidate
+regression failed before its consistency fix and passed afterward. Final
+`go test ./... -count=1 -timeout=5m`, `go vet ./...`, Staticcheck v0.7.0 and
+`go mod tidy -diff` passed. All 11 evidence tests passed with Linux `-race`,
+including the two symlink cases skipped on Windows due to missing privilege.
+A freshly source-built Windows binary completed preview/pack/inspect on a
+synthetic unavailable report, preserving `listed_failures: null`, without
+loading a deliberately nonexistent config. CLI tests separately use an actual
+SQLite run snapshot and standalone OTLP trace fixture. The independent read-only
+review found the comparison consistency gap; its fix was re-reviewed with no
+remaining important findings. No UI/performance/released-binary claim is made.
+
+Status: this offline run-report slice is implemented and verified in source;
+it does not complete test-result selection or automatic package restoration
+in the full phase 24 proposal. Real producer output still gates phases 21–22/25.
+No commit, push or hosted workflow was performed.
+
+### Phase 25 execution slice: reproducible packaged walkthrough (2026-12-07)
+
+Reuse `scripts/agent-walkthrough.py` and its synthetic two-case Go workload.
+Add opt-in `--package-evidence` after each completed phase. Run the real offline
+preview/pack/inspect CLI with strict defaults, a new sibling `<phase>-package`
+directory and the existing isolated environment. Save a summary under the report,
+not inside the package. Require matching run ID, report counts/status, strict
+policy, expected comparison presence and successful integrity verification;
+never treat privacy as verified. Propagate errors/timeouts, preserve artifacts,
+and leave the existing no-flag behavior unchanged. Do not automate the source
+repair or represent this as a new coding-agent/participant investigation.
+
+- [x] Add `scripts/test-agent-walkthrough.py` tests for success, failed command,
+      inconsistent run/count/policy and missing integrity verification; observe RED.
+- [x] Implement packaging helper and optional flag, then rerun the tests.
+- [x] Run baseline, manually repair only scratch quote.go, then verify with the
+      same test workload using a fresh source-built binary. Inspect both packages
+      and ensure failure count 1 -> 0 remains separate from partial comparison.
+- [x] Update walkthrough/CLI docs and changelog; independent review and relevant
+      script/Go checks. Record results without claiming a new release or study.
+
+Validation (2026-12-07): six Python contract tests passed after initial RED
+(missing helper). The existing eleven release-smoke tests passed with loopback
+permissions; their initial sandbox run was blocked by WinError 10013. A fresh
+source-built binary completed both phases with real SDK exports/run/MCP checks.
+Baseline `6f3ba8a8d4930d80318ac794d78b60e8`: child exit 1, two tagged traces,
+one failing trace and one packaged trace. After manually restoring only the
+scratch quote.go, verify `a08a87f9e2fd9c3a618878c0b2cf9f7f`: child exit 0,
+two tagged traces, zero failing trace files, recomputed comparison included.
+Both workload hashes match (`9158aabd656f6ce62e13208aca016f186ab9f37361d0bca0823572ceab658757`).
+Both packages passed integrity checks, privacy remained unverified, and the
+comparison remained `partial` / `not_observed`. Explicit checks confirmed that
+command output, source and MCP transcripts were not included. Independent
+read-only review found no actionable defects. Generated artifacts remain under
+ignored `bin/phase25-packaged-walkthrough/`; no hosted workflow or release ran.
+
+Relevant Go checks (`go test ./cmd/geko ./examples/agent-investigation
+-count=1 -timeout=3m`) passed. A separate real baseline without the new flag
+preserved child exit 1 and created neither a package nor a package summary.
+
+This completes only the synthetic packaged-demo slice, not the external adapter,
+real-project/participant study or publication/adoption gates in phase 25.
+
 ### Product direction and sequencing
 
 The proposed outcome is: **connect a surprising test result to backend evidence,
@@ -339,7 +444,7 @@ with enough context to understand its limitations after the live data expires.
       selected test results, comparison context, timestamps, provenance and a
       versioned manifest. This extends current exports; it is not a new trace
       export implementation or a general attachment store.
-- [ ] Start with a local directory of bounded files and explicit export preview.
+- [x] Start with a local directory of bounded files and explicit export preview.
       Do not export auth/configuration secrets, arbitrary filesystem paths, raw
       test payloads or extra unretained attributes. Best-effort redaction remains
       best effort; never promise a secret-free archive.
@@ -347,9 +452,13 @@ with enough context to understand its limitations after the live data expires.
       relative paths before import. Reject traversal/symlink escapes and active
       content. Checksums detect modification; they do not authenticate the author.
       Imported text remains untrusted for HTML rendering and MCP consumers.
-- [ ] Preserve capture-time partial/missing states and the distinction between
+- [x] Preserve capture-time partial/missing states and the distinction between
       a recorded observation and a current server link. No automatic network
       fetch, request replay, code execution or ticket publishing.
+
+**Initial source slice:** offline run-report preview/pack/inspect is implemented
+(see the execution record above). Test-result selection and automatic package
+restoration remain proposed; standalone trace restoration uses the existing UI.
 
 **Acceptance:** round-trip selected evidence without adding excluded data;
 malformed packages fail safely; strict-mode exports keep their existing privacy

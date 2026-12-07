@@ -29,6 +29,42 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
 
 
+def package_evidence(binary, work, report, env, snapshot, status):
+    """Exercise the actual offline CLI; never copy arbitrary report artifacts."""
+    destination = work / (report.name + '-package')
+    require(not destination.exists() and not destination.is_symlink(),
+            'Evidence destination already exists; use a new work directory')
+    inspected = None
+    for mode in ('preview', 'pack', 'inspect'):
+        source = destination if mode == 'inspect' else report
+        command = [str(binary), 'evidence', mode, '--from', str(source), '--json']
+        if mode == 'pack':
+            command += ['--out', str(destination)]
+        result = subprocess.run(command, cwd=work, env=env, capture_output=True,
+                                text=True, encoding='utf-8', timeout=60)
+        require(result.returncode == 0, f'Evidence {mode} failed; inspect source report and any incomplete package')
+        observed = json.loads(result.stdout)
+        manifest = observed['manifest']
+        require(observed['mode'] == mode and manifest['format'] == 'geko.evidence/v1' and
+                manifest['run_id'] == snapshot['run_id'] and
+                manifest['report_status'] == status['telemetry_status'] and
+                manifest['listed_failures'] == status['failures'] and
+                manifest['exported_traces'] == status['failures'] and
+                manifest['trace_redaction'] == 'strict' and
+                manifest['comparison_included'] == (report / 'comparison.json').is_file(),
+                f'Evidence {mode} disagrees with the completed run report')
+        require(observed['privacy_verified'] is False and
+                observed['integrity_verified'] is (mode == 'inspect'),
+                f'Evidence {mode} returned unexpected verification guarantees')
+        inspected = observed
+    summary = dict(package=str(destination), run_id=snapshot['run_id'],
+                   exported_traces=inspected['manifest']['exported_traces'],
+                   comparison_included=inspected['manifest']['comparison_included'],
+                   integrity_verified=True, privacy_verified=False)
+    write_json(report / 'evidence-package.json', summary)
+    return summary
+
+
 class MCP:
     """Newline JSON-RPC transport to the actual `geko mcp` process."""
     def __init__(self, binary, cwd, env):
@@ -94,6 +130,8 @@ def main():
     parser.add_argument('--binary', required=True, type=Path)
     parser.add_argument('--work-dir', required=True, type=Path)
     parser.add_argument('--phase', required=True, choices=['baseline', 'verify'])
+    parser.add_argument('--package-evidence', action='store_true',
+                        help='preview, pack and inspect a strict offline package after the run')
     args = parser.parse_args()
     binary, work = args.binary.resolve(), args.work_dir.resolve()
     require(binary.is_file(), 'Build Geko first; --binary must exist')
@@ -188,8 +226,12 @@ def main():
             write_json(report / 'mcp-transcript.json', client.transcript)
         finally:
             client.close()
-    print(json.dumps({'phase': args.phase, 'exit_code': result.returncode, 'run_id': snapshot['run_id'],
-        'traces': snapshot['traces'], 'failing_traces': snapshot['failing_traces'], 'report': str(report)}))
+    summary = {'phase': args.phase, 'exit_code': result.returncode, 'run_id': snapshot['run_id'],
+        'traces': snapshot['traces'], 'failing_traces': snapshot['failing_traces'], 'report': str(report)}
+    if args.package_evidence:
+        status = json.loads((report / 'report.json').read_text(encoding='utf-8'))
+        summary['evidence_package'] = package_evidence(binary, work, report, env, snapshot, status)
+    print(json.dumps(summary))
 
 
 if __name__ == '__main__':

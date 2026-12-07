@@ -390,6 +390,7 @@ accepted span volume and attribute cardinality.
 | `geko run -- <command>` | Run a command with exporters pointing at Geko, then list the failures received meanwhile. See [Check a test run](agents.md#check-a-test-run). |
 | `geko version` | Print build information. |
 | `geko compare-runs --baseline ID_OR_FILE --candidate ID_OR_FILE` | Compare observed run groups, locally or with `--server`; `--json` returns structured results. Unreleased; see [Compare two runs](agents.md#compare-two-runs). |
+| `geko evidence preview\|pack\|inspect --from DIR` | Prepare or verify an offline run-report package; pack requires `--out NEW_DIR`. Unreleased; see [Share a captured run offline](agents.md#share-a-captured-run-offline). |
 
 The dashboard's data is also available as JSON on the dashboard listener, which
 is the shared HTTP listener unless `dashboard_addr` is set:
