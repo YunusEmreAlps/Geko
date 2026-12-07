@@ -48,7 +48,7 @@ Commands:
   backup <file>     Write a consistent copy of the database while Geko runs
   run [--server URL] -- <command>  Run a command and list failures tagged with its run ID
   failures --json   Query failures in the local database, or a server with --server
-  compare-runs --baseline ID_OR_FILE --candidate ID_OR_FILE [--json]  Compare observed run evidence
+  compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE [--json]  Compare observed run evidence
   evidence preview|pack|inspect --from DIR [--out NEW_DIR] [--json]  Prepare or verify an offline evidence package
   mcp       Serve read-only investigation tools over stdio (servers also serve /mcp)
   mcp setup claude-code|cursor|vscode [--server URL]  Register Geko with an MCP client

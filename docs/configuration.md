@@ -2,10 +2,16 @@
 
 Settings, storage limits, privacy modes, upgrades, the CLI and the JSON API. [Back to the README](../README.md).
 
-Copy [`geko.example.yaml`](../geko.example.yaml) to `geko.yaml` in the working
+Geko starts with defaults when no configuration file is present. To customize
+it, copy [`geko.example.yaml`](../geko.example.yaml) to `geko.yaml` in the working
 directory, or set `GEKO_CONFIG` to a YAML file. Nonempty environment variables
 override YAML. Most changes require a restart. **Settings** shows each value's
 source: default, YAML, or environment.
+
+[Startup settings](#startup-settings) · [Live settings](#live-settings) ·
+[Connection checks](#check-an-applications-connection) ·
+[Storage](#retention-and-capacity) · [Privacy](#privacy) ·
+[CLI/API](#cli-and-local-api) · [Upgrades](#upgrade-an-existing-installation)
 
 ## Live settings
 
@@ -236,6 +242,8 @@ application, batching, sampling, a different namespace or a configuration
 problem; Geko does not infer that the SDK is absent. No exporter endpoints
 are probed and no background observation worker is started.
 
+## Startup settings
+
 For the optional listeners, an explicitly empty `GEKO_GRPC_ADDR` disables gRPC,
 and an explicitly empty `GEKO_DASHBOARD_ADDR` restores the shared HTTP listener,
 even if YAML configures a separate address.
@@ -389,8 +397,8 @@ accepted span volume and attribute cardinality.
 | `geko backup <file>` | Write a consistent copy of the database to a new file, while the server runs. |
 | `geko run -- <command>` | Run a command with exporters pointing at Geko, then list the failures received meanwhile. See [Check a test run](agents.md#check-a-test-run). |
 | `geko version` | Print build information. |
-| `geko compare-runs --baseline ID_OR_FILE --candidate ID_OR_FILE` | Compare observed run groups, locally or with `--server`; `--json` returns structured results. Unreleased; see [Compare two runs](agents.md#compare-two-runs). |
-| `geko evidence preview\|pack\|inspect --from DIR` | Prepare or verify an offline run-report package; pack requires `--out NEW_DIR`. Unreleased; see [Share a captured run offline](agents.md#share-a-captured-run-offline). |
+| `geko compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE` | Compare observed run groups from IDs, snapshot files or verified package directories, locally or with `--server`; `--json` returns structured results. Unreleased; see [Compare two runs](agents.md#compare-two-runs). |
+| `geko evidence preview\|pack\|inspect --from DIR` | Prepare or verify an offline run-report package; pack requires `--out NEW_DIR`. Unreleased; see [Offline evidence packages](evidence.md). |
 
 The dashboard's data is also available as JSON on the dashboard listener, which
 is the shared HTTP listener unless `dashboard_addr` is set:

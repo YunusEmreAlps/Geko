@@ -3,6 +3,27 @@
 This checklist distinguishes implemented functionality from planned work.
 The release used for this validation is [v0.2.0](https://github.com/YunusEmreAlps/geko/releases/tag/v0.2.0).
 
+## Current state
+
+This page is an engineering ledger. For installation and daily use, start at the
+[documentation index](README.md). Recent work is available in the checkout;
+release availability must be checked against [the changelog](../CHANGELOG.md).
+
+| Area | State / next dependency |
+| --- | --- |
+| Observed span timing and root comparison | Implemented with bounded, qualified observations; [usage](investigate.md#inspect-observed-span-timing). |
+| Offline evidence packages | Preview, pack, inspect, readable summaries and verified package comparison implemented; [usage](evidence.md). |
+| Archive-backed browser validation | CI wiring implemented and local archived-binary browser run passed; hosted execution is a separate result. |
+| GitHub Action package upload | Next implementation slice; opt-in packaging is planned, not an existing Action input. |
+| Test-case pilot and case comparison (21–22) | Await a sanitized real producer report and stable case/attempt/trace identities. |
+| Client-attempt timing links and adapter (23/25) | Depend on the producer contract and demonstrated demand. |
+| Platform/project/participant gates | Need actual observations; source tests, agent reviews and synthetic fixtures cannot complete them. |
+
+[Detailed continuation plan](#agent-informed-continuation-2026-12-07) ·
+[Phase 20](#phase-20-close-release-and-real-project-confidence-gaps) ·
+[Phase 21](#phase-21-test-case-evidence-pilot) ·
+[Phase 24](#phase-24-portable-investigation-package)
+
 ## Proposed next phases (2026-12-07)
 
 **Status: implementation started for the slices below on 2026-12-07.**
@@ -255,6 +276,129 @@ preserved child exit 1 and created neither a package nor a package summary.
 
 This completes only the synthetic packaged-demo slice, not the external adapter,
 real-project/participant study or publication/adoption gates in phase 25.
+
+### Agent-informed continuation (2026-12-07)
+
+Product, architecture and validation agents reviewed phases 20–25 against HEAD
+`05d2005`. Preserve the user's commit ownership; no push, release or workflow
+run is authorized. The current tree started clean. Reuse existing CLI, reports,
+inspection, Action and study harnesses rather than create parallel systems.
+
+| Order / phase | Concrete deliverable | Acceptance / dependencies |
+| --- | --- | --- |
+| Implemented / 24 | Existing `compare-runs` accepts verified package directories, alongside IDs and run.json files | Verify every package artifact; compare the snapshots from the exact checked bytes; preserve partial/unavailable and existing JSON schema. No config/DB/network for two packages. |
+| Implemented / 20 | Browser check on the same extracted snapshot archive | Pass checksummed Linux archive to the existing browser job, verify/extract and record archive/binary digest+version; reuse browser-checks.mjs. Snapshot execution is separate from published/native evidence. |
+| Implemented / 24 | Human-readable inspect summary | Explicit integrity result, capture time, unknown versus zero, truncation and comparison presence; JSON unchanged. |
+| Next / 20 + 24 | Opt-in evidence package in the existing Action | Default off; strict preview/pack/inspect; only verified package uploaded when opted in; unavailable/not_requested status and no raw fallback; preserve test exit code. Requires compatible source/new binary, not v0.2.0. |
+| External / 20 | Installation and actual-project evidence | Existing release validation matrix, native platform records, monolith and multi-service trials; measured task results. Do not substitute source/synthetic checks. |
+| Input-gated / 21 | One form-test result -> explicit trace correlation CLI pilot | Inspect real sanitized producer output first; versioned bounded case/attempt/outcome contract; keep declared verdict, observed evidence and unavailable telemetry distinct. No request execution or raw bodies/headers. |
+| After 21 / 22 | Case-aware comparison | Stable case/attempt identities, selection/workload/context compatibility; distinguish skipped/unexecuted/unavailable from passing. No inferred fix. |
+| After 21 / 23 | Slow client attempt -> cited server sample | Separate client latency from span duration; preserve timing limits and sampling qualifications. Existing span timing is already implemented. |
+| Deferred / 24 | Package restoration or selected test results | Test results depend on 21. Restoration needs explicit auth/write/duplicate/partial-import/provenance design; no auto-restored run membership. |
+| Conditional / 25 | One external adapter + actual adoption | Select producer from inspected demand, reuse 21 contract, real five-participant study; synthetic demo already done. No stars/usage guarantee or silent telemetry. |
+
+Decision: product review prefers Action integration for CI reach; architecture
+review prefers offline comparison for the smallest independently verifiable
+continuation. Validation review identifies the remaining split between the
+archive smoke binary and separately source-built browser binary; prioritize
+checksummed-archive browser wiring next, without a second harness. Implement
+package-directory comparison first using the existing command (rather than another compare subcommand), then plan Action integration
+with separate failure/compatibility handling. Bulk restoration/UI is larger and
+adds writes; arbitrary run.json alone does not verify the whole package.
+
+Implementation plan (writing-plans / executing-plans / TDD):
+- [x] Add `cmd/geko/evidence_compare_test.go`: two packages, mixed snapshot/package,
+      same IDs, tampered artifact on either side, plain directory rejection,
+      unavailable counts, no config access and cancellation; observe RED.
+- [x] Refactor `evidence_inspect.go` into a shared verified reader returning the
+      manifest and typed snapshot from checksum-verified captured bytes. Keep
+      `inspectEvidence` wrapper/output stable; release bulk data before next side.
+- [x] Route directory sources in `compare_runs.go:loadRunSnapshot` through that
+      reader. Keep ID/file/server behavior and CompareRunSnapshots/Markdown/JSON.
+      Retain all existing package count/size/path/semantic checks; never inspect
+      then reopen run.json. Process the two packages sequentially.
+- [x] Document source-only package usage and capture-time limitations, run focused
+      and full Go/static checks plus a source-built demo package comparison, and
+      obtain independent read-only review. No new benchmark claim or DB write.
+
+Validation (2026-12-07): initial package comparison tests failed on unsupported
+directory reads before implementation; focused tests passed after routing through
+the verified reader. `go test ./... -count=1 -timeout=5m`, `go vet ./...`,
+Staticcheck v0.7.0 and `go mod tidy -diff` passed. Linux focused `-race` passed
+15 top-level tests, including both symlink cases unavailable on Windows. The
+source-built binary compared the previous synthetic baseline/verify packages
+without a server or valid config, preserving `partial` / `not_observed` and the
+existing JSON schema. Independent review found no important defects; its help
+banner encoding cleanup was applied and focused CLI tests rerun successfully.
+No commits, release/hosted workflow, schema or writer changes were performed.
+
+### Phase 20 continuation: archive-backed browser checks (2026-12-07)
+
+Use the Linux/amd64 archive produced and checksum-checked by `release-snapshot`
+in the existing Playwright browser job. Keep source workspace unit tests, but
+remove its second Go build. Pass archive + checksums through a dedicated job
+artifact, verify/extract in the browser job and run the existing harness.
+
+- [x] Add stdlib Python contract tests for archive checksum mismatch/missing or
+      duplicate entry, binary mismatch, version mismatch and provenance output;
+      observe RED before implementing `scripts/snapshot-provenance.py`.
+- [x] Verify SHA-256 of the archive against checksums, match the extracted binary
+      against the regular root `geko` archive member, then check its version is
+      the archive version and linux/amd64. Record archive/binary digests, version,
+      commit and `ci_snapshot` scope; no browser-success claim from provenance.
+- [x] Wire `needs: release-snapshot`, upload/download the same archive and checksum
+      file, use Python in the existing Playwright container, preserve browser
+      screenshots/results and add provenance beside them. No workflow dispatch.
+- [x] Run helper/smoke/workspace tests and a local archived-binary browser check
+      where supported; record source/local snapshot vs hosted/released evidence
+      separately. Independent review, documentation and no commit/push.
+
+Validation (2026-12-07): initial helper tests failed because the implementation
+was absent. Seven helper tests now pass, including a real-version regression:
+the local archive check first rejected the genuine multi-line version/VCS output;
+a failing test reproduced it and the verifier now checks only the first-line
+version header. Six existing walkthrough tests, eleven release-smoke tests and
+four workspace unit tests passed. CI YAML parsed and the browser job has no
+source rebuild. Independent read-only review found no important defects.
+
+A Linux/amd64 source build stamped `0.2.0-SNAPSHOT-local-validation` was packed
+locally with Python tarfile (not GoReleaser or a published archive), checksummed,
+extracted in `mcr.microsoft.com/playwright:v1.56.1-noble`, and checked against its
+archive member and real version output. The unchanged browser harness completed
+with exit 0; screenshots, log and provenance remain under ignored
+`bin/snapshot-browser-validation/`. Initial image download was slow; a cached
+retry completed before the actual browser run. This validates the local archive
+consumer path, not a hosted upload/download job or a released/native platform.
+No workflow was dispatched, release published, commit made or user data changed.
+
+### Phase 24 continuation: readable evidence summaries (2026-12-07)
+
+Implement the previously selected CLI presentation slice using existing typed,
+validated metadata. Preserve all JSON keys/values and artifact bytes. Show UTC
+capture/package timestamps, listed failures (unknown vs numeric), exported files,
+truncation, optional comparison presence, payload bytes, explicit integrity and
+privacy status. Preview/pack do not claim successful package inspection; only a
+successful inspect says verified. Retain privacy/authorship and retained-only
+qualifications; no relative-age claims, metadata labels or additional I/O.
+
+- [x] Add public-command regressions for unknown vs zero, inspection vs preview/
+      pack guarantees, timestamps, truncated capture/comparison presence and
+      failure-before-output; observe RED before changing text output.
+- [x] Extend the existing text branch in `cmd/geko/evidence.go`, keeping JSON and
+      verifier/package construction unchanged. Reuse existing bounded fixtures.
+- [x] Run focused/full Go tests and static checks, verify actual binary output
+      against previous demo packages, update documentation and obtain a read-only
+      independent review. Preserve all earlier uncommitted work; no commit/push.
+
+Validation (2026-12-07): both new public-command regressions failed before the
+text changes and passed afterward. Focused evidence/package-comparison tests,
+`go test ./... -count=1 -timeout=5m`, `go vet ./...` and Staticcheck v0.7.0
+passed. The source-built binary inspected the earlier actual SDK failing-trace
+package (listed failures 1) and synthetic unavailable package (unknown, zero
+exported files) without a valid config or running server. JSON regressions
+passed; package bytes and verification logic were not changed. Independent
+read-only review found no important defects. No browser/race run was needed for
+this local text-only branch; no hosted/release/commit action was performed.
 
 ### Product direction and sequencing
 

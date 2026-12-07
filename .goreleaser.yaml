@@ -21,6 +21,8 @@ archives:
     files:
       - LICENSE
       - README.md
+      - docs/README.md
+      - docs/evidence.md
       - docs/agents.md
       - docs/architecture.md
       - docs/configuration.md

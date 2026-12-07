@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Clarify evidence CLI summaries with explicit integrity/privacy status, UTC
+  timestamps, unknown versus zero counts, truncation and comparison presence.
+  Keep preview timestamps provisional and preserve JSON/package formats.
+
+- Run CI browser checks against the checksummed Linux snapshot archive instead
+  of a separate source build. Record archive/binary digests, version and commit
+  alongside browser artifacts; validate provenance with focused contract tests.
+
+- Accept integrity-checked evidence package directories in `compare-runs`,
+  reusing the exact verified snapshot bytes and existing partial-data semantics.
+  Preserve ID/file inputs and reject changes to any packaged artifact.
+
 - Extend the existing synthetic run/MCP walkthrough with opt-in strict evidence
   packaging and integrity checks for both phases, preserving partial comparison
   semantics and separate child exit codes. Add contract tests to CI.

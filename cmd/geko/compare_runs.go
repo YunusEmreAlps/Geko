@@ -48,6 +48,17 @@ func loadRunSnapshot(ctx context.Context, source, server, token string) (investi
 		defer store.Close()
 		return store.RunSnapshot(ctx, source)
 	}
+	if err := ctx.Err(); err != nil {
+		return investigation.RunSnapshot{}, err
+	}
+	info, err := os.Stat(source)
+	if err != nil {
+		return investigation.RunSnapshot{}, err
+	}
+	if info.IsDir() {
+		_, snapshot, err := readEvidenceSnapshot(ctx, source)
+		return snapshot, err
+	}
 	file, err := os.Open(source)
 	if err != nil {
 		return investigation.RunSnapshot{}, err
@@ -72,8 +83,8 @@ func compareRunsCommand(ctx context.Context, args []string, out io.Writer) error
 	defer cancel()
 	flags := flag.NewFlagSet("compare-runs", flag.ContinueOnError)
 	flags.SetOutput(out)
-	baseline := flags.String("baseline", "", "baseline run ID or run.json path")
-	candidate := flags.String("candidate", "", "candidate run ID or run.json path")
+	baseline := flags.String("baseline", "", "baseline run ID, run.json path or evidence package directory")
+	candidate := flags.String("candidate", "", "candidate run ID, run.json path or evidence package directory")
 	server := flags.String("server", "", "query a server; set GEKO_TOKEN for read access")
 	asJSON := flags.Bool("json", false, "write structured comparison")
 	if err := flags.Parse(args); err != nil {
@@ -83,7 +94,7 @@ func compareRunsCommand(ctx context.Context, args []string, out io.Writer) error
 		return err
 	}
 	if flags.NArg() != 0 || *baseline == "" || *candidate == "" {
-		return errors.New("usage: geko compare-runs --baseline ID_OR_FILE --candidate ID_OR_FILE [--server URL] [--json]")
+		return errors.New("usage: geko compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE [--server URL] [--json]")
 	}
 	var result investigation.RunComparison
 	if investigation.ValidRunID(*baseline) && investigation.ValidRunID(*candidate) && *server == "" {

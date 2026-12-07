@@ -4,8 +4,7 @@ Run one Geko for several applications or teammates: in Docker with a token, or o
 
 ## Docker with a token
 
-The README's `docker run --network host` example uses Geko's default loopback
-listener. To use Docker bridge networking and publish a port, configure an access token and an address
+To use Docker bridge networking and publish a port, configure an access token and an address
 reachable inside the container. A non-loopback address also requires
 `GEKO_ALLOW_PLAINTEXT=true`, which confirms that only a trusted network or a TLS
 proxy can reach it. This example publishes the port on the Docker host's loopback
@@ -14,7 +13,7 @@ interface. [Docker port publishing](https://docs.docker.com/engine/network/port-
 ```sh
 export GEKO_ACCESS_TOKEN="$(openssl rand -hex 32)"
 docker run --rm -p 127.0.0.1:4318:4318 -v geko-data:/data \
-  -e GEKO_ACCESS_TOKEN -e GEKO_LISTEN_ADDR=0.0.0.0:4318 -e GEKO_ALLOW_PLAINTEXT=true geko
+  -e GEKO_ACCESS_TOKEN -e GEKO_LISTEN_ADDR=0.0.0.0:4318 -e GEKO_ALLOW_PLAINTEXT=true ghcr.io/yunusemrealps/geko
 ```
 
 Open <http://127.0.0.1:4318> and sign in with the token. The browser stays signed
@@ -47,7 +46,7 @@ docker compose pull geko && docker compose up -d
 ```
 
 This runs the published image `ghcr.io/yunusemrealps/geko`. Set `GEKO_VERSION`
-in `.env` to pin a release, such as `0.1.0`, or run `docker compose up -d --build`
+in `.env` to pin a release, such as `0.2.0`, or run `docker compose up -d --build`
 to build the checkout instead.
 
 - **Access token** (`GEKO_ACCESS_TOKEN`): signs in to the dashboard with full

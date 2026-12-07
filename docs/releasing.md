@@ -8,9 +8,37 @@ Pushing a `v*` tag runs [`release.yml`](../.github/workflows/release.yml):
    archives for Linux, macOS and Windows on amd64 and arm64 to GitHub Releases.
 2. The `image` job builds the Dockerfile for `linux/amd64` and `linux/arm64`
    with the tag as the version and pushes it to `ghcr.io/yunusemrealps/geko`,
-   tagged with the version (`0.1.0`), its minor series (`0.1`) and `latest`.
+   tagged with the release version, its minor series and `latest`.
+
+## Snapshot browser validation
+
+Source CI passes the Linux/amd64 GoReleaser snapshot archive and `checksums.txt`
+from `release-snapshot` to the Playwright job. That job checks the archive,
+extracts its binary and runs the existing browser harness without another Go
+build. `scripts/snapshot-provenance.py` verifies the extracted bytes against the
+unique regular `geko` archive member and checks the binary version/architecture.
+
+The `browser-checks` artifact includes `snapshot-provenance.json` beside the
+screenshots: archive name/SHA-256, binary SHA-256/version, workflow checkout
+commit and `ci_snapshot` scope. Provenance alone does not mean browser tests
+passed; use the browser job's actual result. Checksums establish consistency,
+not authorship, and the commit field records workflow context rather than an
+independent source attestation. Use this helper only with the same trusted CI
+build, not arbitrary downloaded executable archives. Output files are never
+overwritten.
+
+Run the small contract suite with `python scripts/test-snapshot-provenance.py`.
+This snapshot path does not complete published-release, native macOS/ARM64,
+package-manager or participant validation. Those remain separate gates.
 
 ## Steps
+
+Choose the intended version first; `0.2.1` below is an example, not a scheduled
+release. Keep the same value for tagging, downloads and package manifests:
+
+```sh
+VERSION=0.2.1
+```
 
 1. Check that CI passes on `master`, including the release snapshot job.
 2. Move the entries under **Unreleased** in [CHANGELOG.md](../CHANGELOG.md) to a
@@ -18,33 +46,37 @@ Pushing a `v*` tag runs [`release.yml`](../.github/workflows/release.yml):
 3. Tag and push. The tag is public as soon as it is pushed:
 
    ```sh
-   git tag -a v0.1.0 -m "Geko v0.1.0"
-   git push origin v0.1.0
+   git tag -a "v$VERSION" -m "Geko v$VERSION"
+   git push origin "v$VERSION"
    ```
 
 4. Verify the release:
 
    ```sh
-   gh release view v0.1.0
-   gh release download v0.1.0 --pattern 'checksums.txt' --pattern 'geko_*_linux_amd64.tar.gz'
+   gh release view "v$VERSION"
+   gh release download "v$VERSION" --pattern 'checksums.txt' --pattern 'geko_*_linux_amd64.tar.gz'
    sha256sum --check --ignore-missing checksums.txt
-   docker run --rm ghcr.io/yunusemrealps/geko:0.1.0 version
+   docker run --rm "ghcr.io/yunusemrealps/geko:$VERSION" version
    ```
 
 5. Update the Scoop manifest and Homebrew formula from the published
    `checksums.txt`, and commit them:
 
    ```sh
-   python scripts/update-packages.py 0.1.0
+   python scripts/update-packages.py "$VERSION"
    git add bucket/geko.json Formula/geko.rb
    ```
 
    Check an installed release locally without publishing or modifying client
-   files: `python scripts/release-smoke.py /path/to/geko --version 0.2.0`.
-   It verifies version, seeded demo readiness/failure data and MCP absolute
-   paths. Windows v0.2.0 passed this check on 2026-11-23 after checksum-verified
-   `install.ps1` installation into ignored `bin/`, without changing PATH.
-   Linux/macOS, package-manager installs and the hosted Action remain unverified.
+   files: `python scripts/release-smoke.py /path/to/geko --version "$VERSION"`.
+   This checks version, seeded demo readiness/failure data, referenced asset
+   delivery and MCP paths; asset delivery alone is not browser execution.
+   The dated [published-release record](benchmarks/2026-11-27-release-validation.md)
+   covers Windows/Linux installers and Linux Homebrew for v0.2.0. Native macOS,
+   Scoop, ARM64 execution and hosted Action results remain separate unexecuted
+   gates in that record. Use the existing
+   [release-validation workflow](../.github/workflows/release-validation.yml)
+   for those paths and retain each actual result; prepared jobs are not results.
 
 6. Re-record the demo walkthrough with the release binary, and replace the
    screenshots in `docs/media` if the dashboard changed:

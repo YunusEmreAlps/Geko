@@ -122,11 +122,37 @@ func evidenceCommand(ctx context.Context, args []string, out io.Writer) error {
 		return json.NewEncoder(out).Encode(result)
 	}
 	var text strings.Builder
-	fmt.Fprintf(&text, "Geko evidence %s\nRun: %s\nReport: %s; snapshot: %s\nExported traces: %d\nTrace redaction: %s; metadata: as captured\n", mode, manifest.RunID, manifest.ReportStatus, manifest.SnapshotStatus, manifest.ExportedTraces, manifest.TraceRedaction)
+	fmt.Fprintf(&text, "Geko evidence %s\nRun: %s\nCaptured at: %s\nPackage timestamp: %s", mode, manifest.RunID, manifest.CapturedAt.UTC().Format(time.RFC3339Nano), manifest.CreatedAt.UTC().Format(time.RFC3339Nano))
+	if mode == "preview" {
+		text.WriteString(" (proposed; no package written)")
+	}
+	text.WriteByte('\n')
+	if mode == "inspect" {
+		text.WriteString("Integrity: verified (checksums, sizes and metadata)\n")
+	} else {
+		text.WriteString("Integrity: not verified (run inspect on the completed package)\n")
+	}
+	text.WriteString("Privacy: not verified\n")
+	fmt.Fprintf(&text, "Report: %s; snapshot: %s\nListed failures: ", manifest.ReportStatus, manifest.SnapshotStatus)
+	if manifest.ListedFailures == nil {
+		text.WriteString("unknown\n")
+	} else {
+		fmt.Fprintf(&text, "%d\n", *manifest.ListedFailures)
+	}
+	truncated, comparison := "no", "not included"
+	if manifest.Truncated {
+		truncated = "yes"
+	}
+	if manifest.ComparisonIncluded {
+		comparison = "included (captured; see comparison.json)"
+	}
+	fmt.Fprintf(&text, "Exported traces: %d\nTruncated: %s\nComparison: %s\nPayload bytes: %d\n", manifest.ExportedTraces, truncated, comparison, manifest.TotalBytes)
+	text.WriteString("Run membership: declared by the source report\nTest assertions: not included\n")
+	fmt.Fprintf(&text, "Trace redaction: %s; metadata: as captured\n", manifest.TraceRedaction)
 	for _, file := range manifest.Files {
 		fmt.Fprintf(&text, "  %s (%d bytes)\n", file.Path, file.Bytes)
 	}
-	text.WriteString("Retained observations only; test assertions are not included. Checksums do not authenticate authors or verify privacy. Review metadata before sharing.\n")
+	text.WriteString("Retained observations only; missing failures do not prove a fix. Checksums do not authenticate authors or verify privacy. Review metadata before sharing.\n")
 	_, err = io.WriteString(out, text.String())
 	return err
 }

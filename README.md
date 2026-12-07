@@ -14,6 +14,7 @@
     <a href="#connect-your-application">Connect your app</a> ·
     <a href="docs/investigate.md">Investigate</a> ·
     <a href="docs/server.md">Run for a team</a> ·
+    <a href="docs/README.md">Documentation</a> ·
     <a href="docs/configuration.md">Configuration</a> ·
     <a href="#how-geko-compares">Compare</a>
   </p>
@@ -33,17 +34,17 @@ online store with separate order, inventory, and payment services.*
   successful response.
 - **Hands the failure to your coding agent.** `geko mcp setup` registers Geko
   with Claude Code, Cursor or VS Code, and one `investigate_group` call gives
-  the agent the stack trace, a successful request to compare with, and the
-  release the failure started in. A [GitHub Action](docs/agents.md#report-failures-on-pull-requests)
+  the agent captured exception evidence and, when available, a successful
+  comparison and observed version context. A [GitHub Action](docs/agents.md#report-failures-on-pull-requests)
   comments the failing traces of a test run on the pull request.
 - **Runs entirely on your machine.** A single process receives OTLP/HTTP and optional OTLP/gRPC,
   stores spans in SQLite with retention and a size limit, and serves the
   dashboard on a loopback address by default.
-- **Is careful with data.** An attribute allowlist drops headers, cookies,
-  bodies, and full URLs before anything is stored, and e-mail addresses, card
-  numbers, IBANs and Turkish identity numbers are masked. A `strict` mode, the
-  default on a token-protected server, keeps only exception types and message
-  hashes.
+- **Filters before storage.** An attribute allowlist and best-effort redaction
+  omit payload/credential fields and mask recognizable sensitive values.
+  `strict` mode keeps exception types and message hashes instead of raw messages
+  and stacks. Free-form labels can still contain sensitive data; review exports
+  before sharing. See [Privacy](docs/configuration.md#privacy).
 - **Diagnoses the Collector.** Collector Doctor checks pipeline wiring and
   reports refused telemetry, export failures, and queue pressure.
 - **Shows where trace volume comes from.** Telemetry Budget reports hourly
@@ -55,11 +56,27 @@ See Geko on a synthetic dataset before you instrument anything. `geko demo`
 seeds six hours of traces from seven services into a temporary database,
 serves it, and opens the dashboard; stopping it deletes the data.
 
+[Install Geko](#install), then run:
+
+```sh
+geko demo
+```
+
+<details>
+<summary>Run from source instead</summary>
+
+Use the Go version declared in [go.mod](go.mod), then:
+
 ```sh
 git clone https://github.com/YunusEmreAlps/geko.git
 cd geko
 go run ./cmd/geko demo
 ```
+
+For the commands below, replace `geko` with `go run ./cmd/geko` from the
+repository root. Embedded dashboard changes also require a restart.
+
+</details>
 
 Open **Traces → Error groups**, select `java.net.http.HttpTimeoutException`,
 and open a trace: the evidence span is the payment gateway call that timed
@@ -76,14 +93,18 @@ web-frontend release that made those timeouts frequent.
 
 </details>
 
-To try it with your own traces, start Geko and send one:
+To keep traces from your own application, stop the temporary demo and start
+Geko with persistent storage:
 
 ```sh
-go run ./cmd/geko serve --open
+geko serve --open
 ```
 
-In a second terminal, send a synthetic multi-service trace from the
-repository root:
+The dashboard is at <http://127.0.0.1:4318>. A trace ID appears only after its
+export reaches Geko; SDKs can buffer exports before sending them.
+
+To generate a sample, use Go and a checkout of this repository. In a second
+terminal, run the synthetic multi-service example from the checkout root:
 
 ```sh
 # bash / zsh
@@ -115,7 +136,7 @@ Refresh **Failures** and open **POST /checkout**. More examples:
 | Homebrew | `brew tap yunusemrealps/geko https://github.com/YunusEmreAlps/geko`, then `brew install yunusemrealps/geko/geko`. |
 | Release archive | Download `geko_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows) from [GitHub Releases](https://github.com/YunusEmreAlps/geko/releases), check it against `checksums.txt`, extract it, and run `./geko serve`. |
 | Go | `go install github.com/YunusEmreAlps/geko/cmd/geko@latest`, then `geko serve`. Replace `latest` with a tag to pin a version. |
-| Docker | `docker run --rm --network host -v geko-data:/data ghcr.io/yunusemrealps/geko`, or build it with `docker build -t geko .` |
+| Docker | Use the [token-protected bridge-network example](docs/server.md#docker-with-a-token), or build locally with `docker build -t geko .`. |
 
 The install scripts verify the archive against the release's `checksums.txt`
 and take `GEKO_VERSION` to pin a release. `geko demo` and `serve --open` are
@@ -143,7 +164,11 @@ $env:OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf'
 $env:OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = 'http://127.0.0.1:4318/v1/traces'
 ```
 
-Send a request to your application, then open **Settings → Receiver**. It shows
+The application must already have OpenTelemetry instrumentation; environment
+variables alone do not instrument it. Set them before starting the application.
+
+Send a request to your application, then open **Connect** for a delivery check,
+or **Settings → Receiver** for counters. It shows
 the effective trace endpoint, the last accepted export, and rejection counts by
 reason.
 
@@ -152,12 +177,16 @@ OTLP/gRPC, a separate dashboard port and receiver limits are in
 
 ## Documentation
 
+[Browse all documentation](docs/README.md), including source-only features,
+maintainer guides and validation evidence.
+
 | Guide | Covers |
 | --- | --- |
 | [Investigate a failure](docs/investigate.md) | Failures, saved project views, the service map and waterfall, applications, comparing with a success, version regressions, error groups and triage, notifications, moving a trace |
 | [Run Geko for a team](docs/server.md) | Docker with a token, Compose with Caddy, access, ingest, read and triage tokens, roles, sign-in through a proxy, the audit log, token reload |
 | [Recorded agent investigation](docs/agent-walkthrough.md) | A genuine agent investigation of a deliberate fixture: MCP evidence, source-linked fix and repeated run verification |
-| [Coding agents and test runs](docs/agents.md) | `geko failures --json`, MCP over stdio and HTTP, `geko run` |
+| [Coding agents and test runs](docs/agents.md) | CLI/MCP access, `geko run`, run comparisons and the GitHub Action |
+| [Offline evidence packages](docs/evidence.md) | Preview, strict packaging, inspection and comparisons without a live server; source build required |
 | [Connect your application](docs/connect.md) | Delivery diagnostics, ports, OTLP/gRPC, receiver limits |
 | [Configuration and reference](docs/configuration.md) | Every setting, retention and capacity, privacy modes, upgrades, CLI, JSON API |
 | [Collector Doctor](docs/collector-doctor.md) | Diagnose Collector pipelines, export failures and queue pressure |
@@ -211,7 +240,10 @@ node scripts/record-walkthrough.mjs bin/geko docs/media
 
 CI also runs staticcheck, govulncheck, race tests, `go mod tidy -diff`, and a
 Docker smoke test with the JSON exporters. CI also builds a release snapshot,
-verifies the archive checksums, and runs the Linux amd64 binary. Run
+verifies the archive checksums, and runs the Linux amd64 binary. Its browser
+job downloads that same snapshot archive and records archive/binary hashes and
+version beside the screenshots; it does not rebuild another binary. Snapshot
+checks are separate from published-release/platform validation. Run
 `goreleaser release --snapshot --clean` locally to generate the same archives
 in `dist/`. Pushing a `v*` tag publishes checksummed archives for Linux, macOS,
 and Windows on amd64 and arm64, and a `linux/amd64` and `linux/arm64` image to

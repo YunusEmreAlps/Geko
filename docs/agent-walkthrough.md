@@ -114,7 +114,7 @@ source code, credentials and the original arbitrary Markdown report.
 Integrity verification does not verify privacy or authorship. Strict trace
 redaction does not remove all sensitive labels from snapshot metadata; review
 files before sharing. The comparison remains `partial` and `not_observed` does
-not mean a generally proven fix. See [offline package semantics](agents.md#share-a-captured-run-offline).
+not mean a generally proven fix. See [offline package semantics](evidence.md).
 No hosted model or test adapter is invoked, and repeating this scripted workflow
 does not record another independent agent or participant investigation.
 
