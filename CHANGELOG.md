@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add English/Turkish documentation with a guide-preserving language selector,
+  12 reviewed Turkish guides and localized navigation/development notices.
+  Preserve command examples, shared screenshots and stable heading anchors;
+  check both locale builds, language metadata and translation coverage in CI.
+
 - Add a docs-only Docusaurus site under `website`, sharing an explicit allowlist
   of Markdown guides, with development-version labels, a getting-started guide,
   Netlify configuration and independent CI/build/audit checks. Preserve the Go

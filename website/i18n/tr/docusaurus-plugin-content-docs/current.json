@@ -1,0 +1,26 @@
+{
+  "version.label": {
+    "message": "Geliştirme",
+    "description": "The label for version current"
+  },
+  "sidebar.guides.category.Start": {
+    "message": "Başlangıç",
+    "description": "The label for category 'Start' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Investigate": {
+    "message": "İnceleme",
+    "description": "The label for category 'Investigate' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Configure and operate": {
+    "message": "Yapılandırma ve yönetim",
+    "description": "The label for category 'Configure and operate' in sidebar 'guides'"
+  },
+  "sidebar.guides.category.Telemetry tools": {
+    "message": "Telemetri araçları",
+    "description": "The label for category 'Telemetry tools' in sidebar 'guides'"
+  },
+  "sidebar.guides.doc.Overview": {
+    "message": "Genel bakış",
+    "description": "The label for the doc item 'Overview' in sidebar 'guides', linking to the doc README"
+  }
+}

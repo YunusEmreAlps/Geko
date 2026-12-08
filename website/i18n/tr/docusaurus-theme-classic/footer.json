@@ -1,0 +1,22 @@
+{
+  "link.title.Geko": {
+    "message": "Geko",
+    "description": "The title of the footer links column with title=Geko in the footer"
+  },
+  "link.item.label.Source and issues": {
+    "message": "Kaynak kodu ve geri bildirim",
+    "description": "The label of footer link with label=Source and issues linking to https://github.com/YunusEmreAlps/geko"
+  },
+  "link.item.label.Releases": {
+    "message": "Sürümler",
+    "description": "The label of footer link with label=Releases linking to https://github.com/YunusEmreAlps/geko/releases"
+  },
+  "link.item.label.MIT license": {
+    "message": "MIT lisansı",
+    "description": "The label of footer link with label=MIT license linking to https://github.com/YunusEmreAlps/geko/blob/master/LICENSE"
+  },
+  "copyright": {
+    "message": "Geko · OpenTelemetry trace inceleme aracı",
+    "description": "The footer copyright"
+  }
+}

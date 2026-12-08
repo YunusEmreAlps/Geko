@@ -61,6 +61,70 @@ screenshots remain under ignored `bin/docusaurus-validation/`. The existing
 Go CI and runtime were not changed; no hosted CI, Netlify site, release or commit
 was created. The empty sibling Geko Docs folder remains untouched.
 
+## Documentation locales (approved 2026-12-08)
+
+Goal: keep English at `/` and publish complete Turkish guides at `/tr/`, with a
+native language switcher preserving the current guide. Use Docusaurus i18n, no
+external translation service or duplicate app frontend. Translate all 12 public
+guides, navbar/sidebar/footer/development notice, preserve code/API/config names,
+source-only labels, privacy qualifications and missing-vs-zero semantics. Keep
+explicit English heading IDs in Turkish to preserve existing cross-doc anchors;
+reuse original screenshots with a disclosure that their UI text is English.
+Only en/tr are enabled until another locale has reviewed content.
+
+- [x] RED: expand built-site acceptance to both locales, exact route/hreflang/
+      lang coverage, translated content and missing-translation checks.
+- [x] Root config/UI + overview/getting-started; parallel independent translation
+      batches A (configuration/agents), B (investigate/server/evidence), C
+      (connect/collector/budget/compatibility/walkthrough), each reviewed.
+- [x] Production build + localized links/assets, 24 pages across locale sitemaps, no excluded
+      routes/data in either locale. Verify language switching and responsive
+      light/dark views, all translated guides present, no runtime errors.
+- [x] Update site-maintainer docs, translation policy and CI checks; independent
+      reviews and record validation. No commit/push/hosted deploy.
+
+Validation (2026-12-08): source HEAD `3271f51` started clean. Expanded tests
+first failed for missing Turkish routes/content. All 12 guides are now
+translated; separate read-only reviews of three translation batches found no
+important defects. Integration review also found no important defects; four
+inherited English accessibility messages were translated after review.
+
+Both locale builds compile with strict broken-link/anchor checks. Five built-site
+tests pass on Windows Node 22.21.1 and clean Linux Node 22.20.0/npm 10.9.3.
+They validate both 12-page sitemap allowlists, language/hreflang metadata,
+localized development notices and edit-source links, references/assets,
+excluded engineering records, translation presence and unchanged code fences.
+The final Linux build includes the accessibility correction; npm audit reports
+zero vulnerabilities. All 68 translated H2-H6 headings retain explicit IDs.
+
+Production Chromium checks passed 80 locale/theme/page/width combinations
+(English/Turkish, light/dark, 320/390/768/1440), plus four actual language
+switches on mobile/desktop preserving the guide, heading hash and query string.
+No outer-page overflow or runtime errors were observed; mobile drawer geometry
+was checked after animations. Turkish content and development scope render
+with JavaScript disabled. Desktop light/mobile dark captures were visually
+inspected. Artifacts remain under ignored `bin/docs-i18n-validation/`.
+
+Maintainer instructions cover translation updates, stable IDs, shared English
+screenshots and adding another locale only with reviewed content. Existing
+docs CI runs the expanded multilingual checks; no runtime Go behavior, hosted
+CI, Netlify deployment or user-owned commit was changed or triggered.
+
+Turkish editorial review (2026-12-08): three agents revised all 12 guides for
+natural developer-facing language, followed by an independent language and
+technical-fidelity review. Simplified literal translations, clarified version
+and Collector instructions, standardized trace/span terminology, and polished
+navigation, accessibility messages and the development notice. Corrected the
+tag-count sentence template and ambiguous thousands separators in prose.
+Privacy guarantees, partial/unknown/zero distinctions and actual English app
+controls remain intact; no important review findings remain open.
+
+Comparison with the pre-edit locale snapshot preserved all 49 code blocks,
+116 link targets, 68 heading IDs, English bold UI labels and JSON substitution
+placeholders. Fresh English/Turkish production builds and all five site tests
+pass; whitespace and UTF-8 checks pass. Updated the maintainer translation
+style policy. These are editorial changes; no commit or deployment was made.
+
 ## Current state
 
 This page is an engineering ledger. For installation and daily use, start at the

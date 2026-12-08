@@ -11,7 +11,14 @@ const config = {
   onBrokenAnchors: 'throw',
   markdown: {hooks: {onBrokenMarkdownLinks: 'throw'}},
   noIndex: Boolean(process.env.CONTEXT && process.env.CONTEXT !== 'production'),
-  i18n: {defaultLocale: 'en', locales: ['en']},
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'tr'],
+    localeConfigs: {
+      en: {label: 'English', htmlLang: 'en'},
+      tr: {label: 'Türkçe', htmlLang: 'tr'},
+    },
+  },
   presets: [['classic', {
     docs: {
       path: '../docs',
@@ -21,7 +28,11 @@ const config = {
         'collector-doctor.md', 'telemetry-budget.md', 'otel-compatibility.md',
         'agent-walkthrough.md'],
       sidebarPath: './sidebars.js',
-      editUrl: 'https://github.com/YunusEmreAlps/geko/edit/master/docs/',
+      editLocalizedFiles: true,
+      editUrl: ({locale, docPath}) =>
+        `https://github.com/YunusEmreAlps/geko/edit/master/${locale === 'en'
+          ? 'docs'
+          : `website/i18n/${locale}/docusaurus-plugin-content-docs/current`}/${docPath}`,
     },
     blog: false,
     pages: false,
@@ -31,7 +42,8 @@ const config = {
     colorMode: {respectPrefersColorScheme: true},
     announcementBar: {
       id: 'development-documentation',
-      content: 'Development documentation — features may differ from released binaries. Check <code>geko version</code>. <a href="https://github.com/YunusEmreAlps/geko/tree/v0.2.0/docs">v0.2.0 documentation baseline</a>.',
+      // The small theme content component translates this notice with Translate.
+      content: 'Development documentation',
       isCloseable: false,
     },
     navbar: {
@@ -40,6 +52,7 @@ const config = {
       items: [
         {to: '/getting-started/', label: 'Get started', position: 'left'},
         {to: '/connect/', label: 'Connect', position: 'left'},
+        {type: 'localeDropdown', position: 'right'},
         {href: 'https://github.com/YunusEmreAlps/geko', label: 'GitHub', position: 'right'},
       ],
     },

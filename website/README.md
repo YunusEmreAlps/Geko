@@ -5,8 +5,8 @@ Coding agents and test runs: [agents guide](https://geko-docs.netlify.app/agents
 
 This private package renders the public allowlist in `docusaurus.config.js`
 directly from `../docs`. The sibling `Geko Docs` folder is not used. Shared guides
-remain plain Markdown; no generated content copies or custom transformation
-pipeline are maintained.
+remain plain Markdown. Turkish translations live in Docusaurus's native
+`i18n/tr` directory; no custom transformation pipeline is maintained.
 
 ## Local development
 
@@ -26,9 +26,15 @@ npm run serve -- --host 127.0.0.1
 ```
 
 Open the local URL printed by Docusaurus. `npm test` checks an already built
-site; `npm run check` rebuilds first. Tests check the sitemap allowlist, local
-references, development labels and representative shared Markdown rendering.
+site; `npm run check` rebuilds both languages first. Tests check each locale's
+sitemap allowlist, local references, development labels, language metadata,
+edit links and executable examples in the translations.
 The Go application and its release archives do not need this Node package.
+
+English is the default at `/`; Turkish is available at `/tr/`. The language
+selector keeps the current guide. The development server serves one language
+at a time: use `npm start -- --locale tr` for Turkish. To test switching between
+languages, use the full production build and `npm run serve`.
 
 The pinned overrides in `package.json` patch inherited worker-pool, serializer
 and development-server dependencies. Review them when upgrading Docusaurus;
@@ -60,8 +66,9 @@ policy deliberately when released documentation becomes the default.
 
 ## Editing
 
-- Edit user content only in `../docs`; add its filename to both the allowlist
-  and sidebar when publishing a new page. Update sitemap acceptance routes.
+- Edit the English source in `../docs`; add its filename to both the allowlist
+  and sidebar when publishing a new page. Update sitemap acceptance routes and
+  provide its Turkish translation before publication.
 - Keep links between published guides relative (`connect.md`). Point examples,
   repository files and excluded records to intentional GitHub URLs.
 - Keep Markdown usable on GitHub: ordinary links, fenced examples, native
@@ -74,5 +81,32 @@ policy deliberately when released documentation becomes the default.
   site and fails on high/critical npm advisories without adding npm to the Go
   build or release jobs.
 
-No blog, analytics, custom search service, translations or historical version
-copies are enabled in this first implementation.
+## Translations
+
+All 12 published guides have Turkish versions in
+`i18n/tr/docusaurus-plugin-content-docs/current/`. English remains the source
+of truth. Review the matching Turkish guide whenever the English guide changes;
+Docusaurus otherwise permits English fallback, which can hide missing work.
+The acceptance tests reject a missing translation and changed code fences.
+
+- Translate explanations, tables, image descriptions and navigation text.
+  Preserve commands, configuration keys, URLs, limits and actual English app
+  controls so users can follow the instructions in the application.
+- Write Turkish as instructions for a developer, rather than following English
+  sentence structure. Prefer short, direct sentences and familiar words such as
+  `öznitelik`, `arayüz` and `çalıştırılabilir dosya` in prose. Keep established
+  OpenTelemetry terms such as `trace`, `span` and `Collector` consistent; retain
+  the original labels when referring to controls in the English application.
+- Use explicit English heading IDs (`## Türkçe başlık {#original-heading}`)
+  to preserve cross-guide links. Reuse screenshots from `../docs/images` and
+  explain that they show the English application UI.
+- Localize theme messages in `i18n/tr/code.json`, navbar/footer labels in
+  `i18n/tr/docusaurus-theme-classic`, and sidebar labels in
+  `i18n/tr/docusaurus-plugin-content-docs/current.json`.
+- `npm exec -- docusaurus write-translations --locale tr` updates the theme
+  message catalogs; it does not translate guide prose. Review its diff.
+- Add a new locale only with reviewed guides, interface messages and acceptance
+  routes. The existing path-filtered docs CI also covers translation changes.
+
+No blog, analytics, custom search service or historical version copies are
+enabled. The documentation language selector does not change Geko's app UI.

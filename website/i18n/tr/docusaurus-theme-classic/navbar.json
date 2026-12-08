@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "Geko",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Tırmanan Geko",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Get started": {
+    "message": "Başlangıç",
+    "description": "Navbar item with label Get started"
+  },
+  "item.label.Connect": {
+    "message": "Uygulamanızı bağlayın",
+    "description": "Navbar item with label Connect"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}
