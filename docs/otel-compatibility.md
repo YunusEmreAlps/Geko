@@ -35,7 +35,7 @@ count as official SDK compatibility evidence.
 ## Reproduce
 
 Build Geko and the Java/.NET examples as described in
-[SDK examples](../examples/sdk/README.md), then install the extra exporters:
+[SDK examples](https://github.com/YunusEmreAlps/geko/blob/master/examples/sdk/README.md), then install the extra exporters:
 
 ```sh
 go build -o bin/geko ./cmd/geko
@@ -71,13 +71,13 @@ protobuf output; the second verifies Collector gRPC output. Temporary config
 and credentials are deleted after the children stop. Reports contain no
 credentials. Export retries and API polling are bounded.
 
-[The compatibility workflow](../.github/workflows/otel-compatibility.yml)
+[The compatibility workflow](https://github.com/YunusEmreAlps/geko/blob/master/.github/workflows/otel-compatibility.yml)
 runs all eleven cells separately for direct, Collector HTTP and Collector gRPC
 routes (33 cells). Collector 0.166.0 is downloaded from its official release
 with its release checksum verified. The workflow supports manual dispatch;
 creating this file does not dispatch or certify a hosted run.
 
-The [2026-11-27 local results](benchmarks/2026-11-27-otel-compatibility.json)
+The [2026-11-27 local results](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-otel-compatibility.json)
 record the observed cells and exact binary/Collector checksums. This evidence
 describes that local run; hosted Linux workflow results are recorded separately
 when the workflow actually runs.
@@ -88,7 +88,7 @@ Official references: [JavaScript exporters](https://opentelemetry.io/docs/langua
 
 ## Recorded local validation — 2026-11-27
 
-[Machine-readable results](benchmarks/2026-11-27-otel-compatibility.json) record
+[Machine-readable results](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-otel-compatibility.json) record
 30 passing cells and 60 accepted traces on Windows/amd64: ten direct, ten via
 Collector HTTP output and ten via Collector gRPC output. Every received span
 reported metadata capture. The Go SDK fixture additionally verified an actual
@@ -114,7 +114,7 @@ python scripts/otel-compatibility.py --binary bin/geko --languages go --protocol
 
 The expanded matrix has eleven cells per route, 33 total. The earlier 30-cell
 record above remains historical evidence. The
-[follow-through record](benchmarks/2026-11-27-otel-compatibility-grpc.json) contains
+[follow-through record](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-otel-compatibility-grpc.json) contains
 33 passing cells and 66 accepted traces against the recorded binary hash. All
 six Go protocol/route cells passed link/event/numeric-type checks. Python/Java/.NET/Go HTTP JSON remain unexercised, not
 implicitly supported by those fixtures. See the

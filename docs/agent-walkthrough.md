@@ -3,7 +3,7 @@
 This is a deliberately broken Go fixture investigated by a fresh-context coding
 agent using actual Geko MCP evidence, then repaired and rerun. It is not a
 production incident, a human usability study, or an agent success-rate benchmark.
-The checked-in [example](../examples/agent-investigation/quote.go) is correct;
+The checked-in [example](https://github.com/YunusEmreAlps/geko/blob/master/examples/agent-investigation/quote.go) is correct;
 the harness introduces the defect only in a separate scratch copy.
 
 ## Reproduce the failing run
@@ -120,7 +120,7 @@ does not record another independent agent or participant investigation.
 
 ## Recorded investigation on 2026-11-27
 
-See the [compact observation](benchmarks/2026-11-27-agent-walkthrough.json) for
+See the [compact observation](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-agent-walkthrough.json) for
 the actual run IDs, source locations, exception evidence, agent finding and
 before/after verification. A fresh-context investigator received the baseline
 evidence and broken source before the repair was applied. No conversation was

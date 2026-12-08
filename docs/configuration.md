@@ -1,9 +1,9 @@
 # Configuration and reference
 
-Settings, storage limits, privacy modes, upgrades, the CLI and the JSON API. [Back to the README](../README.md).
+Settings, storage limits, privacy modes, upgrades, the CLI and the JSON API. [Documentation index](README.md).
 
 Geko starts with defaults when no configuration file is present. To customize
-it, copy [`geko.example.yaml`](../geko.example.yaml) to `geko.yaml` in the working
+it, copy [`geko.example.yaml`](https://github.com/YunusEmreAlps/geko/blob/master/geko.example.yaml) to `geko.yaml` in the working
 directory, or set `GEKO_CONFIG` to a YAML file. Nonempty environment variables
 override YAML. Most changes require a restart. **Settings** shows each value's
 source: default, YAML, or environment.
@@ -361,7 +361,7 @@ Telemetry is filtered before it is stored or indexed.
 A mode change does not rewrite stored spans. New exports/imports capture the
 current policy; future trace/bundle downloads reapply the current export
 redaction policy. Historical UI and MCP reads retain their stored evidence. See
-[Architecture](architecture.md) for details.
+[Architecture](https://github.com/YunusEmreAlps/geko/blob/master/docs/architecture.md) for details.
 
 To search a custom span attribute by exact value, set
 `GEKO_SEARCH_ATTRIBUTES` to a comma-separated list such as
@@ -443,7 +443,7 @@ needed 1.43 times the original size at its peak: the main file grew 21% and
 the WAL held another 21%. Keep free space of at least half the database size,
 beyond the backup. Afterwards about a tenth of the file is reusable pages;
 stop Geko and run `geko compact` to reclaim them. See the
-[measurement](benchmarks/2026-11-23-upgrade-schema15-20.json).
+[measurement](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-23-upgrade-schema15-20.json).
 
 All migrations run in one transaction. If the upgrade is interrupted, by
 stopping the process or a full disk, the database stays at its previous

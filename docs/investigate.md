@@ -1,6 +1,6 @@
 # Investigate a failure
 
-Find a failure, follow its trace, and triage recurring errors. [Back to the README](../README.md).
+Find a failure, follow its trace, and triage recurring errors. [Documentation index](README.md).
 
 1. **Find it.** Filter **Failures** by application, request (entry) service,
    evidence service, HTTP status, time range, or search text. **Overview**

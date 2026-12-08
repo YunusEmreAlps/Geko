@@ -1,12 +1,12 @@
 # Connect your application
 
-Exporter settings, ports and receiver limits. [Back to the README](../README.md).
+Exporter settings, ports and receiver limits. [Documentation index](README.md).
 
 Point your OpenTelemetry trace exporter at Geko. Your application keeps its
 own port; Geko listens on 4318.
 
-For runnable applications using official SDKs, see [Go checkout](../examples/go/README.md)
-and [Node.js, Python, Java and .NET examples](../examples/sdk/README.md). They
+For runnable applications using official SDKs, see [Go checkout](https://github.com/YunusEmreAlps/geko/blob/master/examples/go/README.md)
+and [Node.js, Python, Java and .NET examples](https://github.com/YunusEmreAlps/geko/blob/master/examples/sdk/README.md). They
 record real HTTP requests and flush exports before exit. On **Connect**, start
 a 60-second check before running an example, then use **Check again** to see
 newly accepted telemetry. A printed trace ID alone does not prove delivery.
@@ -34,7 +34,7 @@ Send a request to your application, then open **Settings → Receiver**. It show
 the effective trace endpoint, the last accepted export, and rejection counts by
 reason.
 
-> [!IMPORTANT]
+> **Important:**
 > The HTTP receiver accepts OTLP protobuf (`http/protobuf`) or JSON
 > (`http/json`), uncompressed or gzip. OTLP/gRPC is available when `grpc_addr`
 > is configured. Some SDKs default to gRPC on port 4317, so match the SDK protocol
@@ -187,5 +187,5 @@ queued exports. Existing accepted work drains when the live limit decreases.
 More SDK exporters can increase queue latency once the single writer saturates;
 increasing `ingest_concurrency` does not add SQLite writers. Use fixed-work,
 repeated comparisons and inspect refused exports rather than judging capacity
-from one sweep value. See [the measured investigation](benchmarks/2026-11-27-ingest-concurrency.md)
+from one sweep value. See [the measured investigation](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-ingest-concurrency.md)
 for the workload, source profiles and uncertainty.

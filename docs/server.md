@@ -1,6 +1,6 @@
 # Run Geko for a team
 
-Run one Geko for several applications or teammates: in Docker with a token, or on a server behind TLS. [Back to the README](../README.md).
+Run one Geko for several applications or teammates: in Docker with a token, or on a server behind TLS. [Documentation index](README.md).
 
 ## Docker with a token
 
@@ -16,7 +16,7 @@ docker run --rm -p 127.0.0.1:4318:4318 -v geko-data:/data \
   -e GEKO_ACCESS_TOKEN -e GEKO_LISTEN_ADDR=0.0.0.0:4318 -e GEKO_ALLOW_PLAINTEXT=true ghcr.io/yunusemrealps/geko
 ```
 
-Open <http://127.0.0.1:4318> and sign in with the token. The browser stays signed
+Open [http://127.0.0.1:4318](http://127.0.0.1:4318) and sign in with the token. The browser stays signed
 in for 7 days, or until Geko restarts; **Sign out** in the sidebar ends the
 session. Scripts can send the token as a Bearer token, or as the Basic password
 for user `geko`. For OTLP/HTTP and OTLP/gRPC clients, set
@@ -36,7 +36,7 @@ its [notifications](investigate.md#notifications) report new error groups, not t
 uptime. Production tracing is usually sampled, so a failure in a
 dropped trace never reaches Geko.
 
-[`deploy/`](../deploy) contains a Docker Compose setup with Caddy, which obtains a
+[`deploy/`](https://github.com/YunusEmreAlps/geko/tree/master/deploy) contains a Docker Compose setup with Caddy, which obtains a
 TLS certificate and serves OTLP/HTTP, OTLP/gRPC and the dashboard on port 443:
 
 ```sh
@@ -109,7 +109,7 @@ to build the checkout instead.
 - Coding agents reach the server through `/mcp` or `geko failures --server`.
   See [Read traces from coding tools](agents.md).
 
-Without Docker, [`deploy/geko.service`](../deploy/geko.service) runs Geko under
+Without Docker, [`deploy/geko.service`](https://github.com/YunusEmreAlps/geko/blob/master/deploy/geko.service) runs Geko under
 systemd on loopback, behind your own reverse proxy. For any proxy, preserve the
 Host and Authorization headers, allow request bodies of at least 5 MB (nginx
 defaults to 1 MB), proxy gRPC over HTTP/2, and don't buffer `text/event-stream`
@@ -240,7 +240,7 @@ post-incident review. It cannot serve OTLP/gRPC.
 
 ## Public demo
 
-[`deploy/demo/compose.yaml`](../deploy/demo/compose.yaml) runs `geko demo`
+[`deploy/demo/compose.yaml`](https://github.com/YunusEmreAlps/geko/blob/master/deploy/demo/compose.yaml) runs `geko demo`
 behind Caddy, read-only and without a token, for anyone who reaches the
 domain:
 

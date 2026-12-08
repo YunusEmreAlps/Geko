@@ -1,0 +1,7 @@
+[build]
+  base = "."
+  command = "cd website && npm ci && npm run build"
+  publish = "website/build"
+
+[build.environment]
+  NODE_VERSION = "22.21.1"

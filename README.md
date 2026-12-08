@@ -177,6 +177,10 @@ OTLP/gRPC, a separate dashboard port and receiver limits are in
 
 ## Documentation
 
+The shared guides also power the [Docusaurus site package](website/README.md).
+For a local preview or Netlify setup, follow its commands; the site documents
+the development checkout and does not run the Geko server.
+
 [Browse all documentation](docs/README.md), including source-only features,
 maintainer guides and validation evidence.
 

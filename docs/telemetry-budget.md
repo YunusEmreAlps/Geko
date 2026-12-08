@@ -132,7 +132,7 @@ checkpoints and 11.92 ms/export with a checkpoint attempt every 32 exports
 Host/disk variability prevents interpreting this as an ingestion speedup or a
 precise overhead bound. The record includes
 command/order, binary and source hashes:
-[`2026-11-24-budget-history-paired.json`](benchmarks/2026-11-24-budget-history-paired.json).
+[`2026-11-24-budget-history-paired.json`](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-24-budget-history-paired.json).
 Reproduce the write-stage modes with:
 
 ```sh

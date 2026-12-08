@@ -3,6 +3,64 @@
 This checklist distinguishes implemented functionality from planned work.
 The release used for this validation is [v0.2.0](https://github.com/YunusEmreAlps/geko/releases/tag/v0.2.0).
 
+## Docusaurus implementation slice (approved 2026-12-08)
+
+Goal: a small development-documentation site in `website/`, consuming the
+existing `docs/` Markdown directly. Use stable MDX with portable syntax fixes,
+explicit publication allowlist, GitHub links for source/history, existing gecko
+SVG and system fonts. No sibling-folder dependency, blog, i18n, analytics,
+search service, historical version copies, deployment or user-owned commits.
+
+Architecture: private npm package + its own lock/Node version; classic docs-only
+site, root overview and grouped sidebar. Global non-dismissible development
+banner plus local source-only labels and a v0.2.0 baseline link (not a claim that
+v0.2.0 is the latest release). Site-only CI; Go compile/release does not run npm.
+Netlify root build enters `website`, runs `npm ci && npm run build` and
+publishes `website/build`; site URL uses Netlify URL or local fallback.
+
+- [x] Add built-site acceptance tests: only allowed sitemap pages, working local
+      links/anchors/assets and development labels; observe RED before site exists.
+- [x] Add `website/package.json`, config, sidebar, CSS, logo and lockfile. Normalize
+      only incompatible Markdown and links to files outside published guides.
+      Add a concise getting-started guide; preserve GitHub/release readability.
+- [x] Build using stable MDX and broken-link failures. If repeated escapes,
+      duplicated content or custom transforms are necessary, reassess the renderer
+      instead of creating a generic importer. Preserve existing Go release docs.
+- [x] Add Netlify config, independent docs CI and maintainer commands. Verify clean
+      Linux install/build, responsive light/dark rendering and excluded records;
+      inspect screenshots, obtain fresh review and record evidence. No publish.
+
+Validation (2026-12-08): source HEAD `95e23f8` started clean. The initial
+built-site tests failed before site files existed. Stable MDX compiled the
+shared guides after portable link/warning edits; a broken H1 anchor was caught
+and replaced with an explicit Query failures section. Four final built-site
+tests passed on Windows Node 22.21.1 and a clean Linux checkout copy using Node
+22.20.0/npm 10.9.3 (both satisfy the pinned Node-22 package constraint). Linux
+`npm ci` used only the committed/intended source inputs, not host node_modules.
+
+Initial npm audit reported 23 inherited build/dev-tool advisories. Scoped
+patched overrides (tinypool 2.1.2, serialize-javascript 7.1.5,
+websocket-driver 0.8.3 and sockjs/uuid 11.1.1) passed production/dev compatibility
+checks; final Windows/Linux audits report zero. Docs CI now gates high/critical
+advisories. The overrides and upgrade policy are documented in website/README.
+A relative-prefix npm install failed on this host; explicit website working
+directories avoid a root npm manifest and are used by the deployment commands.
+
+Playwright against the production Linux build passed 40 page/theme/width checks
+(320/390/768/1440; light/dark), animated mobile navigation and a JavaScript-
+disabled content check, with no page runtime errors. Drawer visibility and
+geometry assertions wait for animation completion. Desktop and mobile captures
+were visually inspected; no outer-page overflow was observed. The dev server
+also rendered Get started in a real browser (its initial HTML is a client shell,
+so a raw-HTML heading grep was not a valid dev-mode assertion).
+
+Independent read-only review found no important defects; its Windows .exe build
+example correction was applied. Netlify TOML/CI YAML, release doc paths, 186
+repository Markdown links and git diff whitespace checks passed. Tests and
+screenshots remain under ignored `bin/docusaurus-validation/`. The existing
+Go CI and runtime were not changed; no hosted CI, Netlify site, release or commit
+was created. The empty sibling Geko Docs folder remains untouched.
+
 ## Current state
 
 This page is an engineering ledger. For installation and daily use, start at the

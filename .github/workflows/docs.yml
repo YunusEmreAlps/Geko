@@ -1,0 +1,38 @@
+name: Documentation
+
+on:
+  push:
+    paths:
+      - 'website/**'
+      - 'docs/**'
+      - 'netlify.toml'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'docs/**'
+      - 'netlify.toml'
+      - '.github/workflows/docs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: website/.nvmrc
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+        working-directory: website
+      - run: npm audit --audit-level=high
+        working-directory: website
+      - run: npm run check
+        working-directory: website

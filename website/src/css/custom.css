@@ -1,0 +1,36 @@
+:root {
+  --ifm-color-primary: #456d25;
+  --ifm-color-primary-dark: #3e6221;
+  --ifm-color-primary-darker: #3b5d1f;
+  --ifm-color-primary-darkest: #304c1a;
+  --ifm-color-primary-light: #4c7829;
+  --ifm-color-primary-lighter: #4f7d2b;
+  --ifm-color-primary-lightest: #5a8e30;
+  --ifm-font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'SFMono-Regular', Consolas, monospace;
+  --ifm-heading-font-weight: 650;
+  --ifm-code-font-size: 90%;
+  --ifm-navbar-shadow: none;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #afcf7d;
+  --ifm-color-primary-dark: #a1c566;
+  --ifm-color-primary-darker: #9ac05b;
+  --ifm-color-primary-darkest: #81aa41;
+  --ifm-color-primary-light: #bdd994;
+  --ifm-color-primary-lighter: #c4de9f;
+  --ifm-color-primary-lightest: #d9ecc2;
+  --ifm-background-color: #171a16;
+  --ifm-background-surface-color: #20251d;
+}
+
+.navbar {border-bottom: 1px solid var(--ifm-color-emphasis-200);}
+.markdown {line-height: 1.7;}
+.markdown h1 {font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.035em;}
+.markdown h2 {font-size: 1.5rem; margin-top: 2.5rem;}
+.markdown img {border-radius: .4rem;}
+.markdown table {font-size: .93rem;}
+.markdown :is(p, li, td, th) {overflow-wrap: anywhere;}
+.theme-announcement-bar {height: auto !important; font-size: .82rem; line-height: 1.5; padding: .4rem .75rem;}
+.theme-announcement-bar a {text-decoration: underline;}

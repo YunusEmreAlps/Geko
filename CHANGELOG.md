@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add a docs-only Docusaurus site under `website`, sharing an explicit allowlist
+  of Markdown guides, with development-version labels, a getting-started guide,
+  Netlify configuration and independent CI/build/audit checks. Preserve the Go
+  build and source-readable release documentation.
+
 - Clarify evidence CLI summaries with explicit integrity/privacy status, UTC
   timestamps, unknown versus zero counts, truncation and comparison presence.
   Keep preview timestamps provisional and preserve JSON/package formats.

@@ -1,6 +1,10 @@
+---
+slug: /
+---
+
 # Geko documentation
 
-Start with the [quick start](../README.md#quick-start), then choose a guide for
+Start with the [quick start](getting-started.md), then choose a guide for
 the task at hand. Examples and screenshots use synthetic data unless a dated
 validation record says otherwise.
 
@@ -20,20 +24,20 @@ validation record says otherwise.
 
 ## Examples
 
-- [Go checkout](../examples/go/README.md): instrumented HTTP success, failure and retry scenarios.
-- [Official SDK examples](../examples/sdk/README.md): Node.js, Python, Java and .NET, with explicit exporter shutdown.
-- [Service map](../examples/service-map/README.md): a synthetic trace across five services.
-- [OTLP/HTTP JSON](../examples/otlp-json/README.md): send a synthetic trace using standard libraries.
+- [Go checkout](https://github.com/YunusEmreAlps/geko/blob/master/examples/go/README.md): instrumented HTTP success, failure and retry scenarios.
+- [Official SDK examples](https://github.com/YunusEmreAlps/geko/blob/master/examples/sdk/README.md): Node.js, Python, Java and .NET, with explicit exporter shutdown.
+- [Service map](https://github.com/YunusEmreAlps/geko/blob/master/examples/service-map/README.md): a synthetic trace across five services.
+- [OTLP/HTTP JSON](https://github.com/YunusEmreAlps/geko/blob/master/examples/otlp-json/README.md): send a synthetic trace using standard libraries.
 - [Agent walkthrough](agent-walkthrough.md): a deliberate Go defect, recorded MCP evidence, source repair and repeated-run comparison.
 
 ## Source builds and releases
 
 These guides describe the current checkout. A feature present in source is not
-necessarily in an installed release. [CHANGELOG.md](../CHANGELOG.md) separates
+necessarily in an installed release. [CHANGELOG.md](https://github.com/YunusEmreAlps/geko/blob/master/CHANGELOG.md) separates
 **Unreleased** changes from tagged versions; run `geko version` to identify your
 binary. A release archive does not require Go to run.
 
-For source-only features, use the Go version in [go.mod](../go.mod), build from
+For source-only features, use the Go version in [go.mod](https://github.com/YunusEmreAlps/geko/blob/master/go.mod), build from
 the repository root, and invoke that binary explicitly:
 
 ```sh
@@ -51,12 +55,12 @@ embedded, so restart/rebuild after changing them.
 
 | Topic | Reference |
 | --- | --- |
-| Internal data flow, storage and privacy | [Architecture](architecture.md) |
+| Internal data flow, storage and privacy | [Architecture](https://github.com/YunusEmreAlps/geko/blob/master/docs/architecture.md) |
 | Supported protocols, SDKs and capture limits | [OpenTelemetry compatibility](otel-compatibility.md) |
-| Publish packages or understand snapshot validation | [Releasing](releasing.md) |
-| Completed work, next phases and external dependencies | [Roadmap](roadmap.md) |
-| Comparison methodology and benchmark interpretation | [Competitive research](competitive-research.md) |
-| Recorded platform coverage | [Published-release validation](benchmarks/2026-11-27-release-validation.md) |
+| Publish packages or understand snapshot validation | [Releasing](https://github.com/YunusEmreAlps/geko/blob/master/docs/releasing.md) |
+| Completed work, next phases and external dependencies | [Roadmap](https://github.com/YunusEmreAlps/geko/blob/master/docs/roadmap.md) |
+| Comparison methodology and benchmark interpretation | [Competitive research](https://github.com/YunusEmreAlps/geko/blob/master/docs/competitive-research.md) |
+| Recorded platform coverage | [Published-release validation](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-release-validation.md) |
 
 Files under `benchmarks/` are dated measurements and validation records, not
 current installation instructions or performance guarantees. Local source,

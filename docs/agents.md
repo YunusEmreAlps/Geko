@@ -2,9 +2,11 @@
 
 Read failures from scripts, MCP clients and test runs. [Documentation index](README.md).
 
-[Query failures](#coding-agents-and-test-runs) · [MCP setup](#set-up-an-mcp-client) ·
+[Query failures](#query-failures) · [MCP setup](#set-up-an-mcp-client) ·
 [Test runs](#check-a-test-run) · [GitHub Action](#report-failures-on-pull-requests) ·
 [Compare runs](#compare-two-runs) · [Offline packages](evidence.md)
+
+## Query failures
 
 Query the configured local database with `geko failures --json`:
 
@@ -62,7 +64,7 @@ the 10 oldest and the 10 newest, sets `versions_truncated` and counts all of
 them in `version_count`.
 It returns no other span attributes, like `get_trace`. Ask for example
 *"Investigate the open error groups in Geko and propose a fix for the largest
-one"*; on the [demo dataset](../README.md#quick-start) the payment timeout group
+one"*; on the [demo dataset](https://github.com/YunusEmreAlps/geko/blob/master/README.md#quick-start) the payment timeout group
 points at `GatewayClient.authorize` and at web-frontend 5.13.0.
 
 The selected primary evidence is always first in `evidence_spans`, even when
