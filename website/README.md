@@ -1,5 +1,8 @@
 # Geko documentation site
 
+Public documentation: [geko-docs.netlify.app](https://geko-docs.netlify.app/).
+Coding agents and test runs: [agents guide](https://geko-docs.netlify.app/agents/).
+
 This private package renders the public allowlist in `docusaurus.config.js`
 directly from `../docs`. The sibling `Geko Docs` folder is not used. Shared guides
 remain plain Markdown; no generated content copies or custom transformation
@@ -44,8 +47,9 @@ Connect the **Geko repository**, using the root `netlify.toml`:
 | Node | `22.21.1` |
 
 The config uses Netlify's deploy URL (`DEPLOY_PRIME_URL` or `URL`), falling back
-to `http://localhost:3000` locally. For another host, set `URL` explicitly to
-the public site origin. Preview/branch builds are marked noindex. The repo-root
+to the canonical `https://geko-docs.netlify.app` origin. Local development still
+uses the localhost URL printed by Docusaurus. For another host, set `URL`
+explicitly to the public site origin. Preview/branch builds are marked noindex. The repo-root
 base keeps shared guide and asset changes within the build's input scope.
 No Go server, SQLite file, access token or API secret is needed by this site.
 

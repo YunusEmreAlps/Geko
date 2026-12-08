@@ -4,6 +4,10 @@ slug: /
 
 # Geko documentation
 
+Published site: [geko-docs.netlify.app](https://geko-docs.netlify.app/).
+The [agents guide](https://geko-docs.netlify.app/agents/) covers coding-agent setup
+and test-run workflows. This directory is the site's Markdown source.
+
 Start with the [quick start](getting-started.md), then choose a guide for
 the task at hand. Examples and screenshots use synthetic data unless a dated
 validation record says otherwise.

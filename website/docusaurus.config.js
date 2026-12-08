@@ -1,7 +1,7 @@
 const config = {
   title: 'Geko Docs',
   tagline: 'Find the failure. Follow the trace.',
-  url: process.env.DEPLOY_PRIME_URL || process.env.URL || 'http://localhost:3000',
+  url: process.env.DEPLOY_PRIME_URL || process.env.URL || 'https://geko-docs.netlify.app',
   baseUrl: '/',
   trailingSlash: true,
   favicon: 'img/geko.svg',

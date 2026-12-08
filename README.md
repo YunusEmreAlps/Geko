@@ -12,10 +12,10 @@
   <p>
     <a href="#quick-start">Quick start</a> ·
     <a href="#connect-your-application">Connect your app</a> ·
-    <a href="docs/investigate.md">Investigate</a> ·
-    <a href="docs/server.md">Run for a team</a> ·
-    <a href="docs/README.md">Documentation</a> ·
-    <a href="docs/configuration.md">Configuration</a> ·
+    <a href="https://geko-docs.netlify.app/investigate/">Investigate</a> ·
+    <a href="https://geko-docs.netlify.app/server/">Run for a team</a> ·
+    <a href="https://geko-docs.netlify.app/">Documentation</a> ·
+    <a href="https://geko-docs.netlify.app/configuration/">Configuration</a> ·
     <a href="#how-geko-compares">Compare</a>
   </p>
 </div>
@@ -35,7 +35,7 @@ online store with separate order, inventory, and payment services.*
 - **Hands the failure to your coding agent.** `geko mcp setup` registers Geko
   with Claude Code, Cursor or VS Code, and one `investigate_group` call gives
   the agent captured exception evidence and, when available, a successful
-  comparison and observed version context. A [GitHub Action](docs/agents.md#report-failures-on-pull-requests)
+  comparison and observed version context. A [GitHub Action](https://geko-docs.netlify.app/agents/#report-failures-on-pull-requests)
   comments the failing traces of a test run on the pull request.
 - **Runs entirely on your machine.** A single process receives OTLP/HTTP and optional OTLP/gRPC,
   stores spans in SQLite with retention and a size limit, and serves the
@@ -44,7 +44,7 @@ online store with separate order, inventory, and payment services.*
   omit payload/credential fields and mask recognizable sensitive values.
   `strict` mode keeps exception types and message hashes instead of raw messages
   and stacks. Free-form labels can still contain sensitive data; review exports
-  before sharing. See [Privacy](docs/configuration.md#privacy).
+  before sharing. See [Privacy](https://geko-docs.netlify.app/configuration/#privacy).
 - **Diagnoses the Collector.** Collector Doctor checks pipeline wiring and
   reports refused telemetry, export failures, and queue pressure.
 - **Shows where trace volume comes from.** Telemetry Budget reports hourly
@@ -136,14 +136,14 @@ Refresh **Failures** and open **POST /checkout**. More examples:
 | Homebrew | `brew tap yunusemrealps/geko https://github.com/YunusEmreAlps/geko`, then `brew install yunusemrealps/geko/geko`. |
 | Release archive | Download `geko_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows) from [GitHub Releases](https://github.com/YunusEmreAlps/geko/releases), check it against `checksums.txt`, extract it, and run `./geko serve`. |
 | Go | `go install github.com/YunusEmreAlps/geko/cmd/geko@latest`, then `geko serve`. Replace `latest` with a tag to pin a version. |
-| Docker | Use the [token-protected bridge-network example](docs/server.md#docker-with-a-token), or build locally with `docker build -t geko .`. |
+| Docker | Use the [token-protected bridge-network example](https://geko-docs.netlify.app/server/#docker-with-a-token), or build locally with `docker build -t geko .`. |
 
 The install scripts verify the archive against the release's `checksums.txt`
 and take `GEKO_VERSION` to pin a release. `geko demo` and `serve --open` are
 in releases from v0.2.0.
 
 To run Geko for a team, in Docker with a token or on a server behind TLS, see
-[Run Geko for a team](docs/server.md).
+[Run Geko for a team](https://geko-docs.netlify.app/server/).
 
 ## Connect your application
 
@@ -173,29 +173,30 @@ the effective trace endpoint, the last accepted export, and rejection counts by
 reason.
 
 OTLP/gRPC, a separate dashboard port and receiver limits are in
-[Connect your application](docs/connect.md).
+[Connect your application](https://geko-docs.netlify.app/connect/).
 
 ## Documentation
 
-The shared guides also power the [Docusaurus site package](website/README.md).
-For a local preview or Netlify setup, follow its commands; the site documents
-the development checkout and does not run the Geko server.
+Read the [online documentation](https://geko-docs.netlify.app/) for setup and
+usage, or browse the [Markdown sources](docs/README.md). The site describes the
+development checkout; features may differ from released binaries. Coding-agent
+setup and test-run workflows are in the [agents guide](https://geko-docs.netlify.app/agents/).
 
-[Browse all documentation](docs/README.md), including source-only features,
-maintainer guides and validation evidence.
+To run or maintain the site locally, see the [Docusaurus site package](website/README.md).
+Engineering notes and validation evidence remain in the repository.
 
 | Guide | Covers |
 | --- | --- |
-| [Investigate a failure](docs/investigate.md) | Failures, saved project views, the service map and waterfall, applications, comparing with a success, version regressions, error groups and triage, notifications, moving a trace |
-| [Run Geko for a team](docs/server.md) | Docker with a token, Compose with Caddy, access, ingest, read and triage tokens, roles, sign-in through a proxy, the audit log, token reload |
-| [Recorded agent investigation](docs/agent-walkthrough.md) | A genuine agent investigation of a deliberate fixture: MCP evidence, source-linked fix and repeated run verification |
-| [Coding agents and test runs](docs/agents.md) | CLI/MCP access, `geko run`, run comparisons and the GitHub Action |
-| [Offline evidence packages](docs/evidence.md) | Preview, strict packaging, inspection and comparisons without a live server; source build required |
-| [Connect your application](docs/connect.md) | Delivery diagnostics, ports, OTLP/gRPC, receiver limits |
-| [Configuration and reference](docs/configuration.md) | Every setting, retention and capacity, privacy modes, upgrades, CLI, JSON API |
-| [Collector Doctor](docs/collector-doctor.md) | Diagnose Collector pipelines, export failures and queue pressure |
-| [OpenTelemetry compatibility](docs/otel-compatibility.md) | Official SDK/protocol matrix, Collector hops and captured-data limits |
-| [Telemetry Budget](docs/telemetry-budget.md) | Measure hourly span volume, service limits and attribute cardinality |
+| [Investigate a failure](https://geko-docs.netlify.app/investigate/) | Failures, saved project views, the service map and waterfall, applications, comparing with a success, version regressions, error groups and triage, notifications, moving a trace |
+| [Run Geko for a team](https://geko-docs.netlify.app/server/) | Docker with a token, Compose with Caddy, access, ingest, read and triage tokens, roles, sign-in through a proxy, the audit log, token reload |
+| [Recorded agent investigation](https://geko-docs.netlify.app/agent-walkthrough/) | A genuine agent investigation of a deliberate fixture: MCP evidence, source-linked fix and repeated run verification |
+| [Coding agents and test runs](https://geko-docs.netlify.app/agents/) | CLI/MCP access, `geko run`, run comparisons and the GitHub Action |
+| [Offline evidence packages](https://geko-docs.netlify.app/evidence/) | Preview, strict packaging, inspection and comparisons without a live server; source build required |
+| [Connect your application](https://geko-docs.netlify.app/connect/) | Delivery diagnostics, ports, OTLP/gRPC, receiver limits |
+| [Configuration and reference](https://geko-docs.netlify.app/configuration/) | Every setting, retention and capacity, privacy modes, upgrades, CLI, JSON API |
+| [Collector Doctor](https://geko-docs.netlify.app/collector-doctor/) | Diagnose Collector pipelines, export failures and queue pressure |
+| [OpenTelemetry compatibility](https://geko-docs.netlify.app/otel-compatibility/) | Official SDK/protocol matrix, Collector hops and captured-data limits |
+| [Telemetry Budget](https://geko-docs.netlify.app/telemetry-budget/) | Measure hourly span volume, service limits and attribute cardinality |
 | [Architecture](docs/architecture.md) | Ingestion, storage, privacy filtering, evidence selection |
 
 ## How Geko compares
