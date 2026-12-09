@@ -109,6 +109,36 @@ Trace ve paket indirmeleri mevcut gizlilik politikasını ve yapılandırılmı�
 
 Test edilen protokol matrisi ve bunun nasıl yeniden üretileceği için [SDK/Collector uyumluluk kontrollerine](otel-compatibility.md) bakın.
 
+## Bağımlılık etiketlerini yakalayın {#capture-dependency-labels}
+
+Kaynak derlemesindeki bağımlılık haritası, saklanan span özniteliklerini kullanır.
+Best-effort mod seçili `db.*`/`rpc.*` alanlarını ve HTTP yöntemlerini zaten saklar;
+mesajlaşma sistemi, hedefi veya sunucu adreslerini varsayılan olarak saklamaz.
+Bunlara ihtiyacınız varsa aşağıdaki tam anahtarları mevcut YAML ayarlarınıza
+ekleyip Geko'yu yeniden başlatın:
+
+```yaml
+attribute_retention:
+  span:
+    - messaging.system.name
+    - messaging.system
+    - messaging.operation.type
+    - messaging.destination.template
+    - messaging.destination.name
+    - server.address
+    - server.port
+```
+
+Instrumentation'ın ürettiği modern veya eski sistem anahtarını kullanın. Harita,
+span kind ile uyumlu create/send/receive/process/settle aktivitelerini tanır;
+yalnızca PRODUCER veya CONSUMER türü, Kafka'yı belirlemeye yetmez. Saklanmış hedef
+şablonu, hedef adına tercih edilir. Hedef/adres etiketleri müşteri veya iç altyapı
+bilgisi içerebilir; yalnızca ihtiyaç duyduğunuz alanları saklayın. Mevcut
+best-effort maskeleme ve boyut sınırları geçerlidir. Strict mod ek yakalama
+anahtarlarını yok sayar; korumalı öznitelik araması HMAC olarak kalır. Daha önce
+elenmiş değerler geri getirilemez. Harita için mesaj kimliği, payload veya SQL
+metni gerekmez. [Bağımlılık işlemlerini inceleyin](investigate.md#inspect-dependency-operations).
+
 ## Alım doygunluğu ve eşzamanlılık {#ingest-saturation-and-concurrency}
 
 Yapılandırılmış tüm eşzamanlı işlem yuvaları doluyken HTTP/gRPC dışa aktarımları, mevcut iki saniyelik kabul süresi sınırı içinde FIFO sırasıyla bekler. Serbest kalan bir yuva, kuyruktaki en eski geçerli dışa aktarım uyandırılmadan önce ona ayrılır. İptal/zaman aşımı ayrılmış kapasiteyi geri verir. Geri yüklemeler aynı kabul mekanizmasını beklemeden kullanır ve kuyruktaki dışa aktarımların önüne geçemez. Çalışma sırasında sınır azaltıldığında zaten kabul edilmiş işler tamamlanır.

@@ -1,36 +1,45 @@
 {{define "service-map"}}
 <section class="service-map" id="service-map" aria-label="Service map">
   <header class="map-toolbar">
-    <div><h2>Service map</h2><p>{{len .Nodes}} {{if eq (len .Nodes) 1}}service{{else}}services{{end}} · {{.Spans}} observed {{if eq .Spans 1}}span{{else}}spans{{end}} in this trace</p></div>
+    <div><h2>Service map</h2><p>{{.Services}} {{if eq .Services 1}}service{{else}}services{{end}}{{if .Observations}} · {{.Observations}} dependency observations{{end}} · {{.Spans}} observed {{if eq .Spans 1}}span{{else}}spans{{end}} in this trace</p></div>
     <div class="map-tools">
       <a class="button ghost quiet" href="{{.EnvironmentToggle}}">{{if .MergeEnvironments}}Separate environments{{else}}Merge environments{{end}}</a>
       <div class="map-controls" hidden><button class="button quiet" type="button" data-map-zoom="out" aria-label="Zoom out">−</button><output data-map-scale aria-live="polite">100%</output><button class="button quiet" type="button" data-map-zoom="in" aria-label="Zoom in">+</button><button class="button quiet" type="button" data-map-zoom="actual" aria-label="Actual size">1:1</button><button class="button quiet" type="button" data-map-zoom="reset">Fit</button></div>
     </div>
   </header>
   {{if .Truncated}}<p class="map-notice">Partial map · first 500 spans. Additional services or connections may be absent.</p>{{end}}
+  {{if .ContextLimited}}<p class="map-notice">Long result filters are kept in Back to results but omitted from map evidence links to keep this page bounded.</p>{{end}}
   {{if .MissingParents}}<p class="map-notice">{{.MissingParents}} parent spans unavailable in this map. Their connections are not inferred.</p>{{end}}
+  {{if .MergeEnvironments}}<p class="map-notice">Caller environments are merged. Remote dependency environments are not inferred.</p>{{end}}
+  {{if .Observations}}<p class="map-explanation">Dependency nodes describe individual captured operations, not unique servers or broker health. Select a node to inspect its span.</p>{{end}}
+  {{if .OmittedObservations}}<p class="map-notice">{{.OmittedObservations}} dependency observations omitted by the 128-node limit.</p>{{end}}
+  {{if .OmittedLinkCandidates}}<p class="map-notice">{{.OmittedLinkCandidates}} Span Link candidates omitted by graph limits.</p>{{end}}
+  {{if .UnavailableLinkCandidates}}<p class="map-notice">{{.UnavailableLinkCandidates}} Span Link targets outside this snapshot. Inspect the source span to follow them.</p>{{end}}
+  {{if .InternalLinkCandidates}}<p class="map-explanation">{{.InternalLinkCandidates}} same-node or self Span Links stay in span details; no service self-loop is inferred.</p>{{end}}
+  {{if .OmittedEvidence}}<p class="map-notice">{{.OmittedEvidence}} relation evidence references omitted by display limits; source span details remain available.</p>{{end}}
   <div class="map-canvas" tabindex="0" role="region" aria-label="Scrollable service graph">
-    <svg class="service-graph" width="{{.Width}}" height="{{.Height}}" viewBox="0 0 {{.Width}} {{.Height}}" aria-label="Services connected by observed parent-child span relationships">
+    <svg class="service-graph" width="{{.Width}}" height="{{.Height}}" viewBox="0 0 {{.Width}} {{.Height}}" aria-label="Observed services, dependency operations and explicitly labeled span relationships">
       <defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>
-      {{range .Edges}}<path class="map-edge" d="{{.Path}}" marker-end="url(#map-arrow)"><title>{{.Label}}</title></path>{{end}}
+      {{range .Edges}}<path class="map-edge{{if .Correlation}} map-correlation{{end}}{{if .Operation}} map-operation{{end}}" d="{{.Path}}"{{if not .Correlation}} marker-end="url(#map-arrow)"{{end}}><title>{{.Label}}</title></path>{{end}}
       {{range .Nodes}}
-      <a href="{{.URL}}" class="map-node{{if .Errors}} has-errors{{end}}{{if .Selected}} is-selected{{end}}" {{if .Selected}}aria-current="true"{{end}} aria-label="{{.Name}}: {{.Count}} spans, {{.Errors}} with failure evidence. Open span details.">
+      <a href="{{.URL}}" class="map-node{{if .Observation}} map-observation{{end}}{{if .Errors}} has-errors{{end}}{{if .Selected}} is-selected{{end}}" {{if .Selected}}aria-current="true"{{end}} aria-label="{{.Kind}} · {{.Name}}: {{.Count}} observed spans, {{.Errors}} with failure evidence. {{.Reason}}. Open span details.">
         <title>{{.Name}} · {{.Count}} spans · {{.Errors}} with failure evidence</title>
         <g transform="translate({{.X}} {{.Y}})">
           <rect class="node-body" width="204" height="80" rx="8"/>
           <circle class="node-indicator" cx="19" cy="25" r="3.5"/>
           <text class="node-name" x="31" y="29">{{.Label}}</text>
           <text class="node-count" x="15" y="52">{{.Count}} {{if eq .Count 1}}span{{else}}spans{{end}}{{if .Errors}} · <tspan class="node-errors">{{.Errors}} with errors</tspan>{{end}}</text>
-          {{if or .Environment .Instances}}<text class="node-status" x="15" y="68">{{.Environment}}{{if and .Environment .Instances}} · {{end}}{{with .Instances}}{{len .}} {{if eq (len .) 1}}instance{{else}}instances{{end}}{{end}}</text>{{end}}
+          {{if .Observation}}<text class="node-status" x="15" y="68">{{if .Target}}{{.Target}}{{else}}{{.Kind}} observation{{end}}</text>{{else if or .Environment .Instances}}<text class="node-status" x="15" y="68">{{.Environment}}{{if and .Environment .Instances}} · {{end}}{{with .Instances}}{{len .}} {{if eq (len .) 1}}instance{{else}}instances{{end}}{{end}}</text>{{end}}
         </g>
       </a>
       {{end}}
     </svg>
   </div>
   <details class="service-list">
-    <summary>Service list</summary>
-    <ul>{{range .Nodes}}<li><a href="{{.URL}}"{{if .Selected}} aria-current="true"{{end}}>{{if .Name}}{{.Name}}{{else}}Unknown service{{end}}</a><span>{{.Count}} {{if eq .Count 1}}span{{else}}spans{{end}} · {{.Errors}} with failure evidence{{with .Instances}} · {{len .}} {{if eq (len .) 1}}instance{{else}}instances{{end}}{{end}}</span></li>{{end}}</ul>
+    <summary>Service and dependency list</summary>
+    <ul>{{range .Nodes}}<li><a href="{{.URL}}"{{if .Selected}} aria-current="true"{{end}}>{{if .Name}}{{.Name}}{{else}}Unknown service{{end}}</a><span>{{.Kind}} · {{.Count}} {{if eq .Count 1}}span{{else}}spans{{end}} · {{.Errors}} with failure evidence{{with .Instances}} · {{len .}} {{if eq (len .) 1}}instance{{else}}instances{{end}}{{end}}{{if .Observation}} · {{.Reason}}{{end}}</span></li>{{end}}</ul>
   </details>
-  <footer class="map-legend"><span><i class="legend-error"></i>Failure evidence</span><span>→ Parent to child</span></footer>
+  {{if .Edges}}<details class="service-list map-relationships"><summary>Relationships and evidence</summary><ul>{{range .Edges}}<li><span>{{.Label}}</span><span class="map-evidence">{{range .Evidence}}<a href="{{.URL}}">Inspect span {{.Label}}</a>{{end}}{{if .OmittedEvidence}}<span>{{.OmittedEvidence}} more evidence references omitted</span>{{end}}</span></li>{{end}}</ul></details>{{end}}
+  <footer class="map-legend"><span><i class="legend-error"></i>Operation failure evidence</span><span>→ Parent to child</span>{{if .Observations}}<span>··→ Dependency observation</span>{{end}}<span>– – Span Link correlation, no inferred direction</span></footer>
 </section>
 {{end}}

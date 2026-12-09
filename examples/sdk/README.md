@@ -1,6 +1,6 @@
 # Real OpenTelemetry SDK examples
 
-These examples start a temporary **loopback-only** HTTP server on a free port,
+The HTTP examples start a temporary **loopback-only** HTTP server on a free port,
 make one successful and one intentionally failing request, print their trace
 IDs as JSON lines, flush the SDK and exit. They use official SDK/exporter
 packages, not hand-built OTLP JSON. No payment service is contacted.
@@ -125,3 +125,27 @@ Official references: [Node SDK](https://open-telemetry.github.io/opentelemetry-j
 [Python SDK](https://opentelemetry.io/docs/languages/python/instrumentation/),
 [Java autoconfiguration](https://opentelemetry.io/docs/languages/java/configuration/),
 [.NET exporter](https://opentelemetry.io/docs/languages/dotnet/exporters/).
+
+## Real Kafka propagation test
+
+With Docker running, install the Node dependencies from `examples/sdk/node`
+using `npm ci --ignore-scripts`, build Geko and run:
+
+```sh
+python scripts/smoke-kafka.py --binary bin/geko --output dist/kafka-pilot/report.json
+```
+
+Use `bin/geko.exe` on Windows. The runner starts its own loopback Kafka 3.9.1
+container and token-protected Geko, then launches `kafka-producer.mjs` and
+`kafka-consumer.mjs` as separate processes. The two real messages cover explicit
+parent propagation and an independently rooted, linked consumer failure. The
+same exchange runs under best-effort and strict policies. It checks real broker
+offsets, stored context, exception evidence, no payload retention and live strict
+hiding of historical graph labels, then stops only its own resources.
+
+KafkaJS 2.2.4 and official OTel Node SDK 0.301.2 are pinned in the existing Node
+lockfile. The application spans are explicitly recorded around actual Kafka I/O;
+this is not an auto-instrumentation plugin claim. The report contains versions,
+digests, synthetic IDs and check results, with no tokens or message bodies.
+The topic and nonce environment variables are prepared by the runner; do not run
+the producer/consumer against an existing broker as part of this smoke test.

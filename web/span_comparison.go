@@ -16,6 +16,11 @@ type operationIdentity struct {
 	kind      telemetry.SpanKind
 }
 
+// serviceKey is the service identity used for operation comparisons.
+type serviceKey struct {
+	application, namespace, service, environment string
+}
+
 type operationTotal struct {
 	Calls, Errors, Timed int
 	DurationNS           *int64

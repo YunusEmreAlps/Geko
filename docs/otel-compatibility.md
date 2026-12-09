@@ -120,3 +120,52 @@ six Go protocol/route cells passed link/event/numeric-type checks. Python/Java/.
 implicitly supported by those fixtures. See the
 [official Go gRPC exporter](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.47.0)
 for environment configuration semantics.
+
+
+## Real Kafka messaging pilot
+
+The source-build Kafka pilot starts an isolated Kafka broker and two separate
+Node.js applications. KafkaJS publishes and consumes actual messages; official
+OpenTelemetry SDKs export the explicitly instrumented operations to a temporary,
+token-protected Geko. The payload is synthetic. The existing service-map sample
+remains a separate synthetic topology example.
+
+Requirements: Docker running, Node ≥22.15 and Python ≥3.10. Install the pinned
+Node example dependencies and build Geko from the repository root. The commands
+use the Unix binary name; on Windows use `bin/geko.exe` in both build/run commands.
+
+```sh
+go build -o bin/geko ./cmd/geko
+cd examples/sdk/node
+npm ci --ignore-scripts
+cd ../../..
+python scripts/test-kafka-pilot.py
+python scripts/smoke-kafka.py --binary bin/geko --output dist/kafka-pilot/report.json
+```
+
+The runner owns its loopback broker/container, temporary database and child
+processes. It verifies same-trace parent propagation, a separately rooted consumer
+with an exact producer Span Link, failure evidence, graph coverage labels and SDK
+flush before inspection. Producer acknowledgements must match consumed partition/
+offset pairs; strict exception fingerprints must match the exact SHA-256 hash.
+A live switch to strict redaction hides old destination
+labels; a second real message exchange verifies strict capture. Message bodies
+are checked for absence from stored API evidence. `strict_capture_verified` is
+`null` in the best-effort phase because that particular check is not applicable.
+
+Locally verified combination: Apache Kafka **3.9.1**, KafkaJS **2.2.4**, official
+Node SDK **0.301.2**, core **3.1.1**, API **1.10.0**, Node **22.21.1** on
+Windows/amd64 with the Linux broker in Docker. The report records the actual
+broker digest, binary hash, SDK resource version and synthetic trace IDs.
+These are pinned compatibility-test versions, not a production upgrade policy.
+This verifies explicit application instrumentation; auto-instrumentation plugins
+and other client/broker versions need their own runs.
+
+The **kafka-integration** CI job uses Node 24 on Ubuntu and retains the sanitized
+report. A locally passing run does not claim that the hosted job has executed.
+The runner requires a local Docker socket/pipe and verifies container ownership
+before cleanup. Cleanup errors fail the run and are recorded even on timeouts;
+preflight failures replace any previous successful report.
+See `examples/sdk/node/kafka-producer.mjs`, `kafka-consumer.mjs` and
+`scripts/smoke-kafka.py` for the complete test. Only this pilot's container is
+removed; existing brokers and Geko instances are untouched.

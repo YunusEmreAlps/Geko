@@ -172,6 +172,37 @@ failure-count PR comment. It preserves the child command's exit code. The report
 quotes every telemetry value as code, so a planted
 mention, link or image in an exception message stays plain text.
 
+### Optional verified package (source builds)
+
+**Unreleased source feature:** both the Action checkout and the Geko binary
+must include the evidence commands; v0.2.0 does not support this input. For
+example, inside a Geko checkout with a source-built `./bin/geko`:
+
+```yaml
+- uses: ./
+  with:
+    geko-binary: ./bin/geko
+    run: go test ./...
+    package-evidence: "true"
+    comment: "false"
+```
+
+`package-evidence` defaults to `"false"`, retaining the existing raw-report
+artifact. When `"true"`, the Action runs strict `evidence preview`, `pack` and
+`inspect` after report collection, then uploads only the verified package as
+`geko-evidence-<job>-<attempt>-<run-id>`. It never falls back to uploading raw
+reports if the binary is incompatible, a stage fails or the report is unavailable.
+Each invocation uses a fresh temporary directory; the child exit code is unchanged.
+
+`package-status` is `not_requested`, `verified` or `unavailable`;
+`package-directory` is a local runner path only when verified. Verification is
+local package integrity, not successful artifact delivery, complete telemetry
+or privacy. Upload failures remain visible as an advisory step failure.
+Strict mode removes exception messages/stacks from packaged traces, but snapshot
+metadata can still be sensitive. Existing job summaries, optional PR comments
+and child-command logs are not redacted by this option. Review those separately
+and follow the [package privacy limits](evidence.md).
+
 ## Share a captured run offline
 
 Use `geko evidence preview`, `pack` and `inspect` to hand off bounded run reports.

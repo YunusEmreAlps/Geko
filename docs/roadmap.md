@@ -3,6 +3,386 @@
 This checklist distinguishes implemented functionality from planned work.
 The release used for this validation is [v0.2.0](https://github.com/YunusEmreAlps/geko/releases/tag/v0.2.0).
 
+## Dependency map implementation plan (2026-12-09)
+
+**Status: Tasks 1–2 and the real Kafka pilot completed locally (2026-12-09).** Architecture/OTel,
+privacy/performance and UX analysis informed the implementation; an independent
+code review and regression fixes followed. Source availability does not imply a
+release or hosted CI result. The verified Kafka client/broker combination is
+recorded below. This track is independent
+of the test-case producer pilot in phases 21–23. Keep this consolidated plan in
+the engineering ledger; do not create separate review reports.
+
+For agentic implementers: use the executing-plans skill, or the
+subagent-driven-development skill when delegation is authorized. Work through
+the tasks and their acceptance gates. Commits remain user-owned.
+
+**Goal:** show the database, cache, messaging and external API operations that
+the retained spans actually support, with a direct path to their evidence.
+
+**Architecture:** derive a bounded graph from the existing trace-detail
+snapshot. Keep graph semantics separate from SVG layout, retain the current
+service grouping and reuse the span inspector. The initial implementation
+adds no ingestion work, database migration, graph library or remote lookup.
+
+**Tech stack:** existing Go investigation model, SQLite read snapshot,
+server-rendered HTML/SVG, current dashboard CSS/JavaScript and browser checks.
+
+**Spec:** the findings and decisions immediately below form the design contract
+for this plan. Implementation must preserve their qualifications.
+
+### Baseline before Tasks 1–2
+
+- `web/service_map.go` groups emitting services by application, namespace,
+  service name and environment. Instance IDs are properties, not node keys.
+  It draws only available, same-trace parent/child pairs across service groups.
+  A CLIENT span calling PostgreSQL or Kafka normally retains its caller's
+  service name, so it does not currently create a separate dependency node.
+- `internal/storage/sqlite/trace_details.go` already loads trace details through
+  one read-only transaction. The map uses the first 500 spans. A separately
+  selected span outside that window remains inspectable but is not in the map.
+  Preserve the missing-parent and partial-map disclosures.
+- Retained Span Links are available in the inspector, but ignored by the map.
+  Up to 128 links per span means a 500-span map can contain 64,000 candidates.
+  `investigation.Span` lacks its owning trace ID: pass that ID explicitly and
+  resolve link targets by `(trace ID, span ID)`, never by span ID alone.
+- Best-effort capture already retains selected DB/RPC attributes. Messaging
+  system/destination and remote server address/port are not default span
+  fields. Exact `attribute_retention` opt-ins can retain permitted extra keys;
+  strict mode ignores those extras. Event-level messaging fields do not supply
+  missing span-level target identity.
+- Retained text can be filtered, masked or truncated. Aggregate metadata does
+  not prove that any particular address or topic survived unchanged. Historical
+  fields that were discarded cannot be recovered by changing settings.
+- The renderer uses deterministic SVG, native scrolling, zoom/Fit controls and
+  a no-JavaScript service list. Extend these components before considering a
+  different rendering engine. There is no custom drag/pan engine to preserve.
+
+### Design contract and global constraints
+
+1. **An external node is an operation observation.** Its stable identity is the
+   owner service key plus trace ID, source span ID and dependency kind. Display
+   labels, addresses, topics, message IDs, partitions and instance IDs never
+   define that identity. Initially do not merge observations into a physical
+   broker, database server or shared cluster, even when labels match.
+2. Keep observed-service nodes distinct from database, cache, messaging,
+   external HTTP/RPC and unknown-client observations. Classify using a positive
+   list of semantic attribute keys, recognized typed values and compatible
+   recorded span kinds. Do not infer protocols from operation names. Conflicting
+   modern/legacy aliases or protocol families produce an ambiguous fallback.
+   Retained arbitrary custom fields are never topology evidence.
+3. Reuse only already retained attributes and existing exact opt-ins. Do not
+   broaden default capture, weaken strict mode or introduce payload/SQL/header
+   capture. Invalid, masked or unavailable target labels remain unknown; a
+   displayed label is captured text, not verified infrastructure identity.
+   For this new feature, hide old endpoint/destination labels when the current
+   live policy is strict, using `d.currentSettings().Redaction` in the web adapter.
+   Owner environment groups callers; it does not identify the remote environment.
+4. An available CLIENT→SERVER parent pair across observed services keeps the
+   existing service relation and the client evidence. Suppress a duplicate
+   external observation for that exact call. Never deduplicate using hostname,
+   topic or `peer.service` text. A missing parent does not invalidate a retained
+   client's own operation evidence.
+5. Parent/child, explicit Span Link correlation and logical dependency
+   projection are different relation kinds, with distinct text and styles.
+   A generic link does not establish causal direction. Same-topic spans do not
+   establish message delivery or a producer→consumer relationship. Parent/link
+   overlap must retain both evidence types without doubling operation counts.
+6. Initial hard budgets: retain the existing 500-span input window; add at most
+   128 observation nodes and 256 rendered link relations; allow at most 1,000
+   total edges and eight evidence references per relation. Recheck the existing
+   128-links-per-span cap in the builder, bounding link inspection at 64,000.
+   Counts of omitted observations, link candidates and evidence references must
+   be visible with their units. They are not exact counts of unique hidden
+   resources. Limits may be lowered after measurement; increasing them requires
+   a new worst-case measurement and review.
+7. Order spans canonically by IDs, prioritize selected in-window evidence, then
+   error evidence, then the remaining observations. Select bounded outputs
+   deterministically, regardless of input-span order. Inspect capped link input
+   without allocating a second full candidate graph; use bounded output sets.
+   Do not silently replace the 500-span window to include a selected span.
+8. Counts mean observed spans/operations or explicitly named relation evidence,
+   not requests, delivered messages, unique servers or broker health. Red means
+   the operation supplied error evidence. Do not add consumer lag, p95 latency,
+   critical-path or infrastructure-health claims to this single-trace view.
+
+### Review focus
+
+The acceptance tests below must cover ambiguous identities after redaction;
+strict mode applied to older best-effort records; cross-trace span-ID
+collisions; partial traces with late-arriving server spans; and bounded,
+accessible rendering with 64,000 candidate links and long Unicode labels.
+
+### Task 1: Trace-local dependency observations
+
+**Deliverable:** a user can identify a captured DB/cache/external API operation
+and open its supporting span, while the existing service map keeps its meaning.
+
+**Files:** create `internal/investigation/dependency_graph.go` and
+`internal/investigation/dependency_graph_test.go`; modify
+`web/service_map.go`, `web/service_map_test.go`, `web/trace.go`,
+`web/templates/service_map.html`, `web/assets/dashboard.css` and
+`web/assets/dashboard.js`. Update `docs/investigate.md`, `docs/connect.md` and
+their Turkish counterparts when the feature is implemented.
+
+**Interface:** define
+`BuildDependencyGraph(traceID string, spans []Span, options DependencyGraphOptions) DependencyGraph`
+in the investigation package. Options carry `SelectedSpanID`,
+`MergeEnvironments` and `AllowCapturedTargetLabels`; the web adapter sets the
+last value from current policy. The graph carries typed nodes/relations,
+source `(trace ID, span ID)` references, classification reasons and coverage/
+omission counts. Keep coordinates and URLs in the existing web presentation
+adapter. The builder performs no I/O and consumes only the supplied snapshot.
+
+- [x] Add failing `TestDependencyGraph*` cases for the existing service grouping,
+      environment merge, instance aggregation, DB/Redis/RPC/HTTP classification,
+      absent protocol/target, missing parent, malformed typed values and alias
+      conflicts. Verify the focused command below fails for the new contract.
+- [x] Implement the pure builder and adapt the existing service-map renderer.
+      Add CLIENT/SERVER dedup tests, including a server arriving in a subsequent
+      snapshot. Equal masked/truncated labels must remain separate observations;
+      changing a label must not change an observation ID.
+- [x] Test strict display against older retained target labels, escaped SVG/HTML,
+      deterministic selection, 129 candidate observations, a selected span outside
+      the input window and exact omission units. Preserve all existing
+      `TestServiceMap*` behavior except deliberately updated presentation assertions.
+- [x] Add a keyboard-accessible evidence link for every observation and relation
+      in the accessible list. Reuse the span inspector and its timing panel.
+      Verify 320/390/768/1440 widths, both themes and JavaScript disabled:
+      controls wrap, focus remains visible and only the graph canvas may scroll
+      horizontally. A tooltip must not be the sole source of relation meaning.
+- [x] Document what is captured by default, exact optional attribute keys,
+      historical capture limitations and the distinction between service nodes
+      and dependency observations. Run the common gate below before marking done.
+
+### Task 2: Kafka activities and explicit in-snapshot correlation
+
+**Deliverable:** a user can distinguish observed messaging activities and follow
+explicit retained correlation without an invented broker topology.
+
+**Files:** extend the graph builder/tests and service-map presentation from
+Task 1; extend `examples/service-map/main.go`, `examples/service-map/README.md`
+and `scripts/browser-checks.mjs`. Add semantic-retention/transfer fixtures in
+`internal/ingest/otlp` and update the investigation/connection guides in EN/TR.
+
+**Interface:** extend the Task 1 graph's relation kinds with explicit Span Link
+correlation. Resolve only exact references present in the supplied snapshot.
+Unavailable/cross-trace references remain inspector links with coverage counts;
+they trigger no remote request or extra database read.
+
+- [x] Add failing fixtures for current and legacy messaging keys; validate
+      `messaging.system.name`/`messaging.system`, destination name/template and
+      operation type independently. Support create/send/receive/process/settle
+      only when the recorded kind and attributes justify that classification.
+      CLIENT can represent messaging work; PRODUCER/CONSUMER alone is insufficient
+      to identify Kafka. Topic text never joins observations.
+- [x] Implement activity labels and correlation. Test fan-out, batch links,
+      duplicate links, parent/link overlap, same-owner links, cycles, self-links,
+      cross-trace span-ID collisions and unavailable targets. Same-owner
+      correlation remains available in evidence without a misleading service
+      self-loop. Correlation gets a dashed, named style; logical dependency
+      projections get a different marker/style and text, not that same encoding.
+- [x] Exercise 500 spans × 128 links, the 256-link relation cap, total edge cap
+      and eight-reference cap. Check deterministic selected/error prioritization,
+      exact candidate/reference omission accounting and bounded HTML size.
+- [x] Exercise existing capture policy through OTLP JSON, protobuf, gRPC and
+      export/restore. Strict mode and protected attribute-search rules win over
+      extras; legacy metadata remains unavailable rather than fabricated.
+      Add no new capture default or migration to make a fixture pass.
+- [x] Extend the synthetic example with explicit DB/cache/Kafka observations and
+      missing/conflicting metadata cases. Label it synthetic. Before claiming real
+      Kafka SDK compatibility, run two instrumented applications against an actual
+      broker with trace propagation and linked, distinct-trace processing. Record
+      SDK versions and sanitized evidence; a hand-written span fixture is not
+      that integration result. Complete the common gate before marking done.
+
+### Common acceptance gate for each implemented task
+
+Run the new focused tests RED before implementation, then GREEN:
+`go test ./internal/investigation ./web -run 'TestDependencyGraph|TestServiceMap' -count=1`.
+For Task 2 additionally run `go test ./internal/ingest/otlp ./internal/privacy -count=1`.
+Then run `go test ./...`, `go vet ./...`, appropriate race tests, a fresh binary
+through `node scripts/browser-checks.mjs <binary>` with its Playwright prerequisites,
+and `npm run check` inside `website/` for the EN/TR guide changes. Inspect the
+responsive screenshots and accessible list, not just assertion counts.
+
+Add `BenchmarkDependencyGraph` beside the graph tests for service-only, mixed
+dependencies and the 500×128 worst case; measure the builder and rendered page
+separately, including allocations and output bytes. Compare before/after on the
+same host, binary provenance and dataset; also check the existing trace endpoint,
+ingest p50/p95, refusals, RSS and bytes/span. Keep the current CI baseline and
+1.5× guard unchanged. The Dec 9 container measurements are diagnostic, not a
+replacement hosted-runner baseline. Investigate a repeatable regression before
+shipping; do not hide it by enlarging timeouts or changing durability.
+
+There must be no new schema, write-side projection, extra trace-detail query,
+external URL fetch, DNS lookup or recursive traversal in Tasks 1–2. User-visible
+partial/unknown states and retention opt-ins must match actual source behavior.
+Update the changelog only after implementation and fresh validation; distinguish
+source support, synthetic checks and an actual integration result.
+
+### Implementation evidence (2026-12-09)
+
+The implementation adds a pure graph builder plus separate semantic/link readers
+in `internal/investigation/dependency_{graph,semantics,links}.go`. Existing
+service identity, one read snapshot and ingestion/storage defaults remain intact.
+Source-only EN/TR guides document optional Kafka/target capture and limitations.
+
+Independent review found exact-pair versus service-pair overlap, duplicate omitted
+references, client evidence priority and long-return URL amplification issues.
+Regression tests first reproduced all four, then passed after fixes. A valid
+long-filter fixture rendered 17,860,229 bytes before the fix. Map links now omit
+return paths exceeding 256 URL-encoded bytes, with a visible notice; Back to
+results retains the full filter. Reading mode remains preserved. Tests also
+cover actual template escaping, source immutability and strict historical labels.
+
+Graph traversal uses sorted read-only pointers rather than full span copies.
+Per-source deduplication tables are reused and hex validation allocates no byte
+buffers. The 64,000-link allocation regression initially measured 134,817
+allocations and now stays below the explicit 10,000-allocation ceiling. These
+optimizations do not change capture, writer behavior, limits or CI baselines.
+
+Final Go suite, vet, EN/TR site build/five tests, Linux race and visual validation
+are recorded in the checkout under ignored `bin/dependency-map/`. The dependency
+browser focus checks 320/390/768/1440 widths in light/dark plus no-JavaScript
+navigation, evidence context and readable service names under a shared long
+application prefix. It also corrects the theme key assertion. Browser geometry
+checks reproduced and fixed a correlation path crossing intermediate nodes; it
+now travels through row gaps and an outer lane. Final focused and full local
+walkthroughs passed on the final binary, including a JavaScript-disabled pass.
+Earlier sandbox/load failures are preserved in scratch logs; local results do
+not substitute for hosted execution.
+
+Local performance evidence (Windows/amd64, Go 1.26.11, three microbenchmark
+samples; values are medians, not CI runner targets):
+
+| Workload | Time | Allocated heap / operation | Allocations / operation |
+| --- | ---: | ---: | ---: |
+| 500-span, 12-service graph | 0.434 ms | 104,464 B | 146 |
+| 500-span mixed graph | 0.411 ms | 131,320 B | 159 |
+| 500 spans × 128 links | 24.442 ms | 869,097 B | 3,322 |
+| Full 500-span service-map model + HTML | 1.697 ms | 240,654 B | 5,292 |
+
+The equivalent HEAD service-only map rendered in 0.874 ms with 155,224 B and
+2,085 allocations; its HTML was 11,967 B versus 23,595 B now. The extra evidence
+navigation has a measured rendering/output cost; this is not a universal speedup.
+Compared with the first implementation, worst-case link allocation dropped from
+134,817 allocations / about 11.13 MB to 3,322 / 0.87 MB. Those heap-allocation
+figures are not peak RSS. Input spans, capture and writer/schema behavior remain
+unchanged, and the current CI baseline/1.5× thresholds were not adjusted.
+
+The paired native Windows check used the same 64-export sequential workload,
+128 four-connection exports and warmed queries in three alternating rounds per
+binary. No 503 refusals occurred. Trace API means were 2.10 → 2.12 ms, process
+RSS 35.61 → 34.75 MiB and physical bytes/span 795.2 → 792.7. Export medians were
+33.98 → 46.77 ms and p95 58.98 → 79.93 ms; parallel throughput was 3,823 → 3,098
+spans/s. The candidate's export-round medians ranged 36.64–64.33 ms, baseline
+33.63–49.29 ms. These are local diagnostic results, not a performance improvement
+claim or a replacement CI baseline. Stored-span counts in this harness are
+inferred from accepted payloads, not an independent row recount.
+
+An A/A control ran the **same candidate binary** under both labels with the same
+three-round workload: its labeled export medians differed by 12.1%, p95 by 3.7%,
+parallel throughput by -7.3% and trace API means by -25.6%. This confirms material
+host variability but does not prove that it explains the entire A/B ingest gap.
+The graph is not executed during the ingest-only phase and no ingest, writer,
+schema, configuration default or durability code changed. Confirm ingest results
+on a controlled runner before advertising performance parity or a speedup. Raw
+paired/A/A provenance and round data remain under `bin/dependency-map/`.
+
+A final repeat on the routing-corrected binary reversed the initial ingest
+comparison: export median 39.96 → 34.74 ms, p95 67.71 → 55.98 ms, parallel
+throughput 3,324 → 3,885 spans/s, zero 503s; trace API means were 1.64 → 2.45 ms.
+RSS was 35.70 → 35.47 MiB and physical bytes/span 775.3 → 797.8. Baseline export
+rounds ranged 24.60–70.05 ms and candidate 30.42–44.17 ms. The inconsistent
+relative timing and A/A variation make a universal regression/speedup conclusion
+unsupported. Preserve all three datasets; do not cherry-pick the faster run.
+The final candidate digest is
+`3fe551bcb99a52da593eec2211d4f958b0920ccdd2878954da61f57aa9a4e3df`;
+`native-final.json` records the baseline/candidate/fixture/harness hashes.
+
+Final verification: `go test -p 1 ./...`, `go vet ./...`, fresh build and full
+browser script passed sequentially. Staticcheck v0.7.0 (explicit Go 1.26.11
+toolchain), `go mod tidy -diff` and formatting/whitespace checks also passed. Linux race passed for investigation, OTLP
+and web; the graph's final pointer traversal also passed a fresh Linux race
+run. Both locale builds and all five documentation tests passed. Snapshots for
+light/dark mobile/desktop were visually inspected. Code and benchmark artifacts
+remain local; no release or hosted result is claimed.
+
+- [x] Real Kafka SDK/broker pilot: two actual instrumented application
+      processes, propagated context, distinct-trace processing and recorded SDK
+      versions. The original service-map example remains synthetic; the KafkaJS
+      pilot uses real broker I/O with synthetic payloads.
+- [ ] Hosted CI/release validation belongs to the maintainer's eventual commit;
+      no commit, push, workflow dispatch or release was performed here.
+
+### Kafka and CI completion slice (authorized 2026-12-09)
+
+Use the existing Node SDK example dependencies plus a pinned KafkaJS client and
+Apache Kafka 3.9.1 for a reproducible local compatibility test, not a production
+version recommendation. No Geko runtime dependency, schema or capture default
+changes. Two separate application processes must actually publish/consume Kafka
+messages and flush official OpenTelemetry SDKs before evidence is inspected.
+
+- [x] Add failing contract tests in `scripts/test-kafka-pilot.py` for
+      `validate_phase` in `scripts/smoke-kafka.py`: parent propagation, distinct
+      linked traces, exact references, evidence/service/run identity, strict
+      omission and no payload capture. A forged or absent relationship fails.
+- [x] Add producer/consumer and shared tracing helpers beneath
+      `examples/sdk/node/`, pin KafkaJS/core in its existing package/lockfile.
+      Exercise the same-trace parent/link case and a separate-root linked error.
+      The smoke runner owns a loopback Kafka container and token-protected Geko;
+      test best-effort, a live strict switch over old records, and strict ingest.
+      Record only synthetic IDs, versions/digests and explicit pass conditions.
+- [x] Add a bounded Ubuntu CI Kafka job, run the contract tests and real-broker
+      smoke locally, retain a sanitized report on failures, and update source
+      EN/TR compatibility guides. Reuse existing Go/Node/build/browser tooling.
+      Hosted execution/release remains tied to the user's future commit; no
+      workflow dispatch, push, merge or publication is implied.
+
+Conditional items 3–5 below remain separate product decisions: current SVG and
+exact observation identity meet the measured bounded workload. This completion
+slice validates real messaging and existing cross-trace navigation without
+inventing global infrastructure identity or adding automatic peer traversal.
+
+Validation: 14 contract tests pass, including forged exception/trace/offset
+rejection, local Docker endpoint enforcement, ownership-checked cleanup,
+cleanup-timeout failure reports and replacement of stale successful reports.
+The real broker run passes best-effort and strict exchanges plus a live strict
+switch over historical graph labels. Producer acknowledgements and consumer
+partition/offset pairs match; exact exception hashes match SHA-256. Both SDKs
+flush before stored evidence is checked. The final report marks local endpoint,
+cleanup and completion verified, records the actual container image digest,
+Node/SDK/client versions and binary SHA, and contains no tokens/message bodies.
+
+Tested locally: Kafka 3.9.1 image digest
+`sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed`,
+KafkaJS 2.2.4, OTel Node SDK 0.301.2/core 3.1.1/API 1.10.0, Node 22.21.1 on
+Windows/amd64. Node's existing HTTP SDK example also passes with the updated
+lockfile; npm audit reports zero vulnerabilities. Source CI's new bounded
+`kafka-integration` job uses Ubuntu/Node 24 and saves the sanitized report.
+Actionlint v1.7.11 and both locale builds/five docs tests pass. Hosted execution
+is not claimed before the maintainer commits/pushes. No Geko runtime/Go module
+changes were needed for this completion slice.
+
+### Conditional follow-up, after Tasks 1–2 prove useful
+
+| Order | Candidate | Gate before implementation |
+| --- | --- | --- |
+| 3 | User-requested cross-trace peer context | A real investigation blocked by the current inspector links; design one bounded batch lookup of exact references within a consistent read snapshot, explicit access/privacy checks, no recursion or history scan. |
+| 4 | Shared-resource or time-window topology | Repeated user demand plus an identity/provenance and measurement contract; labels alone cannot identify a cluster. Benchmark the read model before proposing any write-side index. |
+| 5 | Alternative graph renderer | Measured layout/accessibility failure on supported bounded graphs that cannot be fixed in the current SVG renderer. |
+
+These follow-ups are not required for the initial dependency map. Infrastructure
+discovery, broker monitoring, general metrics/log ingestion and automatic
+cross-trace causality remain outside this plan.
+
+Semantic references: [OTel messaging spans](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/),
+[Kafka conventions](https://opentelemetry.io/docs/specs/semconv/messaging/kafka/) and
+[database spans](https://opentelemetry.io/docs/specs/semconv/db/database-spans/).
+Recheck the relevant conventions and SDK-emitted keys at implementation time;
+messaging conventions can evolve independently of stored historical data.
+
 ## Docusaurus implementation slice (approved 2026-12-08)
 
 Goal: a small development-documentation site in `website/`, consuming the
@@ -136,10 +516,12 @@ release availability must be checked against [the changelog](../CHANGELOG.md).
 | Observed span timing and root comparison | Implemented with bounded, qualified observations; [usage](investigate.md#inspect-observed-span-timing). |
 | Offline evidence packages | Preview, pack, inspect, readable summaries and verified package comparison implemented; [usage](evidence.md). |
 | Archive-backed browser validation | CI wiring implemented and local archived-binary browser run passed; hosted execution is a separate result. |
-| GitHub Action package upload | Next implementation slice; opt-in packaging is planned, not an existing Action input. |
+| GitHub Action package upload | Implemented in source with strict preview/pack/inspect and no raw fallback; [usage](agents.md#optional-verified-package-source-builds). Hosted delivery remains separate validation. |
 | Test-case pilot and case comparison (21–22) | Await a sanitized real producer report and stable case/attempt/trace identities. |
 | Client-attempt timing links and adapter (23/25) | Depend on the producer contract and demonstrated demand. |
 | Platform/project/participant gates | Need actual observations; source tests, agent reviews and synthetic fixtures cannot complete them. |
+| Latest local performance | [2026-12-09 Linux measurement](benchmarks/2026-12-09-linux-performance.md): three native rounds and nine equal-work concurrency observations; no refusals, CI baseline unchanged. |
+| Dependency map: DB/cache/messaging/external APIs | Implemented in source; [design and validation](#dependency-map-implementation-plan-2026-12-09). Dependency observations and exact in-snapshot Span Link correlation reuse the current capture policy. |
 
 [Detailed continuation plan](#agent-informed-continuation-2026-12-07) ·
 [Phase 20](#phase-20-close-release-and-real-project-confidence-gaps) ·
@@ -411,7 +793,7 @@ inspection, Action and study harnesses rather than create parallel systems.
 | Implemented / 24 | Existing `compare-runs` accepts verified package directories, alongside IDs and run.json files | Verify every package artifact; compare the snapshots from the exact checked bytes; preserve partial/unavailable and existing JSON schema. No config/DB/network for two packages. |
 | Implemented / 20 | Browser check on the same extracted snapshot archive | Pass checksummed Linux archive to the existing browser job, verify/extract and record archive/binary digest+version; reuse browser-checks.mjs. Snapshot execution is separate from published/native evidence. |
 | Implemented / 24 | Human-readable inspect summary | Explicit integrity result, capture time, unknown versus zero, truncation and comparison presence; JSON unchanged. |
-| Next / 20 + 24 | Opt-in evidence package in the existing Action | Default off; strict preview/pack/inspect; only verified package uploaded when opted in; unavailable/not_requested status and no raw fallback; preserve test exit code. Requires compatible source/new binary, not v0.2.0. |
+| Implemented / 20 + 24 | Opt-in evidence package in the existing Action | Default off; strict preview/pack/inspect; only verified package eligible for upload when opted in; explicit unavailable/not_requested status and no raw fallback; preserve test exit code. Requires compatible source/new binary, not v0.2.0. |
 | External / 20 | Installation and actual-project evidence | Existing release validation matrix, native platform records, monolith and multi-service trials; measured task results. Do not substitute source/synthetic checks. |
 | Input-gated / 21 | One form-test result -> explicit trace correlation CLI pilot | Inspect real sanitized producer output first; versioned bounded case/attempt/outcome contract; keep declared verdict, observed evidence and unavailable telemetry distinct. No request execution or raw bodies/headers. |
 | After 21 / 22 | Case-aware comparison | Stable case/attempt identities, selection/workload/context compatibility; distinguish skipped/unexecuted/unavailable from passing. No inferred fix. |
@@ -453,6 +835,121 @@ without a server or valid config, preserving `partial` / `not_observed` and the
 existing JSON schema. Independent review found no important defects; its help
 banner encoding cleanup was applied and focused CLI tests rerun successfully.
 No commits, release/hosted workflow, schema or writer changes were performed.
+
+### Phase 20 + 24: opt-in Action evidence package (2026-12-09)
+
+Continue the approved Action integration from clean HEAD `1741bd7`. Work in the
+current checkout, preserving user-owned commits. Existing CLI evidence commands
+are the authority for bounded reads, strict redaction and package verification;
+the Action adapter only orchestrates them and validates their run/policy result.
+No new storage, protocol, dependencies, hosted workflow or release is needed.
+
+Interface: `package-evidence` defaults to `false`; `package-status` is
+`not_requested`, `verified` or `unavailable`. `package-directory` is empty unless
+verified and then refers to a new directory under the runner temporary folder.
+Verification means local integrity, not privacy, delivery or complete telemetry.
+Opt-in suppresses the raw-report artifact even if packaging fails. Job summaries,
+optional PR comments and child output retain their existing privacy behavior.
+Unsupported binaries (including v0.2.0) report unavailable without changing the
+child exit code. Existing default-off behavior and comparisons remain intact.
+
+Files: add `scripts/action-evidence.mjs` and its Node contract tests; wire
+`action.yml` and the existing Action CI job; update English/Turkish agents and
+evidence guides, changelog and this ledger. Preserve heading IDs and matching
+example fences in both languages.
+
+- [x] RED: default-off/no subprocess; sequential strict preview/pack/inspect;
+      mismatched run/count/policy/verification rejected; unavailable report,
+      unsupported command, timeout and malformed output fail closed. Generic
+      warnings must not echo subprocess secrets. Test real helper entrypoint.
+- [x] GREEN: use `execFileSync` argument arrays, bounded output and 60s per-stage
+      timeout; fresh destination per invocation. Publish verified path only
+      after inspect. Keep CLI verifier authoritative, no duplicate file reader.
+- [x] Wire opt-in input/status/path, verified-only artifact and default-only raw
+      upload; preserve final child status. Extend existing Action CI comparison
+      to opt in; verify contract and actual source-built CLI locally.
+- [x] Run all Node/Python script checks, relevant CLI checks, YAML/action lint,
+      multilingual docs build and whitespace checks. Fresh independent review;
+      record source/synthetic versus external validation separately. No commit.
+
+Validation (2026-12-09): helper tests first failed because the adapter was absent;
+the upload-gate contract then failed before Action wiring. The final Node suite
+passes 42 tests (including subtests). Independent review found two important
+edge cases: GitHub's case-insensitive input comparison could permit raw upload
+for rejected mixed-case values, and a mutable report directory could substitute
+a different run. Regression tests reproduced both; raw upload now requires the
+helper's controlled `not_requested` output, and packaging is anchored to captured
+run-step status/ID/count, not a second read of the report Markdown. All new
+regressions and the complete Node suite passed after the fixes.
+
+Fresh source-built Windows Geko and the official-SDK service-map example ran
+the actual Action bash run/report, packaging and final-exit scripts on a new
+loopback port and scratch database. Baseline exit 0 and candidate exit 7 were
+preserved; a strict package included the recomputed comparison and one failing
+trace without the fixture's exception-message text. Default-off, missing binary,
+replaced report and mixed-case input paths produced the expected bounded status
+without publishing an unverified directory. This closes the review's nonzero
+child-status test gap; it does not validate hosted artifact delivery or macOS.
+Artifacts remain in ignored `bin/action-evidence-*` paths.
+
+All 42 Python script checks, focused `TestEvidence` CLI regressions, English and
+Turkish production builds with five site checks, YAML parsing, Actionlint v1.7.7
+and whitespace checks passed. Initial sandbox runs blocked Go-cache writes and
+loopback HTTP; the same commands passed with the required local permissions.
+No Go runtime, schema, ingest policy or dependencies changed. No hosted workflow,
+release, commit or upload was triggered. Phase 21 still requires a sanitized
+real producer report; platform/project/participant gates remain external.
+
+### Phase 20 follow-through: Linux Action failure path (2026-12-09)
+
+Reuse the existing Action and synthetic SDK example to validate the new package
+adapter on a supported Linux runtime. Phase 21 still needs the real producer
+report; no speculative test-result schema or automatic adapter is added here.
+Preserve all pending Action changes and user commit ownership.
+
+- [x] Add a regression requiring the existing CI comparison step to exercise a
+      nonzero child exit while continuing far enough to inspect its package.
+      Observe RED, then change that step to exit 7 with `continue-on-error` and
+      require both the failure outcome and the unchanged exit-code output.
+- [x] Cross-compile current Geko/example sources for Linux, record hashes and
+      source state, and reuse the existing local integration script inside the
+      cached Linux test container. Use isolated loopback, temporary storage and
+      no external network. Verify default-off, strict comparison package,
+      unavailable binary, stale report, invalid input and final child status.
+- [x] Run Node contracts and workflow lint, then record local Linux evidence
+      separately from GitHub uploads/native macOS. No new runtime dependencies,
+      release, hosted dispatch, commit or invented real-project result.
+
+Validation (2026-12-09): the new workflow contract failed before the candidate
+step exercised a nonzero child. The candidate now uses `continue-on-error` only
+for the intentional failure, while its unconditional verification step requires
+the Action's pre-override failure outcome, exit code 7, partial comparison and a
+verified package. The default raw-report invocation still checks exit 0.
+
+Independent review caught that `producer; exit 7` could mask an unexpected
+producer error after telemetry export. A regression failed before changing this
+to `producer && exit 7`; the local integration script uses the same sequencing.
+The contract also isolates the verification step and rejects permissive/skip
+conditions or output bindings to the wrong Action step. Fresh Windows and Linux
+Node suites each pass 43 tests; workflow Actionlint v1.7.7 and whitespace checks
+pass. No additional runtime or test dependencies were introduced.
+
+Fresh Linux/amd64 binaries were cross-compiled from the current source and run
+inside the cached Linux test image with external networking disabled, an isolated
+loopback listener and a scratch database. The reused Action run/package/final-exit
+scripts passed baseline 0, candidate 7, strict comparison packaging, unavailable
+binary, replaced report and invalid-case input checks. A synthetic producer
+wrapper exported real SDK telemetry before returning an unexpected 3; that code
+remained 3 instead of being overwritten by 7. This is not a real SDK defect.
+Both executable digests and current source-input hashes are recorded under
+ignored `bin/action-evidence-linux/provenance.json`; the final results are in
+`bin/action-evidence-linux/action-evidence-_5mm7ex7/results.json`.
+
+These are local supported-runtime observations, not hosted Action outcome or
+artifact-delivery results. The disposable containers were automatically removed;
+no user data, release, external workflow or commit was changed. Native macOS,
+published-package and real participant/project evidence retain their external
+gates; phase 21 still needs an actual sanitized producer report.
 
 ### Phase 20 continuation: archive-backed browser checks (2026-12-07)
 
@@ -1693,3 +2190,36 @@ writer change. Linux comparison and race coverage are recorded above, including
 the packaging limitation and corrected rerun. There is no remaining implementation
 item in this iteration. A future optimization needs a new measured hypothesis;
 this does not authorize an open-ended tuning loop.
+
+### Bounded storage diagnosis after the 2026-12-09 measurement
+
+Hypothesis: the flat HTTP throughput from four to sixteen exporters reflects
+the persistent writer's service rate and queued durable acknowledgments, rather
+than a Python/HTTP bottleneck. Test this with existing tools, without reopening
+the prepared-statement or disabled-checkpoint experiments.
+
+- [x] Run existing storage-only `BenchmarkConcurrentIngest` profiles separately
+      for four and sixteen producers with 512 exports. Capture CPU, block and
+      mutex profiles; treat profiled rates as diagnostic, not a throughput gate.
+- [x] Run `TestTailLatencyMeasurement` with only the default checkpoint variant.
+      Retain FULL synchronous mode. Check duplicate handling, actual reopened
+      span/trace counts and integrity. Stage percentiles are not additive.
+- [x] Record measured causes/limits, source and artifact digests and correct any
+      overstatement of HTTP-derived row counts. Change production code only if
+      a new measured hypothesis meets the existing stability-first criteria;
+      otherwise retain the writer and document that conclusion. No commit.
+
+Validation (2026-12-09): both profiled storage benchmarks and the default stage
+test passed in constrained Linux. The plateau reproduced without HTTP/Python;
+block profiles locate caller waits at the four-slot writer and durable result
+channel. CPU samples identify span insertion and failure-group refresh work.
+Default serial stage elapsed time was about 70.2% insertion and 29.6% commit,
+without changing FULL or automatic checkpoints. Actual SQL counts, duplicate
+handling, graceful reopen and integrity checks passed. These are diagnostic
+passes, not an original/candidate performance gate or a crash test.
+
+The [storage diagnosis](benchmarks/2026-12-09-storage-diagnosis.md) records all
+scope limits and evidence. HTTP count wording was corrected: the existing HTTP
+harness derives its span count from accepted exports rather than independently
+counting persisted span rows. Raw HTTP timing data was preserved. No production
+optimization was adopted, baseline replaced, hosted job run or commit made.

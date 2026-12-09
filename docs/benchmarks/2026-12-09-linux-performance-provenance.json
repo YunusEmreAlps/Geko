@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "source_commit": "1741bd711a135f5eecab1ed40a4c6eae16a5c85a",
+  "dirty": true,
+  "go_runtime_changes_vs_head": [],
+  "go_toolchain": "go version go1.26.11 windows/amd64",
+  "target": "linux/amd64, CGO_ENABLED=0",
+  "binary_sha256": "81e311b6ada473c997a090450a672279df90c322d0c5fc8cbe9e7116bddbf885",
+  "harness_sha256": {
+    "scripts/bench-native.py": "3ea508031f2520cd4b71fa10c73937fa64a306383c6506ca09323841c372ef3c",
+    "scripts/bench-ingest-concurrency.py": "2e94ebfb8ce28efc31854310f26f25c1d500fd4f5861657e644b4566f017244b",
+    "examples/otlp-json/trace.json": "94bd6ccf0069865a9bf1a8ab35c2652afaed9659fdf13f75afb08e2362c277b6"
+  },
+  "environment": {
+    "runtime": "Docker Desktop Linux; temporary Linux filesystem, not Windows bind storage",
+    "cpu_quota": 4,
+    "memory_gib": 3,
+    "network": "none (loopback only)",
+    "concurrent_user_containers": 9,
+    "image_id": "sha256:f1e7e01021efd65dd1a2c56064be399f3e4de00fd021ac561325f2bfbb2b837a"
+  },
+  "workload": {
+    "native_rounds": 3,
+    "native_batches": 128,
+    "controlled_exporters": [
+      1,
+      4,
+      16
+    ],
+    "controlled_exports_per_level": 512,
+    "controlled_rounds": 3,
+    "ingest_concurrency": 4
+  },
+  "interpretation": "Local measurement, not hosted CI; CI baseline is unchanged and not a same-host regression comparator.",
+  "complete": true,
+  "validation": {
+    "native_rounds": 3,
+    "controlled_observations": 9,
+    "controlled_attempted_exports": 4608,
+    "controlled_accepted_spans": 589824,
+    "http_503_refusals": 0,
+    "binary_and_harness_digests_matched": true,
+    "native_derived_spans_per_round": 34816,
+    "native_span_count_source": "accepted exports multiplied by 128; not an independent SQL recount"
+  }
+}

@@ -1,6 +1,10 @@
 package web
 
 import (
+	"bytes"
+	"fmt"
+	"html/template"
+	"io"
 	"reflect"
 	"strings"
 	"testing"
@@ -29,6 +33,122 @@ func TestServiceMapObservedRelationships(t *testing.T) {
 			t.Fatalf("incorrect evidence target: %+v", node)
 		}
 	}
+}
+
+func TestServiceMapDependencyPrivacyAndAccessibleEvidence(t *testing.T) {
+	s := investigation.Span{SpanSummary: investigation.SpanSummary{SpanID: "0100000000000000", Service: "<script>alert(1)</script>"}, Kind: telemetry.KindClient, Attributes: telemetry.Attributes{"db.system": "postgresql", "server.address": "<script>alert(1)</script>"}}
+	view := dependencyServiceMap("01000000000000000000000000000000", []investigation.Span{s}, &s, "/traces/demo", false, true)
+	tmpl, err := template.ParseFS(files, "templates/service_map.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var b bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&b, "service-map", view); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"1 dependency observations", "PostgreSQL", "Relationships and evidence", "Inspect span 0100000000000000", "map-operation", "not unique servers or broker health"} {
+		if !strings.Contains(b.String(), want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+	if strings.Contains(b.String(), "<script>") {
+		t.Fatal("unescaped graph content")
+	}
+	if !strings.Contains(b.String(), "&lt;script&gt;") {
+		t.Fatal("fixture did not exercise captured-label escaping")
+	}
+	s.Attributes["server.address"] = "old-private-target.local"
+	strict := dependencyServiceMap("01000000000000000000000000000000", []investigation.Span{s}, &s, "/traces/demo", false, false)
+	b.Reset()
+	if err := tmpl.ExecuteTemplate(&b, "service-map", strict); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(b.String(), "old-private-target") {
+		t.Fatal("strict graph revealed historical target")
+	}
+}
+
+func TestServiceMapWorstCaseRenderIsBounded(t *testing.T) {
+	spans := make([]investigation.Span, 500)
+	for i := range spans {
+		spans[i] = investigation.Span{SpanSummary: investigation.SpanSummary{SpanID: fmt.Sprintf("%016x", i+1), Service: fmt.Sprintf("service-%03d", i)}, Kind: telemetry.KindServer}
+	}
+	for i := range spans {
+		for j := 0; j < 128; j++ {
+			spans[i].OTel.Links = append(spans[i].OTel.Links, telemetry.Link{TraceID: strings.Repeat("1", 32), SpanID: spans[(i+j+1)%len(spans)].SpanID})
+		}
+	}
+	view := dependencyServiceMap(strings.Repeat("1", 32), spans, nil, "/traces/demo", false, false)
+	tmpl, err := template.ParseFS(files, "templates/service_map.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var b bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&b, "service-map", view); err != nil {
+		t.Fatal(err)
+	}
+	if len(view.Edges) > 256 || b.Len() > 2<<20 || !strings.Contains(b.String(), "Span Link candidates omitted") {
+		t.Fatalf("unbounded rendering: %d edges, %d bytes", len(view.Edges), b.Len())
+	}
+}
+
+func TestServiceMapLongReturnDoesNotAmplifyEvidenceHTML(t *testing.T) {
+	const id = "11111111111111111111111111111111"
+	var spans []investigation.Span
+	for i := 0; i < 128; i++ {
+		spans = append(spans, investigation.Span{SpanSummary: investigation.SpanSummary{SpanID: fmt.Sprintf("%016x", i+100), Service: fmt.Sprintf("target-%d", i)}, Kind: telemetry.KindServer})
+	}
+	for i := 0; i < 16; i++ {
+		s := investigation.Span{SpanSummary: investigation.SpanSummary{SpanID: fmt.Sprintf("%016x", i+1), Service: fmt.Sprintf("source-%d", i/8)}, Kind: telemetry.KindServer}
+		for j := 0; j < 128; j++ {
+			s.OTel.Links = append(s.OTel.Links, telemetry.Link{TraceID: id, SpanID: spans[j].SpanID})
+		}
+		spans = append(spans, s)
+	}
+	view := traceView{ServiceMap: dependencyServiceMap(id, spans, nil, "/traces/"+id, false, false)}
+	view.preserveReturn("/traces?service=" + strings.Repeat("a", 7500))
+	view.preserveReading()
+	if !view.ServiceMap.ContextLimited || !strings.Contains(view.BackURL, strings.Repeat("a", 7500)) {
+		t.Fatal("long return context was not explicitly limited/preserved")
+	}
+	tmpl, err := template.ParseFS(files, "templates/service_map.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var b bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&b, "service-map", view.ServiceMap); err != nil {
+		t.Fatal(err)
+	}
+	if b.Len() > 2<<20 {
+		t.Fatalf("return-context amplification: %d bytes", b.Len())
+	}
+}
+
+func BenchmarkServiceMapRender(b *testing.B) {
+	spans := make([]investigation.Span, 500)
+	for i := range spans {
+		spans[i] = investigation.Span{SpanSummary: investigation.SpanSummary{SpanID: fmt.Sprintf("%016x", i+1), Service: fmt.Sprintf("service-%02d", i%12)}, Kind: telemetry.KindServer}
+		if i > 0 {
+			spans[i].ParentID = spans[i-1].SpanID
+		}
+	}
+	tmpl, err := template.ParseFS(files, "templates/service_map.html")
+	if err != nil {
+		b.Fatal(err)
+	}
+	var sample bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&sample, "service-map", serviceMap(spans, nil, "/traces/demo", false)); err != nil {
+		b.Fatal(err)
+	}
+	b.ReportAllocs()
+	b.ResetTimer()
+	for b.Loop() {
+		view := serviceMap(spans, nil, "/traces/demo", false)
+		if err := tmpl.ExecuteTemplate(io.Discard, "service-map", view); err != nil {
+			b.Fatal(err)
+		}
+	}
+	b.ReportMetric(float64(sample.Len()), "html-bytes")
 }
 
 func TestServiceMapCyclesAndLongNames(t *testing.T) {

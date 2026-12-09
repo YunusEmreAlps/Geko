@@ -1,0 +1,188 @@
+## cpu-4-top.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: cpu
+Time: 2026-12-09 11:03:13 +03
+Duration: 17.28s, Total samples = 13870ms (80.25%)
+Showing nodes accounting for 6900ms, 49.75% of 13870ms total
+Dropped 627 nodes (cum <= 69.35ms)
+Showing top 15 nodes out of 324
+      flat  flat%   sum%        cum   cum%
+    2380ms 17.16% 17.16%     9550ms 68.85%  modernc.org/sqlite/lib._sqlite3VdbeExec
+    1110ms  8.00% 25.16%     1110ms  8.00%  internal/runtime/syscall/linux.Syscall6
+     570ms  4.11% 29.27%     2220ms 16.01%  modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto
+     540ms  3.89% 33.17%      890ms  6.42%  modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip
+     440ms  3.17% 36.34%      440ms  3.17%  runtime.futex
+     320ms  2.31% 38.64%      320ms  2.31%  runtime.memmove
+     210ms  1.51% 40.16%      950ms  6.85%  modernc.org/sqlite/lib._balance_nonroot
+     200ms  1.44% 41.60%      200ms  1.44%  modernc.org/libc.(*TLS).Alloc
+     190ms  1.37% 42.97%      190ms  1.37%  internal/sync.(*Mutex).Unlock (inline)
+     170ms  1.23% 44.20%      170ms  1.23%  cmpbody
+     170ms  1.23% 45.42%      170ms  1.23%  runtime.asyncPreempt
+     160ms  1.15% 46.58%      200ms  1.44%  modernc.org/sqlite/lib._pcache1FetchNoMutex
+     150ms  1.08% 47.66%      150ms  1.08%  modernc.org/sqlite/lib._btreeCursor
+     150ms  1.08% 48.74%      150ms  1.08%  runtime.memclrNoHeapPointers
+     140ms  1.01% 49.75%      150ms  1.08%  modernc.org/memory.(*Allocator).UintptrMalloc
+
+## block-4-top.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: delay
+Time: 2026-12-09 11:03:31 +03
+Showing nodes accounting for 170.15s, 100% of 170.15s total
+Dropped 16 nodes (cum <= 0.85s)
+Showing top 15 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+   108.74s 63.91% 63.91%    108.74s 63.91%  runtime.chanrecv1
+    46.68s 27.44% 91.34%     46.68s 27.44%  runtime.selectgo
+    14.73s  8.66%   100%     14.73s  8.66%  sync.(*WaitGroup).Wait
+         0     0%   100%     13.42s  7.89%  database/sql.(*DB).beginDC.gowrap1
+         0     0%   100%     34.02s 19.99%  database/sql.(*DB).connectionOpener
+         0     0%   100%     13.42s  7.89%  database/sql.(*Tx).awaitDone
+         0     0%   100%     34.02s 19.99%  database/sql.OpenDB.gowrap1
+         0     0%   100%     60.58s 35.60%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).WriteSpans
+         0     0%   100%     17.24s 10.13%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest
+         0     0%   100%     16.72s  9.82%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1
+         0     0%   100%     58.59s 34.44%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1.2
+         0     0%   100%     17.50s 10.28%  main.main
+         0     0%   100%     12.40s  7.29%  modernc.org/sqlite.interruptOnDone.func1
+         0     0%   100%     17.50s 10.28%  runtime.main
+         0     0%   100%     34.52s 20.29%  testing.(*B).Run
+
+## mutex-4-top.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: delay
+Time: 2026-12-09 11:03:31 +03
+Showing nodes accounting for 6702.21us, 100% of 6702.21us total
+Dropped 49 nodes (cum <= 33.51us)
+Showing top 15 nodes out of 77
+      flat  flat%   sum%        cum   cum%
+ 6043.22us 90.17% 90.17%  6043.22us 90.17%  runtime.unlock (inline)
+  433.82us  6.47% 96.64%   433.82us  6.47%  runtime._LostContendedRuntimeLock
+  225.17us  3.36%   100%   225.17us  3.36%  sync.(*Mutex).Unlock (inline)
+         0     0%   100%   225.17us  3.36%  database/sql.(*Rows).Close
+         0     0%   100%   225.17us  3.36%  database/sql.(*Rows).Next
+         0     0%   100%   233.32us  3.48%  database/sql.(*Rows).close
+         0     0%   100%   225.17us  3.36%  database/sql.(*Rows).close.deferwrap1
+         0     0%   100%       74us  1.10%  database/sql.(*Tx).Commit
+         0     0%   100%       74us  1.10%  database/sql.(*Tx).Commit.func1
+         0     0%   100%       74us  1.10%  database/sql.withLock
+         0     0%   100%   225.17us  3.36%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).WriteSpans.gowrap1
+         0     0%   100%   275.19us  4.11%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).commitExports
+         0     0%   100%   299.17us  4.46%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).drainWrites
+         0     0%   100%   299.17us  4.46%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).writeBatch
+         0     0%   100%   225.17us  3.36%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.insertSpanBatch
+
+## block-4-writer.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: delay
+Time: 2026-12-09 11:03:31 +03
+Active filters:
+   focus=WriteSpans
+Showing nodes accounting for 60.58s, 35.60% of 170.15s total
+      flat  flat%   sum%        cum   cum%
+    60.58s 35.60% 35.60%     60.58s 35.60%  runtime.chanrecv1
+         0     0% 35.60%     60.58s 35.60%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).WriteSpans
+         0     0% 35.60%      1.99s  1.17%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1
+         0     0% 35.60%     58.59s 34.44%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1.2
+         0     0% 35.60%      1.01s  0.59%  testing.(*B).doBench.gowrap1
+         0     0% 35.60%      1.01s  0.59%  testing.(*B).launch
+         0     0% 35.60%      0.98s  0.58%  testing.(*B).run1.func1
+         0     0% 35.60%      1.99s  1.17%  testing.(*B).runN
+
+## cpu-16-top.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: cpu
+Time: 2026-12-09 11:03:32 +03
+Duration: 20.42s, Total samples = 16s (78.37%)
+Showing nodes accounting for 8s, 50.00% of 16s total
+Dropped 669 nodes (cum <= 0.08s)
+Showing top 15 nodes out of 324
+      flat  flat%   sum%        cum   cum%
+     2.39s 14.94% 14.94%     10.83s 67.69%  modernc.org/sqlite/lib._sqlite3VdbeExec
+     1.34s  8.38% 23.31%      1.34s  8.38%  internal/runtime/syscall/linux.Syscall6
+     0.64s  4.00% 27.31%      2.37s 14.81%  modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto
+     0.56s  3.50% 30.81%      0.99s  6.19%  modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip
+     0.55s  3.44% 34.25%      0.55s  3.44%  runtime.futex
+     0.47s  2.94% 37.19%      0.47s  2.94%  runtime.memmove
+     0.40s  2.50% 39.69%      0.40s  2.50%  runtime.asyncPreempt
+     0.30s  1.88% 41.56%      0.30s  1.88%  internal/sync.(*Mutex).Unlock (inline)
+     0.23s  1.44% 43.00%      0.24s  1.50%  modernc.org/libc.(*TLS).Alloc
+     0.23s  1.44% 44.44%      0.23s  1.44%  modernc.org/sqlite/lib.__ccgo_ptr (inline)
+     0.23s  1.44% 45.88%      1.13s  7.06%  modernc.org/sqlite/lib._balance_nonroot
+     0.22s  1.38% 47.25%      0.22s  1.38%  cmpbody
+     0.17s  1.06% 48.31%      0.20s  1.25%  modernc.org/sqlite/lib._pcache1FetchNoMutex
+     0.14s  0.88% 49.19%      0.15s  0.94%  internal/sync.(*Mutex).Lock (inline)
+     0.13s  0.81% 50.00%      0.32s  2.00%  modernc.org/sqlite/lib._jsonLookupStep
+
+## block-16-top.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: delay
+Time: 2026-12-09 11:03:53 +03
+Showing nodes accounting for 379.56s, 100% of 379.56s total
+Dropped 16 nodes (cum <= 1.90s)
+Showing top 15 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+   240.98s 63.49% 63.49%    240.98s 63.49%  runtime.selectgo
+   122.87s 32.37% 95.86%    122.87s 32.37%  runtime.chanrecv1
+    15.71s  4.14%   100%     15.71s  4.14%  sync.(*WaitGroup).Wait
+         0     0%   100%     15.33s  4.04%  database/sql.(*DB).beginDC.gowrap1
+         0     0%   100%     40.23s 10.60%  database/sql.(*DB).connectionOpener
+         0     0%   100%     15.33s  4.04%  database/sql.(*Tx).awaitDone
+         0     0%   100%     40.23s 10.60%  database/sql.OpenDB.gowrap1
+         0     0%   100%    252.07s 66.41%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).WriteSpans
+         0     0%   100%     20.36s  5.36%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest
+         0     0%   100%     19.78s  5.21%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1
+         0     0%   100%    248.02s 65.34%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1.2
+         0     0%   100%     20.51s  5.40%  main.main
+         0     0%   100%     15.05s  3.96%  modernc.org/sqlite.interruptOnDone.func1
+         0     0%   100%     20.51s  5.40%  runtime.main
+         0     0%   100%     40.76s 10.74%  testing.(*B).Run
+
+## mutex-16-top.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: delay
+Time: 2026-12-09 11:03:53 +03
+Showing nodes accounting for 8.93ms, 100% of 8.93ms total
+Dropped 61 nodes (cum <= 0.04ms)
+Showing top 15 nodes out of 109
+      flat  flat%   sum%        cum   cum%
+    7.89ms 88.33% 88.33%     7.89ms 88.33%  runtime.unlock (inline)
+    0.98ms 10.92% 99.25%     0.98ms 10.92%  runtime._LostContendedRuntimeLock
+    0.07ms  0.75%   100%     0.07ms  0.75%  sync.(*Mutex).Unlock (inline)
+         0     0%   100%     0.08ms  0.86%  database/sql.(*DB).execDC
+         0     0%   100%     0.08ms  0.86%  database/sql.(*DB).execDC.func2
+         0     0%   100%     0.07ms  0.75%  database/sql.(*Rows).Close
+         0     0%   100%     0.07ms  0.75%  database/sql.(*Rows).Next
+         0     0%   100%     0.07ms  0.75%  database/sql.(*Rows).close
+         0     0%   100%     0.07ms  0.75%  database/sql.(*Rows).close.deferwrap1
+         0     0%   100%     0.13ms  1.44%  database/sql.(*Tx).Commit
+         0     0%   100%     0.13ms  1.44%  database/sql.(*Tx).Commit.func1
+         0     0%   100%     0.08ms  0.86%  database/sql.(*Tx).ExecContext
+         0     0%   100%     0.08ms  0.86%  database/sql.ctxDriverExec
+         0     0%   100%     0.21ms  2.33%  database/sql.withLock
+         0     0%   100%     0.07ms  0.75%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).WriteSpans.gowrap1
+
+## block-16-writer.txt
+File: sqlite.test
+Build ID: 238e63e56fa919d7fe6cc35375eb234733f1fa9f
+Type: delay
+Time: 2026-12-09 11:03:53 +03
+Active filters:
+   focus=WriteSpans
+Showing nodes accounting for 252.07s, 66.41% of 379.56s total
+Showing top 8 nodes out of 9
+      flat  flat%   sum%        cum   cum%
+   185.41s 48.85% 48.85%    185.41s 48.85%  runtime.selectgo
+    66.67s 17.56% 66.41%     66.67s 17.56%  runtime.chanrecv1
+         0     0% 66.41%    252.07s 66.41%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.(*Store).WriteSpans
+         0     0% 66.41%      4.07s  1.07%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1
+         0     0% 66.41%    248.01s 65.34%  github.com/YunusEmreAlps/geko/internal/storage/sqlite.BenchmarkConcurrentIngest.func1.2
+         0     0% 66.41%      2.53s  0.67%  testing.(*B).doBench.gowrap1
+         0     0% 66.41%      2.53s  0.67%  testing.(*B).launch
+         0     0% 66.41%      1.53s   0.4%  testing.(*B).run1.func1

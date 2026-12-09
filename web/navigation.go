@@ -70,7 +70,11 @@ func (view *traceView) preserveReturn(back string) {
 		return
 	}
 	view.CompareURL = withReturn(view.CompareURL, back)
-	view.mapTraceLinks(func(href string) string { return withReturn(href, back) })
+	// A graph can contain thousands of evidence links. Do not copy an 8 KiB
+	// list filter into every one; the original Back to results remains intact.
+	includeMap := len(url.QueryEscape(view.BackURL)) <= 256
+	view.ServiceMap.ContextLimited = !includeMap
+	view.mapTraceLinks(func(href string) string { return withReturn(href, back) }, includeMap)
 }
 
 func (view *traceView) preserveReading() {
@@ -83,10 +87,10 @@ func (view *traceView) preserveReading() {
 		q.Set("reading", "wide")
 		u.RawQuery = q.Encode()
 		return u.String()
-	})
+	}, true)
 }
 
-func (view *traceView) mapTraceLinks(convert func(string) string) {
+func (view *traceView) mapTraceLinks(convert func(string) string, includeMap bool) {
 	for _, item := range []*string{&view.Parent, &view.First, &view.Next, &view.EvidenceFirst, &view.EvidenceNext, &view.ServiceMap.EnvironmentToggle} {
 		if *item != "" {
 			*item = convert(*item)
@@ -107,7 +111,15 @@ func (view *traceView) mapTraceLinks(convert func(string) string) {
 	for i := range view.OtherEvidence {
 		view.OtherEvidence[i].URL = convert(view.OtherEvidence[i].URL)
 	}
+	if !includeMap {
+		return
+	}
 	for i := range view.ServiceMap.Nodes {
 		view.ServiceMap.Nodes[i].URL = convert(view.ServiceMap.Nodes[i].URL)
+	}
+	for i := range view.ServiceMap.Edges {
+		for j := range view.ServiceMap.Edges[i].Evidence {
+			view.ServiceMap.Edges[i].Evidence[j].URL = convert(view.ServiceMap.Edges[i].Evidence[j].URL)
+		}
 	}
 }

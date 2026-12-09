@@ -61,3 +61,53 @@ python scripts/otel-compatibility.py --binary bin/geko --languages go --protocol
 ```
 
 Genişletilmiş matris yol başına on bir, toplamda 33 hücre içerir. Yukarıdaki önceki 30 hücrelik kayıt geçmişe ait kanıt olarak kalır. [Ek doğrulama kaydı](https://github.com/YunusEmreAlps/geko/blob/master/docs/benchmarks/2026-11-27-otel-compatibility-grpc.json), karması kaydedilmiş çalıştırılabilir dosyayla yapılan testlerde 33 hücrenin başarılı olduğunu ve 66 trace'in kabul edildiğini gösterir. Altı Go protokol/yol hücresinin tamamı bağlantı/olay/sayısal tür kontrollerinden geçmiştir. Python/Java/.NET/Go HTTP JSON hücreleri denenmemiştir; bu düzenekler tarafından desteklendikleri varsayılmaz. Ortam yapılandırmasının anlamı için [resmî Go gRPC dışa aktarıcısına](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.47.0) bakın.
+
+
+## Gerçek Kafka mesajlaşma testi {#real-kafka-messaging-pilot}
+
+Kaynak derlemesindeki Kafka testi, bağımsız bir broker ve iki ayrı Node.js
+uygulaması başlatır. KafkaJS gerçek mesaj gönderip alır; resmi OpenTelemetry
+SDK'ları, uygulamada açıkça oluşturulan span'leri geçici ve token korumalı Geko'ya
+gönderir. Mesaj içeriği test verisidir. Mevcut service-map örneği ise ayrı bir
+sentetik topoloji örneği olarak kalır.
+
+Gereksinimler: çalışan Docker, Node ≥22.15 ve Python ≥3.10. Repo kökünden Node
+örneğinin sabitlenmiş bağımlılıklarını kurup Geko'yu derleyin. Komutlarda Unix
+dosya adı kullanılır; Windows'ta derleme ve çalıştırmada `bin/geko.exe` kullanın.
+
+```sh
+go build -o bin/geko ./cmd/geko
+cd examples/sdk/node
+npm ci --ignore-scripts
+cd ../../..
+python scripts/test-kafka-pilot.py
+python scripts/smoke-kafka.py --binary bin/geko --output dist/kafka-pilot/report.json
+```
+
+Test kendi yerel broker/konteynerini, geçici veritabanını ve alt süreçlerini
+oluşturur. Aynı trace'te parent context aktarımını, ayrı bir root trace başlatan
+consumer'ın üreticiye verdiği tam Span Link'i, hata kanıtını, haritadaki kapsam
+bildirimlerini ve inceleme öncesi SDK flush işlemini doğrular. Producer onayındaki
+partition/offset çifti, consumer'ın okuduğu değerlerle eşleşmelidir; strict exception
+parmak izi de mesajın tam SHA-256 hash'iyle karşılaştırılır. Çalışma sırasında
+strict moda geçiş eski hedef etiketlerini gizler; ikinci bir gerçek mesaj
+alışverişi strict veri yakalamayı test eder. Mesaj gövdelerinin saklanan API
+kanıtında bulunmadığı da kontrol edilir. Best-effort aşamasında
+`strict_capture_verified`, bu kontrol o aşamaya uygulanmadığı için `null` olur.
+
+Yerelde doğrulanan birleşim: Apache Kafka **3.9.1**, KafkaJS **2.2.4**, resmi
+Node SDK **0.301.2**, core **3.1.1**, API **1.10.0**, Windows/amd64 üzerinde
+Node **22.21.1** ve Docker içinde Linux broker. Raporda gerçek broker digest'i,
+binary hash'i, SDK resource sürümü ve test trace kimlikleri yer alır. Bunlar
+uyumluluk testi için sabitlenmiş sürümlerdir; üretim ortamı güncelleme politikası
+değildir. Test, uygulama içinde açıkça oluşturulan span'leri kapsar;
+auto-instrumentation eklentileri ve diğer client/broker sürümleri ayrıca denenmelidir.
+
+**kafka-integration** CI işi Ubuntu üzerinde Node 24 kullanır ve hassas veri
+içermeyen test raporunu saklar. Yerel testin geçmesi, GitHub'daki işin çalıştığı
+anlamına gelmez. Testin tamamı `examples/sdk/node/kafka-producer.mjs`,
+`kafka-consumer.mjs` ve `scripts/smoke-kafka.py` dosyalarındadır. Yalnızca testin
+kendi konteyneri kaldırılır; mevcut broker'lara ve Geko örneklerine dokunulmaz.
+Yerel Docker soketi/pipe bağlantısı gerekir; temizlemeden önce konteyner sahipliği
+doğrulanır. Temizleme hatası testi başarısız kılar ve zaman aşımında da raporlanır.
+Ön kontroller başarısız olduğunda eski başarılı raporun üzerine yeni durum yazılır.

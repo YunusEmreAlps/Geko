@@ -87,6 +87,17 @@ the requested comparison of these two snapshots. This does not authenticate
 an author, verify privacy, establish matching test selection or restore run
 membership. Trace citations can be unavailable in the current dashboard.
 
+## GitHub Action handoff
+
+The source Action can opt into the same strict preview/pack/inspect workflow
+with `package-evidence: "true"`. Only a verified package is eligible for upload;
+unavailable packaging has no raw-report fallback and does not replace the test
+command's exit code. The default remains the existing raw-report artifact.
+Both the Action and binary must support the feature; it is not in v0.2.0.
+See [Action configuration and output guarantees](agents.md#optional-verified-package-source-builds).
+Package integrity does not verify privacy; this option does not redact the
+existing job summary, PR comment or command logs.
+
 ## What is not included
 
 Packages do not contain test assertion results, command logs, source code or MCP

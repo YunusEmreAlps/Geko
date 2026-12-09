@@ -137,7 +137,7 @@ if (graph) {
     zoom = widthFit;
     renderZoom();
   } else if (widthFit < 0.7) {
-    const focus = graph.querySelector(".map-node.is-selected .node-body") || graph.querySelector(".map-node.has-errors .node-body");
+    const focus = graph.querySelector(".map-observation.is-selected .node-body") || graph.querySelector(".map-node.is-selected .node-body") || graph.querySelector(".map-node.has-errors .node-body");
     if (focus) {
       const node = focus.getBoundingClientRect();
       const view = canvas.getBoundingClientRect();

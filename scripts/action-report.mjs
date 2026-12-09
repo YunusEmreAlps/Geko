@@ -3,7 +3,7 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const unavailableSummary = '### Geko: telemetry report unavailable\n\nThe failure count is unknown. Check the Geko diagnostic output; this is not a zero-failure result.\n';
-const validRunID = value => typeof value === 'string' && /^[0-9a-f]{32}$/.test(value) && !/^0+$/.test(value);
+export const validRunID = value => typeof value === 'string' && /^[0-9a-f]{32}$/.test(value) && !/^0+$/.test(value);
 
 export function readActionReport(directory) {
   try {

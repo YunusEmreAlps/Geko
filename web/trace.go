@@ -169,7 +169,7 @@ func (d *dashboard) trace(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		mergeEnvironments := params.Get("environments") == "merged"
-		view.ServiceMap = serviceMap(details.MapSpans, view.Selected, path, mergeEnvironments)
+		view.ServiceMap = dependencyServiceMap(summary.TraceID, details.MapSpans, view.Selected, path, mergeEnvironments, d.currentSettings().Redaction != "strict")
 		toggle := maps.Clone(params)
 		toggle.Del("limit")
 		if mergeEnvironments {

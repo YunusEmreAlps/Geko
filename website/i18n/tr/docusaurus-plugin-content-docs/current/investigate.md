@@ -56,6 +56,46 @@ değişikliği eski proje bağlantılarının kalmasına yol açabilir. Açılan
 erişim denetimleri geçerli olmaya devam eder. JavaScript veya tarayıcı depolaması
 kullanılamıyorsa normal, sunucuda oluşturulan filtreler ve trace araması çalışmaya devam eder.
 
+## Bağımlılık işlemlerini inceleyin {#inspect-dependency-operations}
+
+v0.2.0 sonrasındaki kaynak derlemelerinde **Service map**, kaydedilmiş veritabanı,
+cache, dış HTTP/RPC ve mesajlaşma işlemlerini de gösterir. PostgreSQL/Redis
+çağrıları mevcut DB özniteliklerinden sınıflandırılabilir. Kafka aktiviteleri için
+mesajlaşma sistemi ve işlem türünün saklanmış olması gerekir.
+[İsteğe bağlı yakalama anahtarları](connect.md#capture-dependency-labels), Geko'nun
+yeniden başlatılmasını gerektirir ve yalnızca sonradan gelen span'leri etkiler.
+
+Bağımlılık düğümü **tek bir gözlemlenmiş işlemi** temsil eder; keşfedilmiş sunucu
+veya küme değildir. Adres ya da topic etiketleri aynı olsa da işlemler ayrı kalır.
+CLIENT span'in uzaktaki SERVER çocuğu gözlemlenmişse, aynı çağrı için ek bağımlılık
+düğümü oluşturulmaz; mevcut servis bağlantısı kullanılır. Tanınmayan veya çelişen
+protokol alanlarında genel aktivite gösterilir. İşlem adından protokol çıkarılmaz.
+
+Düz oklar kayıtlı parent/child ilişkilerini, noktalı oklar bağımlılık gözlemlerini
+gösterir. Uzun kesikli çizgiler açık **Span Link korelasyonudur**; bunlardan
+nedensellik yönü çıkarılmaz. Parent ilişkisi ve Span Link örtüşüyorsa tek bağlantı
+üzerinde belirtilir; parent sayısı ikiye katlanmaz. Topic eşleşmesi mesajın teslim
+edildiğini kanıtlamaz. Snapshot dışında kalan link hedefleri **Span details**
+bölümünden açılabilir; harita diğer trace'leri kendiliğinden yüklemez.
+
+Düğümü seçerek dayandığı span'i açabilirsiniz. **Service and dependency list** ve
+**Relationships and evidence**, JavaScript kapalıyken de açıklamalar ve normal
+bağlantılar sunar. Sayılar gözlemlenen span'leri veya adı belirtilen ilişki
+kanıtlarını ifade eder; istek, mesaj, benzersiz sunucu veya broker sağlığı sayısı
+değildir. Hata işareti, işlemin hata kanıtıdır; altyapının çöktüğü anlamına gelmez.
+Çağıran servislerin ortamlarını birleştirmek, bağımlılığın ortamını belirlemez.
+
+Harita ilk 500 span ile sınırlıdır. En fazla 128 bağımlılık düğümü, 256 Span Link
+ilişkisi, ilişki başına sekiz kanıt bağlantısı ve toplam 1.000 kenar gösterilir.
+Atlama bildirimleri gözlem, link adayı veya kanıt bağlantısı sayısını belirtir;
+gizlenen benzersiz kaynak sayısını vermez. Snapshot'ta bulunmayan link hedefleri
+ayrıca belirtilir; aynı düğüme veya kendine dönen linkler span ayrıntılarında kalır.
+Hedef etiketleri, saklanmış fakat doğrulanmamış metindir. Strict mod, eski
+best-effort kayıtlarındakiler dahil bu etiketleri gizler; kayıtları silmez.
+Tekrarlanan bağlantı verisini sınırlamak için, URL kodlamasından sonra dönüş yolu
+256 baytı aşan sonuç filtreleri haritadaki kanıt bağlantılarına eklenmez. Bu durum
+bir bildirimle açıklanır; asıl **Back to results** bağlantısı tam filtreyi korur.
+
 ## İnceleme bağlamını koruyun {#keep-investigation-context}
 
 **Back to results**, trace'i açtığınız uygulamayı, zaman aralığını, filtreleri, grubu

@@ -96,6 +96,17 @@ görüntünün istenen karşılaştırmasının yerine kullanılmaz. Bu işlem d
 doğrulamaz, aynı testlerin seçildiğini kanıtlamaz ve trace'lerin çalıştırmayla
 ilişkisini geri yüklemez. Trace referansları mevcut arayüzde kullanılamayabilir.
 
+## GitHub Action ile paylaşma {#github-action-handoff}
+
+Action'ın kaynak kod sürümünde `package-evidence: "true"` ile aynı katı
+maskeleme ve preview/pack/inspect akışını kullanabilirsiniz. Yalnızca doğrulanmış
+paket yüklenebilir; paket alınamazsa ham raporlara dönülmez ve test komutunun
+çıkış kodu değişmez. Varsayılan davranış, mevcut ham rapor artifact'ini yüklemektir.
+Hem Action hem de Geko sürümü bu özelliği desteklemelidir; v0.2.0'da bulunmaz.
+[Action yapılandırmasını ve çıktıların anlamını](agents.md#optional-verified-package-source-builds) inceleyin.
+Paket bütünlüğü gizliliği doğrulamaz; bu seçenek mevcut iş özetini, PR yorumunu
+veya komut günlüklerini maskelemez.
+
 ## Dahil edilmeyenler {#what-is-not-included}
 
 Paketler testlerdeki koşul denetimlerinin sonuçlarını, komut günlüklerini, kaynak kodu veya MCP

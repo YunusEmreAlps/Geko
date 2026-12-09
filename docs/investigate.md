@@ -52,7 +52,47 @@ same URL can leave old project links behind. Existing access checks still apply
 to every opened trace. If JavaScript or browser storage is unavailable, the
 normal server-rendered filters and trace lookup keep working.
 
+## Inspect dependency operations
+
+In source builds after v0.2.0, **Service map** also shows captured database,
+cache, external HTTP/RPC and messaging operations. PostgreSQL/Redis clients can
+be classified from existing DB attributes; Kafka activities require retained
+messaging system and operation fields. [Optional capture keys](connect.md#capture-dependency-labels)
+require a Geko restart and affect future spans only.
+
+A dependency node represents **one observed operation**, not a discovered server
+or cluster. Two operations remain separate even if their address or topic labels
+match. CLIENT calls with an observed remote SERVER child use the existing service
+connection instead of a duplicate dependency node. Unrecognized or conflicting
+protocol fields fall back to generic activity; operation names are not evidence.
+
+Solid arrows show recorded parent/child relations. Dotted arrows show dependency
+observations. Long dashed lines show explicit **Span Link correlation**, with no
+inferred causal direction. Parent/link overlap is qualified on one relationship;
+its parent count is not doubled. Matching topic names never establish delivery.
+Links outside this trace snapshot stay in **Span details**; the map does not load
+other traces automatically.
+
+Select a node to open its supporting span. **Service and dependency list** and
+**Relationships and evidence** provide ordinary links and descriptions, including
+without JavaScript. Counts mean observed spans or named relation evidence, not
+requests, messages, unique servers or broker health. Error marks describe an
+operation's evidence, not an infrastructure outage. Merging caller environments
+does not determine a dependency's environment.
+
+The map keeps its first-500-span window. It adds at most 128 dependency nodes and
+256 Span Link relations, with eight evidence references per relationship and at
+most 1,000 total edges. Omission notices report observations, link candidates or
+evidence references, not hidden unique resources. Link targets unavailable in the
+snapshot are reported separately; same-node/self links stay in span details.
+Target labels are captured, unverified text. Strict mode suppresses these labels,
+including labels in older best-effort records, without deleting those records.
+To bound repeated navigation data, map evidence links omit result filters whose
+URL-encoded return path exceeds 256 bytes; a notice explains this, and the
+original **Back to results** link keeps the full filter.
+
 ## Keep investigation context
+
 
 **Back to results** retains the application, time range, filters, group and
 page you opened the trace from. **Expand span details** gives long stack traces

@@ -149,7 +149,7 @@ jobs:
           go build -o ./bin/geko ./cmd/geko
           go build -o ./bin/service-map ./examples/service-map
       - name: Test report availability handling
-        run: node --test scripts/action-report.test.mjs
+        run: node --test scripts/action-report.test.mjs scripts/action-evidence.test.mjs
       - id: geko
         uses: ./
         with:
@@ -170,18 +170,28 @@ jobs:
 
       - id: compared
         uses: ./
+        # This self-test expects the child failure and verifies it below.
+        continue-on-error: true
         with:
           geko-binary: ./bin/geko
-          run: ./bin/service-map
+          run: ./bin/service-map && exit 7
           baseline: ${{ runner.temp }}/geko-report/run.json
+          package-evidence: "true"
           comment: "false"
-      - name: Check the explicit baseline comparison
+      - name: Check failed command, comparison and verified package
         env:
           COMPARISON_STATUS: ${{ steps.compared.outputs.comparison-status }}
           EXIT_CODE: ${{ steps.compared.outputs.exit-code }}
+          PACKAGE_STATUS: ${{ steps.compared.outputs.package-status }}
+          PACKAGE_DIRECTORY: ${{ steps.compared.outputs.package-directory }}
+          ACTION_OUTCOME: ${{ steps.compared.outcome }}
         run: |
           test "$COMPARISON_STATUS" = partial
-          test "$EXIT_CODE" = 0
+          test "$EXIT_CODE" = 7
+          test "$ACTION_OUTCOME" = failure
+          test "$PACKAGE_STATUS" = verified
+          ./bin/geko evidence inspect --from "$PACKAGE_DIRECTORY" --json > "$RUNNER_TEMP/geko-package-inspection.json"
+          node -e 'const fs = require("node:fs"); const path = require("node:path"); const value = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, "geko-package-inspection.json"))); if (!value.integrity_verified || value.privacy_verified || value.manifest.trace_redaction !== "strict" || !value.manifest.comparison_included) process.exit(1)'
           node -e 'const fs = require("node:fs"); const path = require("node:path"); const value = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, "geko-report", "comparison.json"))); if (!value.groups.some(g => g.state === "recurring")) process.exit(1)'
 
   sdk-examples:
@@ -220,6 +230,37 @@ jobs:
           dotnet build examples/sdk/dotnet/GekoSdkExample.csproj --configuration Release --nologo
       - name: Verify SDK evidence after exporter shutdown
         run: python scripts/smoke-sdk-examples.py --binary bin/geko
+
+  kafka-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Validate Kafka evidence contract
+        run: python scripts/test-kafka-pilot.py
+      - name: Install pinned example clients
+        working-directory: examples/sdk/node
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: go build -o bin/geko ./cmd/geko
+      - name: Verify real Kafka context, links and privacy policies
+        run: python scripts/smoke-kafka.py --binary bin/geko --output dist/kafka-pilot/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kafka-pilot
+          path: dist/kafka-pilot/report.json
+          if-no-files-found: warn
 
   analysis:
     runs-on: ubuntu-latest

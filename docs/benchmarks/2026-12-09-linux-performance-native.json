@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-09",
+  "host": {
+    "platform": "linux",
+    "logical_cpus": 12
+  },
+  "sequential_traces": 8192,
+  "sequential_spans": 16384,
+  "batches": 128,
+  "fixture": "OTLP/HTTP JSON, 64 two-span traces per export, every trace HTTP 503 with an error status",
+  "rounds": [
+    {
+      "label": "round-1",
+      "idle_memory_mib": 28.18,
+      "post_ingest_memory_mib": 37.6,
+      "idle_database_bytes": {
+        "geko.db": 172032,
+        "geko.db-wal": 0,
+        "geko.db-shm": 32768
+      },
+      "post_ingest_database_bytes": {
+        "geko.db": 25001984,
+        "geko.db-wal": 4161232,
+        "geko.db-shm": 32768
+      },
+      "database_growth_bytes": 28991184,
+      "stored_spans": 34816,
+      "group_cache_shape": {
+        "members": 17408,
+        "partitions": 1,
+        "identities": 1,
+        "cached_members": 17408,
+        "partitions_per_cached_member": 5.7e-05
+      },
+      "bytes_per_span": 832.7,
+      "sequential_exports": 128,
+      "sequential_spans_per_second": 2741,
+      "median_export_ms": 43.22,
+      "p95_export_ms": 72.95,
+      "max_export_ms": 142.07,
+      "median_new_connection_export_ms": 56.16,
+      "parallel_connections": 4,
+      "parallel_exports_sent": 128,
+      "parallel_exports_rejected_503": 0,
+      "parallel_spans": 16384,
+      "parallel_spans_per_second": 2292,
+      "mean_failures_api_ms": 6.41,
+      "mean_search_api_ms": 6.1,
+      "mean_trace_api_ms": 3.31,
+      "mean_failures_page_ms": 7.57,
+      "mean_groups_page_ms": 5.15,
+      "mean_overview_page_ms": 180.14,
+      "failures_api_response_bytes": 26831,
+      "trace_api_response_bytes": 1685
+    },
+    {
+      "label": "round-2",
+      "idle_memory_mib": 29.54,
+      "post_ingest_memory_mib": 38.44,
+      "idle_database_bytes": {
+        "geko.db": 172032,
+        "geko.db-wal": 0,
+        "geko.db-shm": 32768
+      },
+      "post_ingest_database_bytes": {
+        "geko.db": 24776704,
+        "geko.db-wal": 4976992,
+        "geko.db-shm": 32768
+      },
+      "database_growth_bytes": 29581664,
+      "stored_spans": 34816,
+      "group_cache_shape": {
+        "members": 17408,
+        "partitions": 1,
+        "identities": 1,
+        "cached_members": 17408,
+        "partitions_per_cached_member": 5.7e-05
+      },
+      "bytes_per_span": 849.7,
+      "sequential_exports": 128,
+      "sequential_spans_per_second": 2360,
+      "median_export_ms": 44.18,
+      "p95_export_ms": 101.23,
+      "max_export_ms": 264.7,
+      "median_new_connection_export_ms": 29.59,
+      "parallel_connections": 4,
+      "parallel_exports_sent": 128,
+      "parallel_exports_rejected_503": 0,
+      "parallel_spans": 16384,
+      "parallel_spans_per_second": 4072,
+      "mean_failures_api_ms": 4.93,
+      "mean_search_api_ms": 4.57,
+      "mean_trace_api_ms": 2.14,
+      "mean_failures_page_ms": 6.93,
+      "mean_groups_page_ms": 6.07,
+      "mean_overview_page_ms": 116.96,
+      "failures_api_response_bytes": 26831,
+      "trace_api_response_bytes": 1685
+    },
+    {
+      "label": "round-3",
+      "idle_memory_mib": 30.55,
+      "post_ingest_memory_mib": 36.97,
+      "idle_database_bytes": {
+        "geko.db": 172032,
+        "geko.db-wal": 0,
+        "geko.db-shm": 32768
+      },
+      "post_ingest_database_bytes": {
+        "geko.db": 24858624,
+        "geko.db-wal": 4136512,
+        "geko.db-shm": 32768
+      },
+      "database_growth_bytes": 28823104,
+      "stored_spans": 34816,
+      "group_cache_shape": {
+        "members": 17408,
+        "partitions": 1,
+        "identities": 1,
+        "cached_members": 17408,
+        "partitions_per_cached_member": 5.7e-05
+      },
+      "bytes_per_span": 827.9,
+      "sequential_exports": 128,
+      "sequential_spans_per_second": 2775,
+      "median_export_ms": 39.54,
+      "p95_export_ms": 94.71,
+      "max_export_ms": 136.39,
+      "median_new_connection_export_ms": 46.3,
+      "parallel_connections": 4,
+      "parallel_exports_sent": 128,
+      "parallel_exports_rejected_503": 0,
+      "parallel_spans": 16384,
+      "parallel_spans_per_second": 3918,
+      "mean_failures_api_ms": 2.71,
+      "mean_search_api_ms": 5.62,
+      "mean_trace_api_ms": 1.74,
+      "mean_failures_page_ms": 3.14,
+      "mean_groups_page_ms": 1.97,
+      "mean_overview_page_ms": 106.66,
+      "failures_api_response_bytes": 26831,
+      "trace_api_response_bytes": 1685
+    }
+  ],
+  "median_of_rounds": {
+    "idle_memory_mib": 29.54,
+    "post_ingest_memory_mib": 37.6,
+    "database_growth_bytes": 28991184,
+    "stored_spans": 34816,
+    "bytes_per_span": 832.7,
+    "sequential_exports": 128,
+    "sequential_spans_per_second": 2741,
+    "median_export_ms": 43.22,
+    "p95_export_ms": 94.71,
+    "max_export_ms": 142.07,
+    "median_new_connection_export_ms": 46.3,
+    "parallel_connections": 4,
+    "parallel_exports_sent": 128,
+    "parallel_exports_rejected_503": 0,
+    "parallel_spans": 16384,
+    "parallel_spans_per_second": 3918,
+    "mean_failures_api_ms": 4.93,
+    "mean_search_api_ms": 5.62,
+    "mean_trace_api_ms": 2.14,
+    "mean_failures_page_ms": 6.93,
+    "mean_groups_page_ms": 5.15,
+    "mean_overview_page_ms": 116.96,
+    "failures_api_response_bytes": 26831,
+    "trace_api_response_bytes": 1685
+  }
+}

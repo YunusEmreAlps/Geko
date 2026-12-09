@@ -175,6 +175,39 @@ içeren PR yorumunun oluşturulmaması sonucunu doğurur. Alt süreç komutunun 
 kodunu korur. Rapor her telemetri değerini kod olarak alıntılar; böylece
 istisna mesajına yerleştirilmiş bir kullanıcı etiketi, bağlantı veya görsel düz metin olarak kalır.
 
+### İsteğe bağlı doğrulanmış paket (kaynak koddan derlenen sürümler) {#optional-verified-package-source-builds}
+
+**Henüz yayımlanmamış özellik:** hem Action kaynak kodu hem de Geko sürümü kanıt
+komutlarını desteklemelidir; v0.2.0 bu seçeneği desteklemez. Örneğin, kaynak koddan
+derlenmiş `./bin/geko` dosyasının bulunduğu bir Geko deposunda:
+
+```yaml
+- uses: ./
+  with:
+    geko-binary: ./bin/geko
+    run: go test ./...
+    package-evidence: "true"
+    comment: "false"
+```
+
+`package-evidence` varsayılan olarak `"false"` değerindedir; mevcut ham rapor
+artifact'i yüklenir. `"true"` olduğunda Action, rapor toplandıktan sonra katı
+maskelemeyle `evidence preview`, `pack` ve `inspect` komutlarını çalıştırır.
+Yalnızca doğrulanmış paket `geko-evidence-<job>-<attempt>-<run-id>` adıyla yüklenir.
+Geko sürümü uyumsuzsa, bir aşama başarısız olursa veya rapor alınamazsa ham
+raporlar alternatif olarak yüklenmez. Her çağrıda yeni bir geçici dizin
+kullanılır; test komutunun çıkış kodu korunur.
+
+`package-status`, `not_requested`, `verified` veya `unavailable` olur.
+`package-directory` yalnızca paket doğrulandığında yerel runner dizinini gösterir.
+Doğrulama; paketin yerel bütünlüğünü kontrol eder, artifact'in başarıyla
+yüklendiğini, telemetrinin eksiksiz olduğunu veya gizliliği garanti etmez.
+Yükleme hataları, işin sonucunu değiştirmeyen bir adım hatası olarak görünür.
+Katı mod, paketlenen trace'lerden istisna mesajlarını ve yığın izlerini kaldırır;
+anlık görüntü meta verileri yine de hassas olabilir. Bu seçenek mevcut iş
+özetini, isteğe bağlı PR yorumlarını veya test komutunun günlüklerini maskelemez.
+Bunları ayrıca inceleyin ve [paketlerin gizlilik sınırlarını](evidence.md) gözetin.
+
 ## Çalıştırma kanıtlarını çevrimdışı paylaşma {#share-a-captured-run-offline}
 
 Boyut ve içerik sınırları belirlenmiş çalıştırma raporlarını paylaşmak için `geko evidence preview`,

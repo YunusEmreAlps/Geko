@@ -176,6 +176,35 @@ instance's own policy and adds any new filtering to the reported counts.
 See [SDK/Collector compatibility checks](otel-compatibility.md) for the tested
 protocol matrix and how to reproduce it.
 
+## Capture dependency labels
+
+The source-build dependency map reuses retained span attributes. Best-effort
+capture already includes selected `db.*`/`rpc.*` fields and HTTP methods; it does
+not retain messaging system/destination or server addresses by default. To opt
+in, merge these exact keys into your existing YAML and restart Geko:
+
+```yaml
+attribute_retention:
+  span:
+    - messaging.system.name
+    - messaging.system
+    - messaging.operation.type
+    - messaging.destination.template
+    - messaging.destination.name
+    - server.address
+    - server.port
+```
+
+Use the modern or legacy system key actually emitted by your instrumentation.
+The graph recognizes compatible create/send/receive/process/settle activities;
+a PRODUCER or CONSUMER kind alone cannot identify Kafka. A retained destination
+template is preferred over the destination name. Destination/address labels may
+identify customers or internal infrastructure: opt in only to fields you need.
+Existing best-effort redaction and size limits still apply. Strict mode ignores
+extra retention keys; protected attribute search remains HMAC-only. Previously
+filtered values cannot be reconstructed. Message IDs, payloads and SQL text are
+not needed by the map. See [dependency operations](investigate.md#inspect-dependency-operations).
+
 ## Ingest saturation and concurrency
 
 When all configured slots are active, HTTP/gRPC exports wait in FIFO order for

@@ -73,6 +73,7 @@ const directory = await mkdtemp(join(tmpdir(), "geko-browser-"));
 await writeFile(join(directory,"geko.yaml"),"telemetry_budget:\n  enabled: true\n  history_days: 7\n  default:\n    spans_per_hour: 1\n    bytes_per_hour: 1\n  cardinality_limit: 1\n  attributes: [http.route]\n");
 await writeFile(join(directory,'collector.yaml'),'receivers:\n  otlp: {}\nexporters:\n  debug: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      exporters: [debug]\n');
 await writeFile(join(directory,'geko.yaml'),(await readFile(join(directory,'geko.yaml'),'utf8'))+'collector_doctor:\n  config_file: collector.yaml\n');
+await writeFile(join(directory,'geko.yaml'),(await readFile(join(directory,'geko.yaml'),'utf8'))+'attribute_retention:\n  span: [messaging.system.name, messaging.operation.type, messaging.destination.name, server.address, server.port]\n');
 const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GEKO_")));
 const server = spawn(resolve(binary), ["serve"], {
   cwd: directory,
@@ -150,6 +151,9 @@ try {
   browser = await chromium.launch({ executablePath: process.env.GEKO_BROWSER_EXECUTABLE });
   await mkdir("dist/browser-checks", { recursive: true });
 
+  // Optional local focus keeps dependency checks independent of the longer
+  // application-wide walkthrough. CI still runs everything by default.
+  if (process.env.GEKO_BROWSER_FOCUS !== 'dependencies') {
   const chosenSuccess='03'+'00'.repeat(15),newestSuccess='04'+'00'.repeat(15);
   const newerSuccess=structuredClone(payload);
   const newerSpan=newerSuccess.resourceSpans[0].scopeSpans[0].spans[0];
@@ -944,6 +948,75 @@ try {
   assert(await missingDashboardScript.getByRole("navigation", { name: "Main navigation" }).isVisible(),
     "navigation stays visible when the dashboard script fails to load");
   await missingDashboardScript.close();
+  }
+
+  // Dependency observations are supported by captured spans, not topic/address
+  // matching. Keep this independent fixture after the earlier list/count checks.
+  const dependencyTrace = '9d'.repeat(16);
+  const dependencyID = n => n.toString(16).padStart(16, '0');
+  const attr = (key, stringValue) => ({ key, value: { stringValue } });
+  const dependencyStart = BigInt(Date.now()) * 1000000n;
+  const operation = (n, name, kind, attributes = [], parent) => ({
+    traceId: dependencyTrace, spanId: dependencyID(n), name, kind, attributes,
+    ...(parent ? { parentSpanId: dependencyID(parent) } : {}),
+    startTimeUnixNano: String(dependencyStart), endTimeUnixNano: String(dependencyStart + 1000000n),
+  });
+  const observedDB = operation(2, 'persist order', 3, [attr('db.system.name', 'postgresql'), attr('server.address', 'db.local')], 1);
+  const observedCache = operation(3, 'cache lookup', 3, [attr('db.system', 'redis')], 1);
+  const observedSend = operation(4, 'publish order', 4, [attr('messaging.system.name', 'kafka'), attr('messaging.operation.type', 'send'), attr('messaging.destination.name', 'orders')], 1);
+  const observedProcess = operation(5, 'process order', 5, [attr('messaging.system.name', 'kafka'), attr('messaging.operation.type', 'process'), attr('messaging.destination.name', 'orders')]);
+  observedProcess.links = [{ traceId: dependencyTrace, spanId: dependencyID(4) }];
+  const resources = [
+    ['orders-api', [operation(1, 'POST /orders', 2), observedDB, observedCache, observedSend,
+      operation(6, 'external call', 3, [attr('http.request.method', 'GET')], 1),
+      operation(7, 'observed remote call', 3, [attr('http.request.method', 'GET')], 1)]],
+    ['worker', [observedProcess]], ['remote-api', [operation(8, 'GET /remote', 2, [], 7)]],
+  ];
+  const dependencyExport = { resourceSpans: resources.map(([service, spans]) => ({
+    resource: { attributes: [attr('service.name', service), attr('service.namespace', 'dependency-fixture')] },
+    scopeSpans: [{ spans }],
+  })) };
+  const dependencyResponse = await fetch(base + '/v1/traces', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dependencyExport) });
+  assert(dependencyResponse.ok, await dependencyResponse.text());
+  for (const theme of ['light', 'dark']) {
+    for (const width of [320, 390, 768, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      await context.addInitScript(theme => localStorage.setItem('geko.theme', theme), theme);
+      const page = await context.newPage();
+      await page.goto(`${base}/traces/${dependencyTrace}?span=${dependencyID(4)}&return=%2Ftraces&reading=wide`);
+      const map = page.locator('#service-map');
+      assert.equal(await page.locator('html').getAttribute('data-theme'), theme, 'dependency map uses the requested theme');
+      assert.equal(await map.locator('.map-observation').count(), 5, 'client/server call is not double represented');
+      assert.deepEqual(await map.locator('.map-node:not(.map-observation) .node-name').allTextContents(), ['orders-api', 'remote-api', 'worker'], 'service names stay readable under a long shared application prefix');
+      assert.equal(await map.locator('.map-correlation').count(), 1, 'explicit messaging link is retained');
+      assert(await map.locator('.map-correlation').evaluate(path => {
+        const matrix = path.getScreenCTM();
+        const boxes = [...path.ownerSVGElement.querySelectorAll('.node-body')].map(node => node.getBoundingClientRect());
+        for (let at = 0; at <= path.getTotalLength(); at += 4) {
+          const point = path.getPointAtLength(at).matrixTransform(matrix);
+          if (boxes.some(box => point.x > box.left + 1 && point.x < box.right - 1 && point.y > box.top + 1 && point.y < box.bottom - 1)) return false;
+        }
+        return true;
+      }), 'correlation does not run through unrelated dependency nodes');
+      await map.locator('.map-tools a').focus();
+      assert(await map.locator('.map-tools a').evaluate(el => el.matches(':focus-visible')), 'keyboard focus is visible');
+      await map.locator('.map-relationships summary').click();
+      const evidence = map.locator('.map-relationships a').first();
+      assert((await evidence.getAttribute('href')).includes('reading=wide'), 'reading context preserved');
+      assert((await evidence.getAttribute('href')).includes('return='), 'return context preserved');
+      await page.locator('#service-map').screenshot({ path: `dist/browser-checks/dependencies-${theme}-${width}.png`, animations: 'disabled' });
+      await evidence.click();
+      assert.equal(new URL(page.url()).hash, '#span-details');
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'dependency map does not widen the page');
+      await assertControlsFit(page.locator('#service-map .map-tools a, #service-map .map-controls button'), '.map-toolbar, .map-tools, .map-controls', 'dependency map controls fit');
+      await context.close();
+    }
+  }
+  const plainDependencies = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
+  await plainDependencies.goto(`${base}/traces/${dependencyTrace}`);
+  await plainDependencies.locator('#service-map .service-list > summary').first().click();
+  assert(await plainDependencies.locator('#service-map .service-list').first().getByRole('link', { name: /PostgreSQL/ }).isVisible(), 'dependency evidence works without JavaScript');
+  await plainDependencies.close();
 } finally {
   await browser?.close();
   server.kill();

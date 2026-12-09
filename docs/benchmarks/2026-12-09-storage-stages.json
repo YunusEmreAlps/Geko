@@ -1,0 +1,5491 @@
+{
+  "go_version": "go1.26.11",
+  "goarch": "amd64",
+  "gomaxprocs": 4,
+  "goos": "linux",
+  "interpretation": "Stage timings identify where elapsed time occurs. WAL size decreases indicate reuse/truncation only; they do not directly observe a checkpoint. Autocheckpoint disabled is diagnostic only, with synchronous unchanged. Reopen validates graceful-close persistence, not crash recovery.",
+  "measured_exports": 512,
+  "results": [
+    {
+      "variant": "default",
+      "wal_autocheckpoint": 1000,
+      "synchronous": 2,
+      "page_size": 4096,
+      "sqlite_version": "3.54.1",
+      "summary_ms": {
+        "begin_capacity": {
+          "max": 0.511836,
+          "p50": 0.064103,
+          "p95": 0.115808,
+          "p99": 0.25751
+        },
+        "commit": {
+          "max": 137.693563,
+          "p50": 6.356645,
+          "p95": 16.535159,
+          "p99": 33.011714
+        },
+        "insert": {
+          "max": 61.080513,
+          "p50": 17.206006,
+          "p95": 36.436199,
+          "p99": 48.694113
+        },
+        "total": {
+          "max": 158.586022,
+          "p50": 24.974727,
+          "p95": 51.378401,
+          "p99": 70.593248
+        }
+      },
+      "samples": [
+        {
+          "export": 0,
+          "warmup": true,
+          "begin_capacity_ms": 0.301312,
+          "insert_ms": 32.782248,
+          "commit_ms": 9.47219,
+          "total_ms": 42.55575,
+          "wal_bytes_before": 0,
+          "wal_bytes_after": 152472
+        },
+        {
+          "export": 1,
+          "warmup": true,
+          "begin_capacity_ms": 0.062402,
+          "insert_ms": 17.828133,
+          "commit_ms": 3.948163,
+          "total_ms": 21.838698,
+          "wal_bytes_before": 152472,
+          "wal_bytes_after": 346112
+        },
+        {
+          "export": 2,
+          "warmup": true,
+          "begin_capacity_ms": 0.048402,
+          "insert_ms": 18.107945,
+          "commit_ms": 7.515409,
+          "total_ms": 25.671756,
+          "wal_bytes_before": 346112,
+          "wal_bytes_after": 642752
+        },
+        {
+          "export": 3,
+          "warmup": true,
+          "begin_capacity_ms": 0.080903,
+          "insert_ms": 19.4614,
+          "commit_ms": 5.891443,
+          "total_ms": 25.433746,
+          "wal_bytes_before": 642752,
+          "wal_bytes_after": 947632
+        },
+        {
+          "export": 4,
+          "warmup": true,
+          "begin_capacity_ms": 0.066603,
+          "insert_ms": 22.366819,
+          "commit_ms": 6.903184,
+          "total_ms": 29.336606,
+          "wal_bytes_before": 947632,
+          "wal_bytes_after": 1285472
+        },
+        {
+          "export": 5,
+          "warmup": true,
+          "begin_capacity_ms": 0.056602,
+          "insert_ms": 19.007482,
+          "commit_ms": 6.769578,
+          "total_ms": 25.833662,
+          "wal_bytes_before": 1285472,
+          "wal_bytes_after": 1610952
+        },
+        {
+          "export": 6,
+          "warmup": true,
+          "begin_capacity_ms": 0.063602,
+          "insert_ms": 22.377621,
+          "commit_ms": 6.754578,
+          "total_ms": 29.195801,
+          "wal_bytes_before": 1610952,
+          "wal_bytes_after": 1977632
+        },
+        {
+          "export": 7,
+          "warmup": true,
+          "begin_capacity_ms": 0.101304,
+          "insert_ms": 23.997687,
+          "commit_ms": 6.405564,
+          "total_ms": 30.504555,
+          "wal_bytes_before": 1977632,
+          "wal_bytes_after": 2340192
+        },
+        {
+          "export": 8,
+          "warmup": true,
+          "begin_capacity_ms": 0.051102,
+          "insert_ms": 15.930955,
+          "commit_ms": 7.310001,
+          "total_ms": 23.292058,
+          "wal_bytes_before": 2340192,
+          "wal_bytes_after": 2686272
+        },
+        {
+          "export": 9,
+          "warmup": true,
+          "begin_capacity_ms": 0.087004,
+          "insert_ms": 22.971844,
+          "commit_ms": 6.937986,
+          "total_ms": 29.996834,
+          "wal_bytes_before": 2686272,
+          "wal_bytes_after": 3048832
+        },
+        {
+          "export": 10,
+          "warmup": true,
+          "begin_capacity_ms": 0.053302,
+          "insert_ms": 20.979963,
+          "commit_ms": 6.861382,
+          "total_ms": 27.894647,
+          "wal_bytes_before": 3048832,
+          "wal_bytes_after": 3403152
+        },
+        {
+          "export": 11,
+          "warmup": true,
+          "begin_capacity_ms": 0.060403,
+          "insert_ms": 19.562304,
+          "commit_ms": 6.201456,
+          "total_ms": 25.824163,
+          "wal_bytes_before": 3403152,
+          "wal_bytes_after": 3769832
+        },
+        {
+          "export": 12,
+          "warmup": true,
+          "begin_capacity_ms": 0.070003,
+          "insert_ms": 20.491743,
+          "commit_ms": 15.681445,
+          "total_ms": 36.243191,
+          "wal_bytes_before": 3769832,
+          "wal_bytes_after": 4124152
+        },
+        {
+          "export": 13,
+          "warmup": true,
+          "begin_capacity_ms": 0.067603,
+          "insert_ms": 17.838933,
+          "commit_ms": 6.724577,
+          "total_ms": 24.631113,
+          "wal_bytes_before": 4124152,
+          "wal_bytes_after": 370832
+        },
+        {
+          "export": 14,
+          "warmup": true,
+          "begin_capacity_ms": 0.052002,
+          "insert_ms": 20.259633,
+          "commit_ms": 7.080592,
+          "total_ms": 27.392227,
+          "wal_bytes_before": 370832,
+          "wal_bytes_after": 716912
+        },
+        {
+          "export": 15,
+          "warmup": true,
+          "begin_capacity_ms": 0.068003,
+          "insert_ms": 20.803556,
+          "commit_ms": 6.638873,
+          "total_ms": 27.510432,
+          "wal_bytes_before": 716912,
+          "wal_bytes_after": 1083592
+        },
+        {
+          "export": 16,
+          "warmup": true,
+          "begin_capacity_ms": 0.153307,
+          "insert_ms": 18.506861,
+          "commit_ms": 6.425664,
+          "total_ms": 25.085832,
+          "wal_bytes_before": 1083592,
+          "wal_bytes_after": 1421432
+        },
+        {
+          "export": 17,
+          "warmup": true,
+          "begin_capacity_ms": 0.077003,
+          "insert_ms": 17.922337,
+          "commit_ms": 5.199214,
+          "total_ms": 23.198554,
+          "wal_bytes_before": 1421432,
+          "wal_bytes_after": 1788112
+        },
+        {
+          "export": 18,
+          "warmup": true,
+          "begin_capacity_ms": 0.079603,
+          "insert_ms": 22.193213,
+          "commit_ms": 6.504967,
+          "total_ms": 28.777783,
+          "wal_bytes_before": 1788112,
+          "wal_bytes_after": 2134192
+        },
+        {
+          "export": 19,
+          "warmup": true,
+          "begin_capacity_ms": 0.050902,
+          "insert_ms": 22.923042,
+          "commit_ms": 7.219697,
+          "total_ms": 30.193641,
+          "wal_bytes_before": 2134192,
+          "wal_bytes_after": 2488512
+        },
+        {
+          "export": 20,
+          "warmup": true,
+          "begin_capacity_ms": 0.066502,
+          "insert_ms": 19.315895,
+          "commit_ms": 6.545369,
+          "total_ms": 25.927766,
+          "wal_bytes_before": 2488512,
+          "wal_bytes_after": 2834592
+        },
+        {
+          "export": 21,
+          "warmup": true,
+          "begin_capacity_ms": 0.057303,
+          "insert_ms": 16.977498,
+          "commit_ms": 6.598872,
+          "total_ms": 23.633673,
+          "wal_bytes_before": 2834592,
+          "wal_bytes_after": 3193032
+        },
+        {
+          "export": 22,
+          "warmup": true,
+          "begin_capacity_ms": 0.067503,
+          "insert_ms": 20.277034,
+          "commit_ms": 7.524109,
+          "total_ms": 27.868646,
+          "wal_bytes_before": 3193032,
+          "wal_bytes_after": 3551472
+        },
+        {
+          "export": 23,
+          "warmup": true,
+          "begin_capacity_ms": 0.076504,
+          "insert_ms": 16.830892,
+          "commit_ms": 5.11821,
+          "total_ms": 22.025606,
+          "wal_bytes_before": 3551472,
+          "wal_bytes_after": 3909912
+        },
+        {
+          "export": 24,
+          "warmup": true,
+          "begin_capacity_ms": 0.054102,
+          "insert_ms": 20.192331,
+          "commit_ms": 18.707169,
+          "total_ms": 38.953602,
+          "wal_bytes_before": 3909912,
+          "wal_bytes_after": 4268352
+        },
+        {
+          "export": 25,
+          "warmup": true,
+          "begin_capacity_ms": 0.064102,
+          "insert_ms": 20.18263,
+          "commit_ms": 8.50455,
+          "total_ms": 28.751282,
+          "wal_bytes_before": 4268352,
+          "wal_bytes_after": 366712
+        },
+        {
+          "export": 26,
+          "warmup": true,
+          "begin_capacity_ms": 0.082304,
+          "insert_ms": 18.96648,
+          "commit_ms": 7.081691,
+          "total_ms": 26.130475,
+          "wal_bytes_before": 366712,
+          "wal_bytes_after": 716912
+        },
+        {
+          "export": 27,
+          "warmup": true,
+          "begin_capacity_ms": 0.086003,
+          "insert_ms": 30.771666,
+          "commit_ms": 7.880124,
+          "total_ms": 38.737793,
+          "wal_bytes_before": 716912,
+          "wal_bytes_after": 1087712
+        },
+        {
+          "export": 28,
+          "warmup": true,
+          "begin_capacity_ms": 0.082603,
+          "insert_ms": 22.876641,
+          "commit_ms": 7.346302,
+          "total_ms": 30.305546,
+          "wal_bytes_before": 1087712,
+          "wal_bytes_after": 1437912
+        },
+        {
+          "export": 29,
+          "warmup": true,
+          "begin_capacity_ms": 0.073203,
+          "insert_ms": 21.517085,
+          "commit_ms": 6.308659,
+          "total_ms": 27.898947,
+          "wal_bytes_before": 1437912,
+          "wal_bytes_after": 1796352
+        },
+        {
+          "export": 30,
+          "warmup": true,
+          "begin_capacity_ms": 0.081504,
+          "insert_ms": 23.58717,
+          "commit_ms": 10.69544,
+          "total_ms": 34.364114,
+          "wal_bytes_before": 1796352,
+          "wal_bytes_after": 2158912
+        },
+        {
+          "export": 31,
+          "warmup": true,
+          "begin_capacity_ms": 0.071303,
+          "insert_ms": 20.317236,
+          "commit_ms": 7.028789,
+          "total_ms": 27.417328,
+          "wal_bytes_before": 2158912,
+          "wal_bytes_after": 2517352
+        },
+        {
+          "export": 32,
+          "warmup": false,
+          "begin_capacity_ms": 0.075503,
+          "insert_ms": 19.810115,
+          "commit_ms": 7.273999,
+          "total_ms": 27.159617,
+          "wal_bytes_before": 2517352,
+          "wal_bytes_after": 2884032
+        },
+        {
+          "export": 33,
+          "warmup": false,
+          "begin_capacity_ms": 0.063402,
+          "insert_ms": 26.070273,
+          "commit_ms": 11.134858,
+          "total_ms": 37.268533,
+          "wal_bytes_before": 2884032,
+          "wal_bytes_after": 3217752
+        },
+        {
+          "export": 34,
+          "warmup": false,
+          "begin_capacity_ms": 0.072803,
+          "insert_ms": 30.805867,
+          "commit_ms": 9.608295,
+          "total_ms": 40.486965,
+          "wal_bytes_before": 3217752,
+          "wal_bytes_after": 3584432
+        },
+        {
+          "export": 35,
+          "warmup": false,
+          "begin_capacity_ms": 0.131005,
+          "insert_ms": 26.964509,
+          "commit_ms": 12.213903,
+          "total_ms": 39.309417,
+          "wal_bytes_before": 3584432,
+          "wal_bytes_after": 3918152
+        },
+        {
+          "export": 36,
+          "warmup": false,
+          "begin_capacity_ms": 0.069703,
+          "insert_ms": 29.1738,
+          "commit_ms": 24.590111,
+          "total_ms": 53.833614,
+          "wal_bytes_before": 3918152,
+          "wal_bytes_after": 4293072
+        },
+        {
+          "export": 37,
+          "warmup": false,
+          "begin_capacity_ms": 0.075703,
+          "insert_ms": 27.084414,
+          "commit_ms": 10.051014,
+          "total_ms": 37.211131,
+          "wal_bytes_before": 4293072,
+          "wal_bytes_after": 321392
+        },
+        {
+          "export": 38,
+          "warmup": false,
+          "begin_capacity_ms": 0.074703,
+          "insert_ms": 22.258116,
+          "commit_ms": 6.255757,
+          "total_ms": 28.588576,
+          "wal_bytes_before": 321392,
+          "wal_bytes_after": 688072
+        },
+        {
+          "export": 39,
+          "warmup": false,
+          "begin_capacity_ms": 0.061902,
+          "insert_ms": 20.461342,
+          "commit_ms": 8.727459,
+          "total_ms": 29.250703,
+          "wal_bytes_before": 688072,
+          "wal_bytes_after": 1054752
+        },
+        {
+          "export": 40,
+          "warmup": false,
+          "begin_capacity_ms": 0.084603,
+          "insert_ms": 15.397133,
+          "commit_ms": 5.58313,
+          "total_ms": 21.064866,
+          "wal_bytes_before": 1054752,
+          "wal_bytes_after": 1421432
+        },
+        {
+          "export": 41,
+          "warmup": false,
+          "begin_capacity_ms": 0.098904,
+          "insert_ms": 20.381638,
+          "commit_ms": 7.876624,
+          "total_ms": 28.357166,
+          "wal_bytes_before": 1421432,
+          "wal_bytes_after": 1767512
+        },
+        {
+          "export": 42,
+          "warmup": false,
+          "begin_capacity_ms": 0.072103,
+          "insert_ms": 26.108174,
+          "commit_ms": 8.229638,
+          "total_ms": 34.409915,
+          "wal_bytes_before": 1767512,
+          "wal_bytes_after": 2130072
+        },
+        {
+          "export": 43,
+          "warmup": false,
+          "begin_capacity_ms": 0.079603,
+          "insert_ms": 26.054772,
+          "commit_ms": 7.854723,
+          "total_ms": 33.989098,
+          "wal_bytes_before": 2130072,
+          "wal_bytes_after": 2488512
+        },
+        {
+          "export": 44,
+          "warmup": false,
+          "begin_capacity_ms": 0.076103,
+          "insert_ms": 18.839575,
+          "commit_ms": 8.928267,
+          "total_ms": 27.843945,
+          "wal_bytes_before": 2488512,
+          "wal_bytes_after": 2851072
+        },
+        {
+          "export": 45,
+          "warmup": false,
+          "begin_capacity_ms": 0.070403,
+          "insert_ms": 22.187612,
+          "commit_ms": 7.005788,
+          "total_ms": 29.263803,
+          "wal_bytes_before": 2851072,
+          "wal_bytes_after": 3217752
+        },
+        {
+          "export": 46,
+          "warmup": false,
+          "begin_capacity_ms": 0.081703,
+          "insert_ms": 24.150594,
+          "commit_ms": 6.066349,
+          "total_ms": 30.298646,
+          "wal_bytes_before": 3217752,
+          "wal_bytes_after": 3563832
+        },
+        {
+          "export": 47,
+          "warmup": false,
+          "begin_capacity_ms": 0.049602,
+          "insert_ms": 21.809197,
+          "commit_ms": 8.336443,
+          "total_ms": 30.195242,
+          "wal_bytes_before": 3563832,
+          "wal_bytes_after": 3942872
+        },
+        {
+          "export": 48,
+          "warmup": false,
+          "begin_capacity_ms": 0.078203,
+          "insert_ms": 16.771089,
+          "commit_ms": 14.82651,
+          "total_ms": 31.675802,
+          "wal_bytes_before": 3942872,
+          "wal_bytes_after": 4280712
+        },
+        {
+          "export": 49,
+          "warmup": false,
+          "begin_capacity_ms": 0.086704,
+          "insert_ms": 19.014582,
+          "commit_ms": 7.696316,
+          "total_ms": 26.797602,
+          "wal_bytes_before": 4280712,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 50,
+          "warmup": false,
+          "begin_capacity_ms": 0.088704,
+          "insert_ms": 24.56091,
+          "commit_ms": 5.984146,
+          "total_ms": 30.63376,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 712792
+        },
+        {
+          "export": 51,
+          "warmup": false,
+          "begin_capacity_ms": 0.075003,
+          "insert_ms": 18.743671,
+          "commit_ms": 6.156053,
+          "total_ms": 24.974727,
+          "wal_bytes_before": 712792,
+          "wal_bytes_after": 1079472
+        },
+        {
+          "export": 52,
+          "warmup": false,
+          "begin_capacity_ms": 0.064103,
+          "insert_ms": 18.134346,
+          "commit_ms": 6.434764,
+          "total_ms": 24.633213,
+          "wal_bytes_before": 1079472,
+          "wal_bytes_after": 1425552
+        },
+        {
+          "export": 53,
+          "warmup": false,
+          "begin_capacity_ms": 0.104604,
+          "insert_ms": 20.692651,
+          "commit_ms": 9.7075,
+          "total_ms": 30.504755,
+          "wal_bytes_before": 1425552,
+          "wal_bytes_after": 1792232
+        },
+        {
+          "export": 54,
+          "warmup": false,
+          "begin_capacity_ms": 0.098204,
+          "insert_ms": 15.193925,
+          "commit_ms": 5.141011,
+          "total_ms": 20.43314,
+          "wal_bytes_before": 1792232,
+          "wal_bytes_after": 2130072
+        },
+        {
+          "export": 55,
+          "warmup": false,
+          "begin_capacity_ms": 0.050802,
+          "insert_ms": 20.733153,
+          "commit_ms": 6.07525,
+          "total_ms": 26.859205,
+          "wal_bytes_before": 2130072,
+          "wal_bytes_after": 2500872
+        },
+        {
+          "export": 56,
+          "warmup": false,
+          "begin_capacity_ms": 0.050002,
+          "insert_ms": 20.289835,
+          "commit_ms": 7.377703,
+          "total_ms": 27.71754,
+          "wal_bytes_before": 2500872,
+          "wal_bytes_after": 2846952
+        },
+        {
+          "export": 57,
+          "warmup": false,
+          "begin_capacity_ms": 0.050702,
+          "insert_ms": 18.073643,
+          "commit_ms": 5.542728,
+          "total_ms": 23.667073,
+          "wal_bytes_before": 2846952,
+          "wal_bytes_after": 3213632
+        },
+        {
+          "export": 58,
+          "warmup": false,
+          "begin_capacity_ms": 0.062402,
+          "insert_ms": 15.460236,
+          "commit_ms": 5.10221,
+          "total_ms": 20.624848,
+          "wal_bytes_before": 3213632,
+          "wal_bytes_after": 3576192
+        },
+        {
+          "export": 59,
+          "warmup": false,
+          "begin_capacity_ms": 0.090703,
+          "insert_ms": 21.582988,
+          "commit_ms": 6.106351,
+          "total_ms": 27.780042,
+          "wal_bytes_before": 3576192,
+          "wal_bytes_after": 3934632
+        },
+        {
+          "export": 60,
+          "warmup": false,
+          "begin_capacity_ms": 0.061003,
+          "insert_ms": 18.363555,
+          "commit_ms": 17.817233,
+          "total_ms": 36.241791,
+          "wal_bytes_before": 3934632,
+          "wal_bytes_after": 4305432
+        },
+        {
+          "export": 61,
+          "warmup": false,
+          "begin_capacity_ms": 0.066503,
+          "insert_ms": 24.79532,
+          "commit_ms": 8.584553,
+          "total_ms": 33.446376,
+          "wal_bytes_before": 4305432,
+          "wal_bytes_after": 350232
+        },
+        {
+          "export": 62,
+          "warmup": false,
+          "begin_capacity_ms": 0.052302,
+          "insert_ms": 26.843404,
+          "commit_ms": 5.843541,
+          "total_ms": 32.739247,
+          "wal_bytes_before": 350232,
+          "wal_bytes_after": 733392
+        },
+        {
+          "export": 63,
+          "warmup": false,
+          "begin_capacity_ms": 0.074404,
+          "insert_ms": 22.967244,
+          "commit_ms": 7.879624,
+          "total_ms": 30.921272,
+          "wal_bytes_before": 733392,
+          "wal_bytes_after": 1083592
+        },
+        {
+          "export": 64,
+          "warmup": false,
+          "begin_capacity_ms": 0.058602,
+          "insert_ms": 22.076408,
+          "commit_ms": 7.164095,
+          "total_ms": 29.299105,
+          "wal_bytes_before": 1083592,
+          "wal_bytes_after": 1462632
+        },
+        {
+          "export": 65,
+          "warmup": false,
+          "begin_capacity_ms": 0.088304,
+          "insert_ms": 20.43884,
+          "commit_ms": 6.410964,
+          "total_ms": 26.938108,
+          "wal_bytes_before": 1462632,
+          "wal_bytes_after": 1812832
+        },
+        {
+          "export": 66,
+          "warmup": false,
+          "begin_capacity_ms": 0.050303,
+          "insert_ms": 19.629407,
+          "commit_ms": 6.002247,
+          "total_ms": 25.681957,
+          "wal_bytes_before": 1812832,
+          "wal_bytes_after": 2163032
+        },
+        {
+          "export": 67,
+          "warmup": false,
+          "begin_capacity_ms": 0.055402,
+          "insert_ms": 17.301612,
+          "commit_ms": 4.838999,
+          "total_ms": 22.196013,
+          "wal_bytes_before": 2163032,
+          "wal_bytes_after": 2500872
+        },
+        {
+          "export": 68,
+          "warmup": false,
+          "begin_capacity_ms": 0.107105,
+          "insert_ms": 22.86504,
+          "commit_ms": 5.642132,
+          "total_ms": 28.614277,
+          "wal_bytes_before": 2500872,
+          "wal_bytes_after": 2871672
+        },
+        {
+          "export": 69,
+          "warmup": false,
+          "begin_capacity_ms": 0.050402,
+          "insert_ms": 18.21965,
+          "commit_ms": 6.713376,
+          "total_ms": 24.983428,
+          "wal_bytes_before": 2871672,
+          "wal_bytes_after": 3205392
+        },
+        {
+          "export": 70,
+          "warmup": false,
+          "begin_capacity_ms": 0.052702,
+          "insert_ms": 17.567523,
+          "commit_ms": 5.388521,
+          "total_ms": 23.008746,
+          "wal_bytes_before": 3205392,
+          "wal_bytes_after": 3584432
+        },
+        {
+          "export": 71,
+          "warmup": false,
+          "begin_capacity_ms": 0.055202,
+          "insert_ms": 15.219226,
+          "commit_ms": 4.780396,
+          "total_ms": 20.054824,
+          "wal_bytes_before": 3584432,
+          "wal_bytes_after": 3918152
+        },
+        {
+          "export": 72,
+          "warmup": false,
+          "begin_capacity_ms": 0.047601,
+          "insert_ms": 13.433053,
+          "commit_ms": 15.523638,
+          "total_ms": 29.004292,
+          "wal_bytes_before": 3918152,
+          "wal_bytes_after": 4293072
+        },
+        {
+          "export": 73,
+          "warmup": false,
+          "begin_capacity_ms": 0.065203,
+          "insert_ms": 18.48806,
+          "commit_ms": 9.410487,
+          "total_ms": 27.96375,
+          "wal_bytes_before": 4293072,
+          "wal_bytes_after": 366712
+        },
+        {
+          "export": 74,
+          "warmup": false,
+          "begin_capacity_ms": 0.078703,
+          "insert_ms": 18.023041,
+          "commit_ms": 5.304118,
+          "total_ms": 23.405862,
+          "wal_bytes_before": 366712,
+          "wal_bytes_after": 716912
+        },
+        {
+          "export": 75,
+          "warmup": false,
+          "begin_capacity_ms": 0.049402,
+          "insert_ms": 15.492038,
+          "commit_ms": 4.38088,
+          "total_ms": 19.92232,
+          "wal_bytes_before": 716912,
+          "wal_bytes_after": 1100072
+        },
+        {
+          "export": 76,
+          "warmup": false,
+          "begin_capacity_ms": 0.048202,
+          "insert_ms": 15.027018,
+          "commit_ms": 4.702993,
+          "total_ms": 19.778213,
+          "wal_bytes_before": 1100072,
+          "wal_bytes_after": 1450272
+        },
+        {
+          "export": 77,
+          "warmup": false,
+          "begin_capacity_ms": 0.112605,
+          "insert_ms": 21.176971,
+          "commit_ms": 5.924743,
+          "total_ms": 27.214319,
+          "wal_bytes_before": 1450272,
+          "wal_bytes_after": 1833432
+        },
+        {
+          "export": 78,
+          "warmup": false,
+          "begin_capacity_ms": 0.067703,
+          "insert_ms": 24.185894,
+          "commit_ms": 7.563411,
+          "total_ms": 31.817008,
+          "wal_bytes_before": 1833432,
+          "wal_bytes_after": 2179512
+        },
+        {
+          "export": 79,
+          "warmup": false,
+          "begin_capacity_ms": 0.083404,
+          "insert_ms": 23.945385,
+          "commit_ms": 6.499467,
+          "total_ms": 30.528256,
+          "wal_bytes_before": 2179512,
+          "wal_bytes_after": 2550312
+        },
+        {
+          "export": 80,
+          "warmup": false,
+          "begin_capacity_ms": 0.051302,
+          "insert_ms": 19.665809,
+          "commit_ms": 6.592371,
+          "total_ms": 26.309482,
+          "wal_bytes_before": 2550312,
+          "wal_bytes_after": 2912872
+        },
+        {
+          "export": 81,
+          "warmup": false,
+          "begin_capacity_ms": 0.069903,
+          "insert_ms": 23.739476,
+          "commit_ms": 5.932144,
+          "total_ms": 29.741523,
+          "wal_bytes_before": 2912872,
+          "wal_bytes_after": 3271312
+        },
+        {
+          "export": 82,
+          "warmup": false,
+          "begin_capacity_ms": 0.051502,
+          "insert_ms": 16.953298,
+          "commit_ms": 6.521768,
+          "total_ms": 23.526568,
+          "wal_bytes_before": 3271312,
+          "wal_bytes_after": 3633872
+        },
+        {
+          "export": 83,
+          "warmup": false,
+          "begin_capacity_ms": 0.060503,
+          "insert_ms": 24.580811,
+          "commit_ms": 7.79172,
+          "total_ms": 32.433034,
+          "wal_bytes_before": 3633872,
+          "wal_bytes_after": 3992312
+        },
+        {
+          "export": 84,
+          "warmup": false,
+          "begin_capacity_ms": 0.078003,
+          "insert_ms": 25.119233,
+          "commit_ms": 19.625907,
+          "total_ms": 44.823143,
+          "wal_bytes_before": 3992312,
+          "wal_bytes_after": 4338392
+        },
+        {
+          "export": 85,
+          "warmup": false,
+          "begin_capacity_ms": 0.068803,
+          "insert_ms": 23.624371,
+          "commit_ms": 11.632879,
+          "total_ms": 35.326053,
+          "wal_bytes_before": 4338392,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 86,
+          "warmup": false,
+          "begin_capacity_ms": 0.074303,
+          "insert_ms": 24.109792,
+          "commit_ms": 6.096851,
+          "total_ms": 30.280946,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 696312
+        },
+        {
+          "export": 87,
+          "warmup": false,
+          "begin_capacity_ms": 0.066003,
+          "insert_ms": 27.531132,
+          "commit_ms": 7.578212,
+          "total_ms": 35.175347,
+          "wal_bytes_before": 696312,
+          "wal_bytes_after": 1067112
+        },
+        {
+          "export": 88,
+          "warmup": false,
+          "begin_capacity_ms": 0.069503,
+          "insert_ms": 22.61023,
+          "commit_ms": 6.583971,
+          "total_ms": 29.263704,
+          "wal_bytes_before": 1067112,
+          "wal_bytes_after": 1413192
+        },
+        {
+          "export": 89,
+          "warmup": false,
+          "begin_capacity_ms": 0.067503,
+          "insert_ms": 32.595541,
+          "commit_ms": 9.462889,
+          "total_ms": 42.125933,
+          "wal_bytes_before": 1413192,
+          "wal_bytes_after": 1771632
+        },
+        {
+          "export": 90,
+          "warmup": false,
+          "begin_capacity_ms": 0.114404,
+          "insert_ms": 27.097315,
+          "commit_ms": 7.418705,
+          "total_ms": 34.630424,
+          "wal_bytes_before": 1771632,
+          "wal_bytes_after": 2142432
+        },
+        {
+          "export": 91,
+          "warmup": false,
+          "begin_capacity_ms": 0.076503,
+          "insert_ms": 23.417163,
+          "commit_ms": 9.546293,
+          "total_ms": 33.039959,
+          "wal_bytes_before": 2142432,
+          "wal_bytes_after": 2500872
+        },
+        {
+          "export": 92,
+          "warmup": false,
+          "begin_capacity_ms": 0.076703,
+          "insert_ms": 24.2999,
+          "commit_ms": 8.949968,
+          "total_ms": 33.326571,
+          "wal_bytes_before": 2500872,
+          "wal_bytes_after": 2863432
+        },
+        {
+          "export": 93,
+          "warmup": false,
+          "begin_capacity_ms": 0.081503,
+          "insert_ms": 25.637055,
+          "commit_ms": 7.603312,
+          "total_ms": 33.32187,
+          "wal_bytes_before": 2863432,
+          "wal_bytes_after": 3221872
+        },
+        {
+          "export": 94,
+          "warmup": false,
+          "begin_capacity_ms": 0.071903,
+          "insert_ms": 26.149775,
+          "commit_ms": 8.691358,
+          "total_ms": 34.913036,
+          "wal_bytes_before": 3221872,
+          "wal_bytes_after": 3600912
+        },
+        {
+          "export": 95,
+          "warmup": false,
+          "begin_capacity_ms": 0.108105,
+          "insert_ms": 27.771942,
+          "commit_ms": 6.476266,
+          "total_ms": 34.356313,
+          "wal_bytes_before": 3600912,
+          "wal_bytes_after": 3959352
+        },
+        {
+          "export": 96,
+          "warmup": false,
+          "begin_capacity_ms": 0.072603,
+          "insert_ms": 16.466677,
+          "commit_ms": 14.303188,
+          "total_ms": 30.842468,
+          "wal_bytes_before": 3959352,
+          "wal_bytes_after": 4326032
+        },
+        {
+          "export": 97,
+          "warmup": false,
+          "begin_capacity_ms": 0.075903,
+          "insert_ms": 17.124704,
+          "commit_ms": 9.608996,
+          "total_ms": 26.809603,
+          "wal_bytes_before": 4326032,
+          "wal_bytes_after": 350232
+        },
+        {
+          "export": 98,
+          "warmup": false,
+          "begin_capacity_ms": 0.050302,
+          "insert_ms": 21.354678,
+          "commit_ms": 6.732177,
+          "total_ms": 28.137157,
+          "wal_bytes_before": 350232,
+          "wal_bytes_after": 729272
+        },
+        {
+          "export": 99,
+          "warmup": false,
+          "begin_capacity_ms": 0.055003,
+          "insert_ms": 18.628266,
+          "commit_ms": 6.244757,
+          "total_ms": 24.928026,
+          "wal_bytes_before": 729272,
+          "wal_bytes_after": 1083592
+        },
+        {
+          "export": 100,
+          "warmup": false,
+          "begin_capacity_ms": 0.063303,
+          "insert_ms": 20.366937,
+          "commit_ms": 6.232557,
+          "total_ms": 26.662797,
+          "wal_bytes_before": 1083592,
+          "wal_bytes_after": 1454392
+        },
+        {
+          "export": 101,
+          "warmup": false,
+          "begin_capacity_ms": 0.080103,
+          "insert_ms": 16.854793,
+          "commit_ms": 5.396522,
+          "total_ms": 22.331418,
+          "wal_bytes_before": 1454392,
+          "wal_bytes_after": 1783992
+        },
+        {
+          "export": 102,
+          "warmup": false,
+          "begin_capacity_ms": 0.067503,
+          "insert_ms": 18.940879,
+          "commit_ms": 7.368703,
+          "total_ms": 26.377085,
+          "wal_bytes_before": 1783992,
+          "wal_bytes_after": 2167152
+        },
+        {
+          "export": 103,
+          "warmup": false,
+          "begin_capacity_ms": 0.073603,
+          "insert_ms": 20.887459,
+          "commit_ms": 8.370145,
+          "total_ms": 29.331207,
+          "wal_bytes_before": 2167152,
+          "wal_bytes_after": 2517352
+        },
+        {
+          "export": 104,
+          "warmup": false,
+          "begin_capacity_ms": 0.062003,
+          "insert_ms": 21.846898,
+          "commit_ms": 7.147294,
+          "total_ms": 29.056195,
+          "wal_bytes_before": 2517352,
+          "wal_bytes_after": 2904632
+        },
+        {
+          "export": 105,
+          "warmup": false,
+          "begin_capacity_ms": 0.072403,
+          "insert_ms": 23.300658,
+          "commit_ms": 9.325784,
+          "total_ms": 32.698845,
+          "wal_bytes_before": 2904632,
+          "wal_bytes_after": 3267192
+        },
+        {
+          "export": 106,
+          "warmup": false,
+          "begin_capacity_ms": 0.089903,
+          "insert_ms": 25.849764,
+          "commit_ms": 6.373962,
+          "total_ms": 32.313629,
+          "wal_bytes_before": 3267192,
+          "wal_bytes_after": 3617392
+        },
+        {
+          "export": 107,
+          "warmup": false,
+          "begin_capacity_ms": 0.049002,
+          "insert_ms": 18.795773,
+          "commit_ms": 6.138252,
+          "total_ms": 24.983027,
+          "wal_bytes_before": 3617392,
+          "wal_bytes_after": 3992312
+        },
+        {
+          "export": 108,
+          "warmup": false,
+          "begin_capacity_ms": 0.067203,
+          "insert_ms": 20.825256,
+          "commit_ms": 137.693563,
+          "total_ms": 158.586022,
+          "wal_bytes_before": 3992312,
+          "wal_bytes_after": 4342512
+        },
+        {
+          "export": 109,
+          "warmup": false,
+          "begin_capacity_ms": 0.059002,
+          "insert_ms": 17.153206,
+          "commit_ms": 10.274122,
+          "total_ms": 27.48633,
+          "wal_bytes_before": 4342512,
+          "wal_bytes_after": 395552
+        },
+        {
+          "export": 110,
+          "warmup": false,
+          "begin_capacity_ms": 0.067003,
+          "insert_ms": 20.004823,
+          "commit_ms": 6.653373,
+          "total_ms": 26.725199,
+          "wal_bytes_before": 395552,
+          "wal_bytes_after": 774592
+        },
+        {
+          "export": 111,
+          "warmup": false,
+          "begin_capacity_ms": 0.049902,
+          "insert_ms": 15.844151,
+          "commit_ms": 4.930803,
+          "total_ms": 20.824856,
+          "wal_bytes_before": 774592,
+          "wal_bytes_after": 1133032
+        },
+        {
+          "export": 112,
+          "warmup": false,
+          "begin_capacity_ms": 0.074803,
+          "insert_ms": 19.585505,
+          "commit_ms": 8.184137,
+          "total_ms": 27.844445,
+          "wal_bytes_before": 1133032,
+          "wal_bytes_after": 1483232
+        },
+        {
+          "export": 113,
+          "warmup": false,
+          "begin_capacity_ms": 0.069103,
+          "insert_ms": 18.507561,
+          "commit_ms": 6.156553,
+          "total_ms": 24.733217,
+          "wal_bytes_before": 1483232,
+          "wal_bytes_after": 1870512
+        },
+        {
+          "export": 114,
+          "warmup": false,
+          "begin_capacity_ms": 0.059602,
+          "insert_ms": 21.072567,
+          "commit_ms": 7.658815,
+          "total_ms": 28.790984,
+          "wal_bytes_before": 1870512,
+          "wal_bytes_after": 2224832
+        },
+        {
+          "export": 115,
+          "warmup": false,
+          "begin_capacity_ms": 0.081003,
+          "insert_ms": 15.368332,
+          "commit_ms": 5.147012,
+          "total_ms": 20.596347,
+          "wal_bytes_before": 2224832,
+          "wal_bytes_after": 2603872
+        },
+        {
+          "export": 116,
+          "warmup": false,
+          "begin_capacity_ms": 0.061503,
+          "insert_ms": 16.034459,
+          "commit_ms": 6.572471,
+          "total_ms": 22.668433,
+          "wal_bytes_before": 2603872,
+          "wal_bytes_after": 2958192
+        },
+        {
+          "export": 117,
+          "warmup": false,
+          "begin_capacity_ms": 0.077404,
+          "insert_ms": 17.086102,
+          "commit_ms": 5.750037,
+          "total_ms": 22.913543,
+          "wal_bytes_before": 2958192,
+          "wal_bytes_after": 3320752
+        },
+        {
+          "export": 118,
+          "warmup": false,
+          "begin_capacity_ms": 0.052902,
+          "insert_ms": 15.004817,
+          "commit_ms": 4.674493,
+          "total_ms": 19.732212,
+          "wal_bytes_before": 3320752,
+          "wal_bytes_after": 3675072
+        },
+        {
+          "export": 119,
+          "warmup": false,
+          "begin_capacity_ms": 0.046602,
+          "insert_ms": 16.011658,
+          "commit_ms": 4.687193,
+          "total_ms": 20.745453,
+          "wal_bytes_before": 3675072,
+          "wal_bytes_after": 4041752
+        },
+        {
+          "export": 120,
+          "warmup": false,
+          "begin_capacity_ms": 0.074703,
+          "insert_ms": 15.750448,
+          "commit_ms": 14.993316,
+          "total_ms": 30.818467,
+          "wal_bytes_before": 4041752,
+          "wal_bytes_after": 4400192
+        },
+        {
+          "export": 121,
+          "warmup": false,
+          "begin_capacity_ms": 0.047901,
+          "insert_ms": 13.925573,
+          "commit_ms": 6.479867,
+          "total_ms": 20.453341,
+          "wal_bytes_before": 4400192,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 122,
+          "warmup": false,
+          "begin_capacity_ms": 0.089304,
+          "insert_ms": 14.268387,
+          "commit_ms": 5.450424,
+          "total_ms": 19.808115,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 712792
+        },
+        {
+          "export": 123,
+          "warmup": false,
+          "begin_capacity_ms": 0.074203,
+          "insert_ms": 20.694651,
+          "commit_ms": 6.005947,
+          "total_ms": 26.774801,
+          "wal_bytes_before": 712792,
+          "wal_bytes_after": 1087712
+        },
+        {
+          "export": 124,
+          "warmup": false,
+          "begin_capacity_ms": 0.049902,
+          "insert_ms": 17.697728,
+          "commit_ms": 6.994188,
+          "total_ms": 24.741818,
+          "wal_bytes_before": 1087712,
+          "wal_bytes_after": 1433792
+        },
+        {
+          "export": 125,
+          "warmup": false,
+          "begin_capacity_ms": 0.054902,
+          "insert_ms": 21.294076,
+          "commit_ms": 6.158053,
+          "total_ms": 27.507031,
+          "wal_bytes_before": 1433792,
+          "wal_bytes_after": 1812832
+        },
+        {
+          "export": 126,
+          "warmup": false,
+          "begin_capacity_ms": 0.073903,
+          "insert_ms": 21.15067,
+          "commit_ms": 5.925744,
+          "total_ms": 27.150317,
+          "wal_bytes_before": 1812832,
+          "wal_bytes_after": 2187752
+        },
+        {
+          "export": 127,
+          "warmup": false,
+          "begin_capacity_ms": 0.057503,
+          "insert_ms": 17.608624,
+          "commit_ms": 5.659333,
+          "total_ms": 23.32546,
+          "wal_bytes_before": 2187752,
+          "wal_bytes_after": 2546192
+        },
+        {
+          "export": 128,
+          "warmup": false,
+          "begin_capacity_ms": 0.071103,
+          "insert_ms": 19.988522,
+          "commit_ms": 6.953286,
+          "total_ms": 27.012911,
+          "wal_bytes_before": 2546192,
+          "wal_bytes_after": 2925232
+        },
+        {
+          "export": 129,
+          "warmup": false,
+          "begin_capacity_ms": 0.087004,
+          "insert_ms": 14.945414,
+          "commit_ms": 4.8465,
+          "total_ms": 19.878918,
+          "wal_bytes_before": 2925232,
+          "wal_bytes_after": 3283672
+        },
+        {
+          "export": 130,
+          "warmup": false,
+          "begin_capacity_ms": 0.067303,
+          "insert_ms": 15.364932,
+          "commit_ms": 5.34872,
+          "total_ms": 20.780955,
+          "wal_bytes_before": 3283672,
+          "wal_bytes_after": 3646232
+        },
+        {
+          "export": 131,
+          "warmup": false,
+          "begin_capacity_ms": 0.082804,
+          "insert_ms": 16.775389,
+          "commit_ms": 5.231116,
+          "total_ms": 22.089309,
+          "wal_bytes_before": 3646232,
+          "wal_bytes_after": 3996432
+        },
+        {
+          "export": 132,
+          "warmup": false,
+          "begin_capacity_ms": 0.054902,
+          "insert_ms": 16.560981,
+          "commit_ms": 14.046478,
+          "total_ms": 30.662361,
+          "wal_bytes_before": 3996432,
+          "wal_bytes_after": 4375472
+        },
+        {
+          "export": 133,
+          "warmup": false,
+          "begin_capacity_ms": 0.088303,
+          "insert_ms": 24.684315,
+          "commit_ms": 10.975452,
+          "total_ms": 35.74807,
+          "wal_bytes_before": 4375472,
+          "wal_bytes_after": 383192
+        },
+        {
+          "export": 134,
+          "warmup": false,
+          "begin_capacity_ms": 0.069903,
+          "insert_ms": 23.116551,
+          "commit_ms": 9.808203,
+          "total_ms": 32.994657,
+          "wal_bytes_before": 383192,
+          "wal_bytes_after": 745752
+        },
+        {
+          "export": 135,
+          "warmup": false,
+          "begin_capacity_ms": 0.102404,
+          "insert_ms": 41.716416,
+          "commit_ms": 8.810062,
+          "total_ms": 50.628882,
+          "wal_bytes_before": 745752,
+          "wal_bytes_after": 1104192
+        },
+        {
+          "export": 136,
+          "warmup": false,
+          "begin_capacity_ms": 0.070803,
+          "insert_ms": 25.097532,
+          "commit_ms": 13.197043,
+          "total_ms": 38.365378,
+          "wal_bytes_before": 1104192,
+          "wal_bytes_after": 1495592
+        },
+        {
+          "export": 137,
+          "warmup": false,
+          "begin_capacity_ms": 0.25751,
+          "insert_ms": 38.879599,
+          "commit_ms": 7.678216,
+          "total_ms": 46.815325,
+          "wal_bytes_before": 1495592,
+          "wal_bytes_after": 1849912
+        },
+        {
+          "export": 138,
+          "warmup": false,
+          "begin_capacity_ms": 0.066002,
+          "insert_ms": 33.283069,
+          "commit_ms": 9.915308,
+          "total_ms": 43.264379,
+          "wal_bytes_before": 1849912,
+          "wal_bytes_after": 2208352
+        },
+        {
+          "export": 139,
+          "warmup": false,
+          "begin_capacity_ms": 0.370915,
+          "insert_ms": 27.411928,
+          "commit_ms": 9.044872,
+          "total_ms": 36.827715,
+          "wal_bytes_before": 2208352,
+          "wal_bytes_after": 2562672
+        },
+        {
+          "export": 140,
+          "warmup": false,
+          "begin_capacity_ms": 0.286211,
+          "insert_ms": 30.337248,
+          "commit_ms": 8.929667,
+          "total_ms": 39.553126,
+          "wal_bytes_before": 2562672,
+          "wal_bytes_after": 2916992
+        },
+        {
+          "export": 141,
+          "warmup": false,
+          "begin_capacity_ms": 0.071603,
+          "insert_ms": 31.572898,
+          "commit_ms": 9.820204,
+          "total_ms": 41.464705,
+          "wal_bytes_before": 2916992,
+          "wal_bytes_after": 3300152
+        },
+        {
+          "export": 142,
+          "warmup": false,
+          "begin_capacity_ms": 0.087904,
+          "insert_ms": 34.642625,
+          "commit_ms": 10.549734,
+          "total_ms": 45.280263,
+          "wal_bytes_before": 3300152,
+          "wal_bytes_after": 3654472
+        },
+        {
+          "export": 143,
+          "warmup": false,
+          "begin_capacity_ms": 0.065303,
+          "insert_ms": 47.479353,
+          "commit_ms": 14.004776,
+          "total_ms": 61.549432,
+          "wal_bytes_before": 3654472,
+          "wal_bytes_after": 4025272
+        },
+        {
+          "export": 144,
+          "warmup": false,
+          "begin_capacity_ms": 0.075503,
+          "insert_ms": 46.446511,
+          "commit_ms": 28.748182,
+          "total_ms": 75.270196,
+          "wal_bytes_before": 4025272,
+          "wal_bytes_after": 4391952
+        },
+        {
+          "export": 145,
+          "warmup": false,
+          "begin_capacity_ms": 0.073503,
+          "insert_ms": 36.120685,
+          "commit_ms": 38.564086,
+          "total_ms": 74.758274,
+          "wal_bytes_before": 4391952,
+          "wal_bytes_after": 387312
+        },
+        {
+          "export": 146,
+          "warmup": false,
+          "begin_capacity_ms": 0.367515,
+          "insert_ms": 61.080513,
+          "commit_ms": 8.015829,
+          "total_ms": 69.463857,
+          "wal_bytes_before": 387312,
+          "wal_bytes_after": 745752
+        },
+        {
+          "export": 147,
+          "warmup": false,
+          "begin_capacity_ms": 0.128005,
+          "insert_ms": 40.227955,
+          "commit_ms": 7.699017,
+          "total_ms": 48.054977,
+          "wal_bytes_before": 745752,
+          "wal_bytes_after": 1112432
+        },
+        {
+          "export": 148,
+          "warmup": false,
+          "begin_capacity_ms": 0.068603,
+          "insert_ms": 36.436199,
+          "commit_ms": 9.163377,
+          "total_ms": 45.668179,
+          "wal_bytes_before": 1112432,
+          "wal_bytes_after": 1470872
+        },
+        {
+          "export": 149,
+          "warmup": false,
+          "begin_capacity_ms": 0.089903,
+          "insert_ms": 46.775924,
+          "commit_ms": 7.922626,
+          "total_ms": 54.788453,
+          "wal_bytes_before": 1470872,
+          "wal_bytes_after": 1845792
+        },
+        {
+          "export": 150,
+          "warmup": false,
+          "begin_capacity_ms": 0.074403,
+          "insert_ms": 30.902471,
+          "commit_ms": 10.143517,
+          "total_ms": 41.120391,
+          "wal_bytes_before": 1845792,
+          "wal_bytes_after": 2208352
+        },
+        {
+          "export": 151,
+          "warmup": false,
+          "begin_capacity_ms": 0.076004,
+          "insert_ms": 34.611923,
+          "commit_ms": 10.269722,
+          "total_ms": 44.957649,
+          "wal_bytes_before": 2208352,
+          "wal_bytes_after": 2562672
+        },
+        {
+          "export": 152,
+          "warmup": false,
+          "begin_capacity_ms": 0.103004,
+          "insert_ms": 29.515214,
+          "commit_ms": 8.666556,
+          "total_ms": 38.284774,
+          "wal_bytes_before": 2562672,
+          "wal_bytes_after": 2929352
+        },
+        {
+          "export": 153,
+          "warmup": false,
+          "begin_capacity_ms": 0.085303,
+          "insert_ms": 41.961326,
+          "commit_ms": 24.157294,
+          "total_ms": 66.203923,
+          "wal_bytes_before": 2929352,
+          "wal_bytes_after": 3267192
+        },
+        {
+          "export": 154,
+          "warmup": false,
+          "begin_capacity_ms": 0.096204,
+          "insert_ms": 32.453534,
+          "commit_ms": 8.284841,
+          "total_ms": 40.834579,
+          "wal_bytes_before": 3267192,
+          "wal_bytes_after": 3625632
+        },
+        {
+          "export": 155,
+          "warmup": false,
+          "begin_capacity_ms": 0.071103,
+          "insert_ms": 34.79063,
+          "commit_ms": 8.668457,
+          "total_ms": 43.53019,
+          "wal_bytes_before": 3625632,
+          "wal_bytes_after": 3992312
+        },
+        {
+          "export": 156,
+          "warmup": false,
+          "begin_capacity_ms": 0.075803,
+          "insert_ms": 37.431239,
+          "commit_ms": 31.882112,
+          "total_ms": 69.389154,
+          "wal_bytes_before": 3992312,
+          "wal_bytes_after": 4338392
+        },
+        {
+          "export": 157,
+          "warmup": false,
+          "begin_capacity_ms": 0.073503,
+          "insert_ms": 44.462629,
+          "commit_ms": 10.240421,
+          "total_ms": 54.776553,
+          "wal_bytes_before": 4338392,
+          "wal_bytes_after": 387312
+        },
+        {
+          "export": 158,
+          "warmup": false,
+          "begin_capacity_ms": 0.164807,
+          "insert_ms": 31.041677,
+          "commit_ms": 6.771378,
+          "total_ms": 37.977862,
+          "wal_bytes_before": 387312,
+          "wal_bytes_after": 758112
+        },
+        {
+          "export": 159,
+          "warmup": false,
+          "begin_capacity_ms": 0.085904,
+          "insert_ms": 19.777613,
+          "commit_ms": 6.256058,
+          "total_ms": 26.119575,
+          "wal_bytes_before": 758112,
+          "wal_bytes_after": 1128912
+        },
+        {
+          "export": 160,
+          "warmup": false,
+          "begin_capacity_ms": 0.046801,
+          "insert_ms": 15.032419,
+          "commit_ms": 4.37458,
+          "total_ms": 19.4538,
+          "wal_bytes_before": 1128912,
+          "wal_bytes_after": 1499712
+        },
+        {
+          "export": 161,
+          "warmup": false,
+          "begin_capacity_ms": 0.139405,
+          "insert_ms": 17.077403,
+          "commit_ms": 5.427523,
+          "total_ms": 22.644331,
+          "wal_bytes_before": 1499712,
+          "wal_bytes_after": 1854032
+        },
+        {
+          "export": 162,
+          "warmup": false,
+          "begin_capacity_ms": 0.046902,
+          "insert_ms": 13.870671,
+          "commit_ms": 5.582029,
+          "total_ms": 19.499602,
+          "wal_bytes_before": 1854032,
+          "wal_bytes_after": 2233072
+        },
+        {
+          "export": 163,
+          "warmup": false,
+          "begin_capacity_ms": 0.059103,
+          "insert_ms": 14.910313,
+          "commit_ms": 4.669892,
+          "total_ms": 19.639308,
+          "wal_bytes_before": 2233072,
+          "wal_bytes_after": 2595632
+        },
+        {
+          "export": 164,
+          "warmup": false,
+          "begin_capacity_ms": 0.049302,
+          "insert_ms": 14.437294,
+          "commit_ms": 4.490385,
+          "total_ms": 18.976981,
+          "wal_bytes_before": 2595632,
+          "wal_bytes_after": 2970552
+        },
+        {
+          "export": 165,
+          "warmup": false,
+          "begin_capacity_ms": 0.045802,
+          "insert_ms": 14.804309,
+          "commit_ms": 4.406081,
+          "total_ms": 19.256192,
+          "wal_bytes_before": 2970552,
+          "wal_bytes_after": 3353712
+        },
+        {
+          "export": 166,
+          "warmup": false,
+          "begin_capacity_ms": 0.079104,
+          "insert_ms": 13.421052,
+          "commit_ms": 4.715294,
+          "total_ms": 18.21545,
+          "wal_bytes_before": 3353712,
+          "wal_bytes_after": 3703912
+        },
+        {
+          "export": 167,
+          "warmup": false,
+          "begin_capacity_ms": 0.064102,
+          "insert_ms": 13.761266,
+          "commit_ms": 6.509768,
+          "total_ms": 20.335136,
+          "wal_bytes_before": 3703912,
+          "wal_bytes_after": 4062352
+        },
+        {
+          "export": 168,
+          "warmup": false,
+          "begin_capacity_ms": 0.050803,
+          "insert_ms": 17.638025,
+          "commit_ms": 14.757107,
+          "total_ms": 32.445935,
+          "wal_bytes_before": 4062352,
+          "wal_bytes_after": 4416672
+        },
+        {
+          "export": 169,
+          "warmup": false,
+          "begin_capacity_ms": 0.079903,
+          "insert_ms": 17.022,
+          "commit_ms": 6.546169,
+          "total_ms": 23.648072,
+          "wal_bytes_before": 4416672,
+          "wal_bytes_after": 350232
+        },
+        {
+          "export": 170,
+          "warmup": false,
+          "begin_capacity_ms": 0.053302,
+          "insert_ms": 20.721353,
+          "commit_ms": 7.192496,
+          "total_ms": 27.967151,
+          "wal_bytes_before": 350232,
+          "wal_bytes_after": 725152
+        },
+        {
+          "export": 171,
+          "warmup": false,
+          "begin_capacity_ms": 0.066403,
+          "insert_ms": 18.603565,
+          "commit_ms": 6.176354,
+          "total_ms": 24.846322,
+          "wal_bytes_before": 725152,
+          "wal_bytes_after": 1091832
+        },
+        {
+          "export": 172,
+          "warmup": false,
+          "begin_capacity_ms": 0.048402,
+          "insert_ms": 12.707823,
+          "commit_ms": 4.750595,
+          "total_ms": 17.50682,
+          "wal_bytes_before": 1091832,
+          "wal_bytes_after": 1470872
+        },
+        {
+          "export": 173,
+          "warmup": false,
+          "begin_capacity_ms": 0.045702,
+          "insert_ms": 14.394492,
+          "commit_ms": 5.079709,
+          "total_ms": 19.519903,
+          "wal_bytes_before": 1470872,
+          "wal_bytes_after": 1812832
+        },
+        {
+          "export": 174,
+          "warmup": false,
+          "begin_capacity_ms": 0.066402,
+          "insert_ms": 20.370238,
+          "commit_ms": 6.947586,
+          "total_ms": 27.384226,
+          "wal_bytes_before": 1812832,
+          "wal_bytes_after": 2179512
+        },
+        {
+          "export": 175,
+          "warmup": false,
+          "begin_capacity_ms": 0.078903,
+          "insert_ms": 25.171335,
+          "commit_ms": 6.848982,
+          "total_ms": 32.09922,
+          "wal_bytes_before": 2179512,
+          "wal_bytes_after": 2542072
+        },
+        {
+          "export": 176,
+          "warmup": false,
+          "begin_capacity_ms": 0.071303,
+          "insert_ms": 35.281851,
+          "commit_ms": 7.129993,
+          "total_ms": 42.483147,
+          "wal_bytes_before": 2542072,
+          "wal_bytes_after": 2896392
+        },
+        {
+          "export": 177,
+          "warmup": false,
+          "begin_capacity_ms": 0.073003,
+          "insert_ms": 23.847881,
+          "commit_ms": 6.907584,
+          "total_ms": 30.828468,
+          "wal_bytes_before": 2896392,
+          "wal_bytes_after": 3279552
+        },
+        {
+          "export": 178,
+          "warmup": false,
+          "begin_capacity_ms": 0.117905,
+          "insert_ms": 24.177194,
+          "commit_ms": 9.586594,
+          "total_ms": 33.881693,
+          "wal_bytes_before": 3279552,
+          "wal_bytes_after": 3642112
+        },
+        {
+          "export": 179,
+          "warmup": false,
+          "begin_capacity_ms": 0.076703,
+          "insert_ms": 27.728941,
+          "commit_ms": 6.030848,
+          "total_ms": 33.836492,
+          "wal_bytes_before": 3642112,
+          "wal_bytes_after": 4021152
+        },
+        {
+          "export": 180,
+          "warmup": false,
+          "begin_capacity_ms": 0.084504,
+          "insert_ms": 25.553151,
+          "commit_ms": 17.554421,
+          "total_ms": 43.192076,
+          "wal_bytes_before": 4021152,
+          "wal_bytes_after": 4391952
+        },
+        {
+          "export": 181,
+          "warmup": false,
+          "begin_capacity_ms": 0.061802,
+          "insert_ms": 19.038584,
+          "commit_ms": 9.062072,
+          "total_ms": 28.162458,
+          "wal_bytes_before": 4391952,
+          "wal_bytes_after": 379072
+        },
+        {
+          "export": 182,
+          "warmup": false,
+          "begin_capacity_ms": 0.076003,
+          "insert_ms": 22.049007,
+          "commit_ms": 6.873882,
+          "total_ms": 28.998892,
+          "wal_bytes_before": 379072,
+          "wal_bytes_after": 737512
+        },
+        {
+          "export": 183,
+          "warmup": false,
+          "begin_capacity_ms": 0.061602,
+          "insert_ms": 15.432035,
+          "commit_ms": 6.109251,
+          "total_ms": 21.602888,
+          "wal_bytes_before": 737512,
+          "wal_bytes_after": 1120672
+        },
+        {
+          "export": 184,
+          "warmup": false,
+          "begin_capacity_ms": 0.049802,
+          "insert_ms": 17.783932,
+          "commit_ms": 6.429664,
+          "total_ms": 24.263398,
+          "wal_bytes_before": 1120672,
+          "wal_bytes_after": 1495592
+        },
+        {
+          "export": 185,
+          "warmup": false,
+          "begin_capacity_ms": 0.071603,
+          "insert_ms": 24.55691,
+          "commit_ms": 5.626132,
+          "total_ms": 30.254645,
+          "wal_bytes_before": 1495592,
+          "wal_bytes_after": 1874632
+        },
+        {
+          "export": 186,
+          "warmup": false,
+          "begin_capacity_ms": 0.047002,
+          "insert_ms": 20.006222,
+          "commit_ms": 8.088733,
+          "total_ms": 28.141957,
+          "wal_bytes_before": 1874632,
+          "wal_bytes_after": 2237192
+        },
+        {
+          "export": 187,
+          "warmup": false,
+          "begin_capacity_ms": 0.093604,
+          "insert_ms": 23.224455,
+          "commit_ms": 6.657574,
+          "total_ms": 29.975633,
+          "wal_bytes_before": 2237192,
+          "wal_bytes_after": 2620352
+        },
+        {
+          "export": 188,
+          "warmup": false,
+          "begin_capacity_ms": 0.083203,
+          "insert_ms": 15.54424,
+          "commit_ms": 4.997505,
+          "total_ms": 20.624948,
+          "wal_bytes_before": 2620352,
+          "wal_bytes_after": 2995272
+        },
+        {
+          "export": 189,
+          "warmup": false,
+          "begin_capacity_ms": 0.065202,
+          "insert_ms": 19.812415,
+          "commit_ms": 6.170654,
+          "total_ms": 26.048271,
+          "wal_bytes_before": 2995272,
+          "wal_bytes_after": 3370192
+        },
+        {
+          "export": 190,
+          "warmup": false,
+          "begin_capacity_ms": 0.076604,
+          "insert_ms": 24.258097,
+          "commit_ms": 5.405523,
+          "total_ms": 29.740224,
+          "wal_bytes_before": 3370192,
+          "wal_bytes_after": 3720392
+        },
+        {
+          "export": 191,
+          "warmup": false,
+          "begin_capacity_ms": 0.062502,
+          "insert_ms": 15.32253,
+          "commit_ms": 4.940104,
+          "total_ms": 20.325136,
+          "wal_bytes_before": 3720392,
+          "wal_bytes_after": 4074712
+        },
+        {
+          "export": 192,
+          "warmup": false,
+          "begin_capacity_ms": 0.047102,
+          "insert_ms": 15.269128,
+          "commit_ms": 12.527415,
+          "total_ms": 27.843645,
+          "wal_bytes_before": 4074712,
+          "wal_bytes_after": 4445512
+        },
+        {
+          "export": 193,
+          "warmup": false,
+          "begin_capacity_ms": 0.057702,
+          "insert_ms": 13.398051,
+          "commit_ms": 6.55727,
+          "total_ms": 20.013023,
+          "wal_bytes_before": 4445512,
+          "wal_bytes_after": 358472
+        },
+        {
+          "export": 194,
+          "warmup": false,
+          "begin_capacity_ms": 0.074503,
+          "insert_ms": 14.6023,
+          "commit_ms": 5.222915,
+          "total_ms": 19.899718,
+          "wal_bytes_before": 358472,
+          "wal_bytes_after": 729272
+        },
+        {
+          "export": 195,
+          "warmup": false,
+          "begin_capacity_ms": 0.112405,
+          "insert_ms": 20.223732,
+          "commit_ms": 6.702975,
+          "total_ms": 27.039112,
+          "wal_bytes_before": 729272,
+          "wal_bytes_after": 1095952
+        },
+        {
+          "export": 196,
+          "warmup": false,
+          "begin_capacity_ms": 0.050403,
+          "insert_ms": 18.075243,
+          "commit_ms": 6.691675,
+          "total_ms": 24.817321,
+          "wal_bytes_before": 1095952,
+          "wal_bytes_after": 1450272
+        },
+        {
+          "export": 197,
+          "warmup": false,
+          "begin_capacity_ms": 0.048202,
+          "insert_ms": 21.679992,
+          "commit_ms": 7.367103,
+          "total_ms": 29.095297,
+          "wal_bytes_before": 1450272,
+          "wal_bytes_after": 1829312
+        },
+        {
+          "export": 198,
+          "warmup": false,
+          "begin_capacity_ms": 0.126606,
+          "insert_ms": 22.463324,
+          "commit_ms": 5.952644,
+          "total_ms": 28.542574,
+          "wal_bytes_before": 1829312,
+          "wal_bytes_after": 2187752
+        },
+        {
+          "export": 199,
+          "warmup": false,
+          "begin_capacity_ms": 0.064302,
+          "insert_ms": 17.612225,
+          "commit_ms": 5.808238,
+          "total_ms": 23.484765,
+          "wal_bytes_before": 2187752,
+          "wal_bytes_after": 2570912
+        },
+        {
+          "export": 200,
+          "warmup": false,
+          "begin_capacity_ms": 0.081703,
+          "insert_ms": 17.326413,
+          "commit_ms": 5.201414,
+          "total_ms": 22.60953,
+          "wal_bytes_before": 2570912,
+          "wal_bytes_after": 2945832
+        },
+        {
+          "export": 201,
+          "warmup": false,
+          "begin_capacity_ms": 0.057503,
+          "insert_ms": 14.180483,
+          "commit_ms": 4.106469,
+          "total_ms": 18.344455,
+          "wal_bytes_before": 2945832,
+          "wal_bytes_after": 3316632
+        },
+        {
+          "export": 202,
+          "warmup": false,
+          "begin_capacity_ms": 0.039701,
+          "insert_ms": 12.108498,
+          "commit_ms": 4.11847,
+          "total_ms": 16.266669,
+          "wal_bytes_before": 3316632,
+          "wal_bytes_after": 3691552
+        },
+        {
+          "export": 203,
+          "warmup": false,
+          "begin_capacity_ms": 0.043202,
+          "insert_ms": 12.754524,
+          "commit_ms": 4.37378,
+          "total_ms": 17.171506,
+          "wal_bytes_before": 3691552,
+          "wal_bytes_after": 4066472
+        },
+        {
+          "export": 204,
+          "warmup": false,
+          "begin_capacity_ms": 0.067903,
+          "insert_ms": 13.407451,
+          "commit_ms": 12.490314,
+          "total_ms": 25.965668,
+          "wal_bytes_before": 4066472,
+          "wal_bytes_after": 4457872
+        },
+        {
+          "export": 205,
+          "warmup": false,
+          "begin_capacity_ms": 0.053703,
+          "insert_ms": 12.145099,
+          "commit_ms": 6.55527,
+          "total_ms": 18.754072,
+          "wal_bytes_before": 4457872,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 206,
+          "warmup": false,
+          "begin_capacity_ms": 0.045502,
+          "insert_ms": 12.095697,
+          "commit_ms": 4.434582,
+          "total_ms": 16.575781,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 721032
+        },
+        {
+          "export": 207,
+          "warmup": false,
+          "begin_capacity_ms": 0.048402,
+          "insert_ms": 18.464559,
+          "commit_ms": 4.62749,
+          "total_ms": 23.140451,
+          "wal_bytes_before": 721032,
+          "wal_bytes_after": 1067112
+        },
+        {
+          "export": 208,
+          "warmup": false,
+          "begin_capacity_ms": 0.046802,
+          "insert_ms": 14.178283,
+          "commit_ms": 5.292018,
+          "total_ms": 19.517103,
+          "wal_bytes_before": 1067112,
+          "wal_bytes_after": 1425552
+        },
+        {
+          "export": 209,
+          "warmup": false,
+          "begin_capacity_ms": 0.051702,
+          "insert_ms": 13.159241,
+          "commit_ms": 4.805898,
+          "total_ms": 18.016841,
+          "wal_bytes_before": 1425552,
+          "wal_bytes_after": 1812832
+        },
+        {
+          "export": 210,
+          "warmup": false,
+          "begin_capacity_ms": 0.196808,
+          "insert_ms": 12.939632,
+          "commit_ms": 5.259016,
+          "total_ms": 18.395456,
+          "wal_bytes_before": 1812832,
+          "wal_bytes_after": 2179512
+        },
+        {
+          "export": 211,
+          "warmup": false,
+          "begin_capacity_ms": 0.052802,
+          "insert_ms": 12.071096,
+          "commit_ms": 5.561129,
+          "total_ms": 17.685027,
+          "wal_bytes_before": 2179512,
+          "wal_bytes_after": 2513232
+        },
+        {
+          "export": 212,
+          "warmup": false,
+          "begin_capacity_ms": 0.047702,
+          "insert_ms": 11.480472,
+          "commit_ms": 5.777538,
+          "total_ms": 17.305712,
+          "wal_bytes_before": 2513232,
+          "wal_bytes_after": 2900512
+        },
+        {
+          "export": 213,
+          "warmup": false,
+          "begin_capacity_ms": 0.050202,
+          "insert_ms": 11.18286,
+          "commit_ms": 5.214114,
+          "total_ms": 16.447176,
+          "wal_bytes_before": 2900512,
+          "wal_bytes_after": 3287792
+        },
+        {
+          "export": 214,
+          "warmup": false,
+          "begin_capacity_ms": 0.052502,
+          "insert_ms": 12.1713,
+          "commit_ms": 6.435165,
+          "total_ms": 18.658967,
+          "wal_bytes_before": 3287792,
+          "wal_bytes_after": 3683312
+        },
+        {
+          "export": 215,
+          "warmup": false,
+          "begin_capacity_ms": 0.057003,
+          "insert_ms": 13.976075,
+          "commit_ms": 5.862341,
+          "total_ms": 19.895419,
+          "wal_bytes_before": 3683312,
+          "wal_bytes_after": 4054112
+        },
+        {
+          "export": 216,
+          "warmup": false,
+          "begin_capacity_ms": 0.052402,
+          "insert_ms": 12.785426,
+          "commit_ms": 12.907331,
+          "total_ms": 25.745159,
+          "wal_bytes_before": 4054112,
+          "wal_bytes_after": 4433152
+        },
+        {
+          "export": 217,
+          "warmup": false,
+          "begin_capacity_ms": 0.074903,
+          "insert_ms": 11.368868,
+          "commit_ms": 7.104092,
+          "total_ms": 18.547863,
+          "wal_bytes_before": 4433152,
+          "wal_bytes_after": 366712
+        },
+        {
+          "export": 218,
+          "warmup": false,
+          "begin_capacity_ms": 0.051702,
+          "insert_ms": 36.450699,
+          "commit_ms": 6.113752,
+          "total_ms": 42.616153,
+          "wal_bytes_before": 366712,
+          "wal_bytes_after": 733392
+        },
+        {
+          "export": 219,
+          "warmup": false,
+          "begin_capacity_ms": 0.048002,
+          "insert_ms": 14.720206,
+          "commit_ms": 5.524927,
+          "total_ms": 20.293135,
+          "wal_bytes_before": 733392,
+          "wal_bytes_after": 1095952
+        },
+        {
+          "export": 220,
+          "warmup": false,
+          "begin_capacity_ms": 0.143905,
+          "insert_ms": 15.026318,
+          "commit_ms": 5.544128,
+          "total_ms": 20.714351,
+          "wal_bytes_before": 1095952,
+          "wal_bytes_after": 1450272
+        },
+        {
+          "export": 221,
+          "warmup": false,
+          "begin_capacity_ms": 0.054902,
+          "insert_ms": 11.857488,
+          "commit_ms": 5.389721,
+          "total_ms": 17.302111,
+          "wal_bytes_before": 1450272,
+          "wal_bytes_after": 1812832
+        },
+        {
+          "export": 222,
+          "warmup": false,
+          "begin_capacity_ms": 0.048302,
+          "insert_ms": 11.270264,
+          "commit_ms": 6.176054,
+          "total_ms": 17.49462,
+          "wal_bytes_before": 1812832,
+          "wal_bytes_after": 2154792
+        },
+        {
+          "export": 223,
+          "warmup": false,
+          "begin_capacity_ms": 0.045802,
+          "insert_ms": 12.014894,
+          "commit_ms": 5.372621,
+          "total_ms": 17.433317,
+          "wal_bytes_before": 2154792,
+          "wal_bytes_after": 2529712
+        },
+        {
+          "export": 224,
+          "warmup": false,
+          "begin_capacity_ms": 0.045402,
+          "insert_ms": 12.821627,
+          "commit_ms": 5.81894,
+          "total_ms": 18.685969,
+          "wal_bytes_before": 2529712,
+          "wal_bytes_after": 2863432
+        },
+        {
+          "export": 225,
+          "warmup": false,
+          "begin_capacity_ms": 0.083903,
+          "insert_ms": 13.523556,
+          "commit_ms": 5.396022,
+          "total_ms": 19.003481,
+          "wal_bytes_before": 2863432,
+          "wal_bytes_after": 3234232
+        },
+        {
+          "export": 226,
+          "warmup": false,
+          "begin_capacity_ms": 0.050202,
+          "insert_ms": 12.190002,
+          "commit_ms": 4.402981,
+          "total_ms": 16.643185,
+          "wal_bytes_before": 3234232,
+          "wal_bytes_after": 3576192
+        },
+        {
+          "export": 227,
+          "warmup": false,
+          "begin_capacity_ms": 0.074103,
+          "insert_ms": 17.287911,
+          "commit_ms": 5.785338,
+          "total_ms": 23.147352,
+          "wal_bytes_before": 3576192,
+          "wal_bytes_after": 3975832
+        },
+        {
+          "export": 228,
+          "warmup": false,
+          "begin_capacity_ms": 0.118605,
+          "insert_ms": 16.938497,
+          "commit_ms": 15.608442,
+          "total_ms": 32.665544,
+          "wal_bytes_before": 3975832,
+          "wal_bytes_after": 4334272
+        },
+        {
+          "export": 229,
+          "warmup": false,
+          "begin_capacity_ms": 0.086404,
+          "insert_ms": 14.226185,
+          "commit_ms": 7.082091,
+          "total_ms": 21.39468,
+          "wal_bytes_before": 4334272,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 230,
+          "warmup": false,
+          "begin_capacity_ms": 0.048402,
+          "insert_ms": 13.880471,
+          "commit_ms": 5.859641,
+          "total_ms": 19.788514,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 745752
+        },
+        {
+          "export": 231,
+          "warmup": false,
+          "begin_capacity_ms": 0.057502,
+          "insert_ms": 17.485919,
+          "commit_ms": 5.316819,
+          "total_ms": 22.86024,
+          "wal_bytes_before": 745752,
+          "wal_bytes_after": 1128912
+        },
+        {
+          "export": 232,
+          "warmup": false,
+          "begin_capacity_ms": 0.049002,
+          "insert_ms": 14.379192,
+          "commit_ms": 7.922325,
+          "total_ms": 22.350519,
+          "wal_bytes_before": 1128912,
+          "wal_bytes_after": 1491472
+        },
+        {
+          "export": 233,
+          "warmup": false,
+          "begin_capacity_ms": 0.140106,
+          "insert_ms": 14.404992,
+          "commit_ms": 5.477326,
+          "total_ms": 20.022424,
+          "wal_bytes_before": 1491472,
+          "wal_bytes_after": 1854032
+        },
+        {
+          "export": 234,
+          "warmup": false,
+          "begin_capacity_ms": 0.052202,
+          "insert_ms": 13.415852,
+          "commit_ms": 6.055049,
+          "total_ms": 19.523103,
+          "wal_bytes_before": 1854032,
+          "wal_bytes_after": 2220712
+        },
+        {
+          "export": 235,
+          "warmup": false,
+          "begin_capacity_ms": 0.051902,
+          "insert_ms": 15.693746,
+          "commit_ms": 4.791397,
+          "total_ms": 20.537045,
+          "wal_bytes_before": 2220712,
+          "wal_bytes_after": 2579152
+        },
+        {
+          "export": 236,
+          "warmup": false,
+          "begin_capacity_ms": 0.047302,
+          "insert_ms": 14.216934,
+          "commit_ms": 5.328173,
+          "total_ms": 19.592409,
+          "wal_bytes_before": 2579152,
+          "wal_bytes_after": 2945832
+        },
+        {
+          "export": 237,
+          "warmup": false,
+          "begin_capacity_ms": 0.084706,
+          "insert_ms": 14.396209,
+          "commit_ms": 7.590332,
+          "total_ms": 22.071247,
+          "wal_bytes_before": 2945832,
+          "wal_bytes_after": 3300152
+        },
+        {
+          "export": 238,
+          "warmup": false,
+          "begin_capacity_ms": 0.053903,
+          "insert_ms": 15.101459,
+          "commit_ms": 5.580591,
+          "total_ms": 20.735953,
+          "wal_bytes_before": 3300152,
+          "wal_bytes_after": 3691552
+        },
+        {
+          "export": 239,
+          "warmup": false,
+          "begin_capacity_ms": 0.044503,
+          "insert_ms": 11.505907,
+          "commit_ms": 4.315302,
+          "total_ms": 15.865712,
+          "wal_bytes_before": 3691552,
+          "wal_bytes_after": 4058232
+        },
+        {
+          "export": 240,
+          "warmup": false,
+          "begin_capacity_ms": 0.045703,
+          "insert_ms": 12.390269,
+          "commit_ms": 14.541819,
+          "total_ms": 26.977791,
+          "wal_bytes_before": 4058232,
+          "wal_bytes_after": 4437272
+        },
+        {
+          "export": 241,
+          "warmup": false,
+          "begin_capacity_ms": 0.071805,
+          "insert_ms": 12.222257,
+          "commit_ms": 6.534658,
+          "total_ms": 18.82872,
+          "wal_bytes_before": 4437272,
+          "wal_bytes_after": 346112
+        },
+        {
+          "export": 242,
+          "warmup": false,
+          "begin_capacity_ms": 0.054504,
+          "insert_ms": 12.835099,
+          "commit_ms": 5.365276,
+          "total_ms": 18.254879,
+          "wal_bytes_before": 346112,
+          "wal_bytes_after": 749872
+        },
+        {
+          "export": 243,
+          "warmup": false,
+          "begin_capacity_ms": 0.055704,
+          "insert_ms": 19.376058,
+          "commit_ms": 6.513257,
+          "total_ms": 25.945019,
+          "wal_bytes_before": 749872,
+          "wal_bytes_after": 1116552
+        },
+        {
+          "export": 244,
+          "warmup": false,
+          "begin_capacity_ms": 0.052304,
+          "insert_ms": 15.022452,
+          "commit_ms": 7.535729,
+          "total_ms": 22.610485,
+          "wal_bytes_before": 1116552,
+          "wal_bytes_after": 1503832
+        },
+        {
+          "export": 245,
+          "warmup": false,
+          "begin_capacity_ms": 0.050404,
+          "insert_ms": 19.607074,
+          "commit_ms": 6.332344,
+          "total_ms": 25.989822,
+          "wal_bytes_before": 1503832,
+          "wal_bytes_after": 1874632
+        },
+        {
+          "export": 246,
+          "warmup": false,
+          "begin_capacity_ms": 0.046003,
+          "insert_ms": 16.395949,
+          "commit_ms": 6.326944,
+          "total_ms": 22.768896,
+          "wal_bytes_before": 1874632,
+          "wal_bytes_after": 2237192
+        },
+        {
+          "export": 247,
+          "warmup": false,
+          "begin_capacity_ms": 0.064205,
+          "insert_ms": 17.246708,
+          "commit_ms": 6.172133,
+          "total_ms": 23.483046,
+          "wal_bytes_before": 2237192,
+          "wal_bytes_after": 2624472
+        },
+        {
+          "export": 248,
+          "warmup": false,
+          "begin_capacity_ms": 0.065504,
+          "insert_ms": 13.707261,
+          "commit_ms": 4.539118,
+          "total_ms": 18.311883,
+          "wal_bytes_before": 2624472,
+          "wal_bytes_after": 2995272
+        },
+        {
+          "export": 249,
+          "warmup": false,
+          "begin_capacity_ms": 0.073405,
+          "insert_ms": 15.274271,
+          "commit_ms": 4.793836,
+          "total_ms": 20.141512,
+          "wal_bytes_before": 2995272,
+          "wal_bytes_after": 3361952
+        },
+        {
+          "export": 250,
+          "warmup": false,
+          "begin_capacity_ms": 0.092306,
+          "insert_ms": 21.368498,
+          "commit_ms": 6.502856,
+          "total_ms": 27.96366,
+          "wal_bytes_before": 3361952,
+          "wal_bytes_after": 3745112
+        },
+        {
+          "export": 251,
+          "warmup": false,
+          "begin_capacity_ms": 0.063904,
+          "insert_ms": 14.821239,
+          "commit_ms": 13.637656,
+          "total_ms": 28.522799,
+          "wal_bytes_before": 3745112,
+          "wal_bytes_after": 4120032
+        },
+        {
+          "export": 252,
+          "warmup": false,
+          "begin_capacity_ms": 0.112507,
+          "insert_ms": 13.885674,
+          "commit_ms": 6.456852,
+          "total_ms": 20.455033,
+          "wal_bytes_before": 4120032,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 253,
+          "warmup": false,
+          "begin_capacity_ms": 0.055603,
+          "insert_ms": 15.747904,
+          "commit_ms": 5.042054,
+          "total_ms": 20.845561,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 753992
+        },
+        {
+          "export": 254,
+          "warmup": false,
+          "begin_capacity_ms": 0.062504,
+          "insert_ms": 15.015053,
+          "commit_ms": 5.622494,
+          "total_ms": 20.700051,
+          "wal_bytes_before": 753992,
+          "wal_bytes_after": 1108312
+        },
+        {
+          "export": 255,
+          "warmup": false,
+          "begin_capacity_ms": 0.064805,
+          "insert_ms": 16.869282,
+          "commit_ms": 5.582592,
+          "total_ms": 22.516679,
+          "wal_bytes_before": 1108312,
+          "wal_bytes_after": 1474992
+        },
+        {
+          "export": 256,
+          "warmup": false,
+          "begin_capacity_ms": 0.064804,
+          "insert_ms": 15.239868,
+          "commit_ms": 4.676728,
+          "total_ms": 19.9814,
+          "wal_bytes_before": 1474992,
+          "wal_bytes_after": 1829312
+        },
+        {
+          "export": 257,
+          "warmup": false,
+          "begin_capacity_ms": 0.042603,
+          "insert_ms": 12.106549,
+          "commit_ms": 4.166292,
+          "total_ms": 16.315444,
+          "wal_bytes_before": 1829312,
+          "wal_bytes_after": 2191872
+        },
+        {
+          "export": 258,
+          "warmup": false,
+          "begin_capacity_ms": 0.041203,
+          "insert_ms": 12.399569,
+          "commit_ms": 5.082956,
+          "total_ms": 17.523728,
+          "wal_bytes_before": 2191872,
+          "wal_bytes_after": 2542072
+        },
+        {
+          "export": 259,
+          "warmup": false,
+          "begin_capacity_ms": 0.045503,
+          "insert_ms": 13.165223,
+          "commit_ms": 4.84974,
+          "total_ms": 18.060466,
+          "wal_bytes_before": 2542072,
+          "wal_bytes_after": 2941712
+        },
+        {
+          "export": 260,
+          "warmup": false,
+          "begin_capacity_ms": 0.052904,
+          "insert_ms": 13.168223,
+          "commit_ms": 4.398308,
+          "total_ms": 17.619435,
+          "wal_bytes_before": 2941712,
+          "wal_bytes_after": 3328992
+        },
+        {
+          "export": 261,
+          "warmup": false,
+          "begin_capacity_ms": 0.043203,
+          "insert_ms": 13.702461,
+          "commit_ms": 6.953687,
+          "total_ms": 20.699351,
+          "wal_bytes_before": 3328992,
+          "wal_bytes_after": 3703912
+        },
+        {
+          "export": 262,
+          "warmup": false,
+          "begin_capacity_ms": 0.511836,
+          "insert_ms": 15.533789,
+          "commit_ms": 17.101899,
+          "total_ms": 33.147524,
+          "wal_bytes_before": 3703912,
+          "wal_bytes_after": 4070592
+        },
+        {
+          "export": 263,
+          "warmup": false,
+          "begin_capacity_ms": 0.046503,
+          "insert_ms": 11.040274,
+          "commit_ms": 14.294002,
+          "total_ms": 25.380779,
+          "wal_bytes_before": 4070592,
+          "wal_bytes_after": 4449632
+        },
+        {
+          "export": 264,
+          "warmup": false,
+          "begin_capacity_ms": 0.045103,
+          "insert_ms": 13.590653,
+          "commit_ms": 6.193434,
+          "total_ms": 19.82919,
+          "wal_bytes_before": 4449632,
+          "wal_bytes_after": 395552
+        },
+        {
+          "export": 265,
+          "warmup": false,
+          "begin_capacity_ms": 0.042103,
+          "insert_ms": 12.360567,
+          "commit_ms": 4.891643,
+          "total_ms": 17.294313,
+          "wal_bytes_before": 395552,
+          "wal_bytes_after": 774592
+        },
+        {
+          "export": 266,
+          "warmup": false,
+          "begin_capacity_ms": 0.072705,
+          "insert_ms": 12.542679,
+          "commit_ms": 4.734732,
+          "total_ms": 17.350116,
+          "wal_bytes_before": 774592,
+          "wal_bytes_after": 1133032
+        },
+        {
+          "export": 267,
+          "warmup": false,
+          "begin_capacity_ms": 0.066904,
+          "insert_ms": 11.324794,
+          "commit_ms": 4.363306,
+          "total_ms": 15.755004,
+          "wal_bytes_before": 1133032,
+          "wal_bytes_after": 1507952
+        },
+        {
+          "export": 268,
+          "warmup": false,
+          "begin_capacity_ms": 0.060705,
+          "insert_ms": 15.709401,
+          "commit_ms": 5.341174,
+          "total_ms": 21.11128,
+          "wal_bytes_before": 1507952,
+          "wal_bytes_after": 1886992
+        },
+        {
+          "export": 269,
+          "warmup": false,
+          "begin_capacity_ms": 0.045703,
+          "insert_ms": 11.610114,
+          "commit_ms": 5.883412,
+          "total_ms": 17.539229,
+          "wal_bytes_before": 1886992,
+          "wal_bytes_after": 2241312
+        },
+        {
+          "export": 270,
+          "warmup": false,
+          "begin_capacity_ms": 0.067605,
+          "insert_ms": 9.954198,
+          "commit_ms": 5.304371,
+          "total_ms": 15.326174,
+          "wal_bytes_before": 2241312,
+          "wal_bytes_after": 2603872
+        },
+        {
+          "export": 271,
+          "warmup": false,
+          "begin_capacity_ms": 0.044104,
+          "insert_ms": 11.306292,
+          "commit_ms": 5.696099,
+          "total_ms": 17.046495,
+          "wal_bytes_before": 2603872,
+          "wal_bytes_after": 2974672
+        },
+        {
+          "export": 272,
+          "warmup": false,
+          "begin_capacity_ms": 0.090706,
+          "insert_ms": 17.004692,
+          "commit_ms": 6.356645,
+          "total_ms": 23.452043,
+          "wal_bytes_before": 2974672,
+          "wal_bytes_after": 3353712
+        },
+        {
+          "export": 273,
+          "warmup": false,
+          "begin_capacity_ms": 0.057604,
+          "insert_ms": 14.98455,
+          "commit_ms": 4.909244,
+          "total_ms": 19.951398,
+          "wal_bytes_before": 3353712,
+          "wal_bytes_after": 3691552
+        },
+        {
+          "export": 274,
+          "warmup": false,
+          "begin_capacity_ms": 0.064304,
+          "insert_ms": 14.329905,
+          "commit_ms": 4.70623,
+          "total_ms": 19.100439,
+          "wal_bytes_before": 3691552,
+          "wal_bytes_after": 4074712
+        },
+        {
+          "export": 275,
+          "warmup": false,
+          "begin_capacity_ms": 0.053504,
+          "insert_ms": 21.780726,
+          "commit_ms": 16.772576,
+          "total_ms": 38.606806,
+          "wal_bytes_before": 4074712,
+          "wal_bytes_after": 4441392
+        },
+        {
+          "export": 276,
+          "warmup": false,
+          "begin_capacity_ms": 0.074205,
+          "insert_ms": 10.098108,
+          "commit_ms": 8.323384,
+          "total_ms": 18.495697,
+          "wal_bytes_before": 4441392,
+          "wal_bytes_after": 358472
+        },
+        {
+          "export": 277,
+          "warmup": false,
+          "begin_capacity_ms": 0.040203,
+          "insert_ms": 11.214286,
+          "commit_ms": 5.599792,
+          "total_ms": 16.854281,
+          "wal_bytes_before": 358472,
+          "wal_bytes_after": 741632
+        },
+        {
+          "export": 278,
+          "warmup": false,
+          "begin_capacity_ms": 0.047704,
+          "insert_ms": 11.746923,
+          "commit_ms": 5.211765,
+          "total_ms": 17.006392,
+          "wal_bytes_before": 741632,
+          "wal_bytes_after": 1116552
+        },
+        {
+          "export": 279,
+          "warmup": false,
+          "begin_capacity_ms": 0.048504,
+          "insert_ms": 11.822528,
+          "commit_ms": 4.949447,
+          "total_ms": 16.820479,
+          "wal_bytes_before": 1116552,
+          "wal_bytes_after": 1474992
+        },
+        {
+          "export": 280,
+          "warmup": false,
+          "begin_capacity_ms": 0.043103,
+          "insert_ms": 16.467854,
+          "commit_ms": 5.519987,
+          "total_ms": 22.030944,
+          "wal_bytes_before": 1474992,
+          "wal_bytes_after": 1870512
+        },
+        {
+          "export": 281,
+          "warmup": false,
+          "begin_capacity_ms": 0.059304,
+          "insert_ms": 16.510958,
+          "commit_ms": 5.063554,
+          "total_ms": 21.633816,
+          "wal_bytes_before": 1870512,
+          "wal_bytes_after": 2249552
+        },
+        {
+          "export": 282,
+          "warmup": false,
+          "begin_capacity_ms": 0.047904,
+          "insert_ms": 15.503886,
+          "commit_ms": 5.171763,
+          "total_ms": 20.723553,
+          "wal_bytes_before": 2249552,
+          "wal_bytes_after": 2616232
+        },
+        {
+          "export": 283,
+          "warmup": false,
+          "begin_capacity_ms": 0.048903,
+          "insert_ms": 15.431282,
+          "commit_ms": 5.472283,
+          "total_ms": 20.952468,
+          "wal_bytes_before": 2616232,
+          "wal_bytes_after": 2974672
+        },
+        {
+          "export": 284,
+          "warmup": false,
+          "begin_capacity_ms": 0.048103,
+          "insert_ms": 15.842211,
+          "commit_ms": 5.42168,
+          "total_ms": 21.311994,
+          "wal_bytes_before": 2974672,
+          "wal_bytes_after": 3333112
+        },
+        {
+          "export": 285,
+          "warmup": false,
+          "begin_capacity_ms": 0.045303,
+          "insert_ms": 17.1249,
+          "commit_ms": 6.600263,
+          "total_ms": 23.770466,
+          "wal_bytes_before": 3333112,
+          "wal_bytes_after": 3716272
+        },
+        {
+          "export": 286,
+          "warmup": false,
+          "begin_capacity_ms": 0.060804,
+          "insert_ms": 15.11216,
+          "commit_ms": 5.199764,
+          "total_ms": 20.372728,
+          "wal_bytes_before": 3716272,
+          "wal_bytes_after": 4074712
+        },
+        {
+          "export": 287,
+          "warmup": false,
+          "begin_capacity_ms": 0.057104,
+          "insert_ms": 18.378988,
+          "commit_ms": 14.54252,
+          "total_ms": 32.978612,
+          "wal_bytes_before": 4074712,
+          "wal_bytes_after": 4461992
+        },
+        {
+          "export": 288,
+          "warmup": false,
+          "begin_capacity_ms": 0.072105,
+          "insert_ms": 11.541209,
+          "commit_ms": 5.722901,
+          "total_ms": 17.336215,
+          "wal_bytes_before": 4461992,
+          "wal_bytes_after": 329632
+        },
+        {
+          "export": 289,
+          "warmup": false,
+          "begin_capacity_ms": 0.089206,
+          "insert_ms": 12.453473,
+          "commit_ms": 5.176863,
+          "total_ms": 17.719542,
+          "wal_bytes_before": 329632,
+          "wal_bytes_after": 716912
+        },
+        {
+          "export": 290,
+          "warmup": false,
+          "begin_capacity_ms": 0.047903,
+          "insert_ms": 13.41054,
+          "commit_ms": 5.269869,
+          "total_ms": 18.728312,
+          "wal_bytes_before": 716912,
+          "wal_bytes_after": 1050632
+        },
+        {
+          "export": 291,
+          "warmup": false,
+          "begin_capacity_ms": 0.044903,
+          "insert_ms": 12.178654,
+          "commit_ms": 4.477714,
+          "total_ms": 16.701271,
+          "wal_bytes_before": 1050632,
+          "wal_bytes_after": 1429672
+        },
+        {
+          "export": 292,
+          "warmup": false,
+          "begin_capacity_ms": 0.040503,
+          "insert_ms": 11.27379,
+          "commit_ms": 4.71313,
+          "total_ms": 16.027423,
+          "wal_bytes_before": 1429672,
+          "wal_bytes_after": 1783992
+        },
+        {
+          "export": 293,
+          "warmup": false,
+          "begin_capacity_ms": 0.043203,
+          "insert_ms": 12.069947,
+          "commit_ms": 5.171762,
+          "total_ms": 17.284912,
+          "wal_bytes_before": 1783992,
+          "wal_bytes_after": 2154792
+        },
+        {
+          "export": 294,
+          "warmup": false,
+          "begin_capacity_ms": 0.056504,
+          "insert_ms": 14.037284,
+          "commit_ms": 13.654657,
+          "total_ms": 27.748445,
+          "wal_bytes_before": 2154792,
+          "wal_bytes_after": 2542072
+        },
+        {
+          "export": 295,
+          "warmup": false,
+          "begin_capacity_ms": 0.050303,
+          "insert_ms": 14.622825,
+          "commit_ms": 5.251368,
+          "total_ms": 19.924496,
+          "wal_bytes_before": 2542072,
+          "wal_bytes_after": 2925232
+        },
+        {
+          "export": 296,
+          "warmup": false,
+          "begin_capacity_ms": 0.062905,
+          "insert_ms": 16.419051,
+          "commit_ms": 5.182763,
+          "total_ms": 21.664719,
+          "wal_bytes_before": 2925232,
+          "wal_bytes_after": 3296032
+        },
+        {
+          "export": 297,
+          "warmup": false,
+          "begin_capacity_ms": 0.076805,
+          "insert_ms": 15.26597,
+          "commit_ms": 5.344275,
+          "total_ms": 20.68705,
+          "wal_bytes_before": 3296032,
+          "wal_bytes_after": 3716272
+        },
+        {
+          "export": 298,
+          "warmup": false,
+          "begin_capacity_ms": 0.052803,
+          "insert_ms": 14.511817,
+          "commit_ms": 5.201265,
+          "total_ms": 19.765885,
+          "wal_bytes_before": 3716272,
+          "wal_bytes_after": 4074712
+        },
+        {
+          "export": 299,
+          "warmup": false,
+          "begin_capacity_ms": 0.046103,
+          "insert_ms": 16.891284,
+          "commit_ms": 14.914245,
+          "total_ms": 31.851632,
+          "wal_bytes_before": 4074712,
+          "wal_bytes_after": 4445512
+        },
+        {
+          "export": 300,
+          "warmup": false,
+          "begin_capacity_ms": 0.058404,
+          "insert_ms": 12.928306,
+          "commit_ms": 6.341145,
+          "total_ms": 19.327855,
+          "wal_bytes_before": 4445512,
+          "wal_bytes_after": 383192
+        },
+        {
+          "export": 301,
+          "warmup": false,
+          "begin_capacity_ms": 0.133309,
+          "insert_ms": 12.570781,
+          "commit_ms": 4.789936,
+          "total_ms": 17.494026,
+          "wal_bytes_before": 383192,
+          "wal_bytes_after": 741632
+        },
+        {
+          "export": 302,
+          "warmup": false,
+          "begin_capacity_ms": 0.044903,
+          "insert_ms": 12.493276,
+          "commit_ms": 4.980449,
+          "total_ms": 17.518628,
+          "wal_bytes_before": 741632,
+          "wal_bytes_after": 1112432
+        },
+        {
+          "export": 303,
+          "warmup": false,
+          "begin_capacity_ms": 0.064005,
+          "insert_ms": 15.423281,
+          "commit_ms": 5.594192,
+          "total_ms": 21.081478,
+          "wal_bytes_before": 1112432,
+          "wal_bytes_after": 1462632
+        },
+        {
+          "export": 304,
+          "warmup": false,
+          "begin_capacity_ms": 0.047003,
+          "insert_ms": 16.283942,
+          "commit_ms": 6.411749,
+          "total_ms": 22.742694,
+          "wal_bytes_before": 1462632,
+          "wal_bytes_after": 1821072
+        },
+        {
+          "export": 305,
+          "warmup": false,
+          "begin_capacity_ms": 0.069605,
+          "insert_ms": 12.223356,
+          "commit_ms": 6.630965,
+          "total_ms": 18.923926,
+          "wal_bytes_before": 1821072,
+          "wal_bytes_after": 2167152
+        },
+        {
+          "export": 306,
+          "warmup": false,
+          "begin_capacity_ms": 0.068305,
+          "insert_ms": 14.13399,
+          "commit_ms": 5.668498,
+          "total_ms": 19.870793,
+          "wal_bytes_before": 2167152,
+          "wal_bytes_after": 2542072
+        },
+        {
+          "export": 307,
+          "warmup": false,
+          "begin_capacity_ms": 0.050603,
+          "insert_ms": 12.390569,
+          "commit_ms": 5.042553,
+          "total_ms": 17.483725,
+          "wal_bytes_before": 2542072,
+          "wal_bytes_after": 2892272
+        },
+        {
+          "export": 308,
+          "warmup": false,
+          "begin_capacity_ms": 0.041703,
+          "insert_ms": 12.377667,
+          "commit_ms": 5.362976,
+          "total_ms": 17.782346,
+          "wal_bytes_before": 2892272,
+          "wal_bytes_after": 3258952
+        },
+        {
+          "export": 309,
+          "warmup": false,
+          "begin_capacity_ms": 0.046203,
+          "insert_ms": 13.469744,
+          "commit_ms": 5.140761,
+          "total_ms": 18.656708,
+          "wal_bytes_before": 3258952,
+          "wal_bytes_after": 3609152
+        },
+        {
+          "export": 310,
+          "warmup": false,
+          "begin_capacity_ms": 0.058804,
+          "insert_ms": 15.190264,
+          "commit_ms": 5.313973,
+          "total_ms": 20.563041,
+          "wal_bytes_before": 3609152,
+          "wal_bytes_after": 3992312
+        },
+        {
+          "export": 311,
+          "warmup": false,
+          "begin_capacity_ms": 0.052903,
+          "insert_ms": 11.98164,
+          "commit_ms": 14.932547,
+          "total_ms": 26.96709,
+          "wal_bytes_before": 3992312,
+          "wal_bytes_after": 4358992
+        },
+        {
+          "export": 312,
+          "warmup": false,
+          "begin_capacity_ms": 0.046403,
+          "insert_ms": 12.310163,
+          "commit_ms": 7.787046,
+          "total_ms": 20.143612,
+          "wal_bytes_before": 4358992,
+          "wal_bytes_after": 370832
+        },
+        {
+          "export": 313,
+          "warmup": false,
+          "begin_capacity_ms": 0.048404,
+          "insert_ms": 14.383008,
+          "commit_ms": 5.98482,
+          "total_ms": 20.416232,
+          "wal_bytes_before": 370832,
+          "wal_bytes_after": 741632
+        },
+        {
+          "export": 314,
+          "warmup": false,
+          "begin_capacity_ms": 0.088306,
+          "insert_ms": 12.387668,
+          "commit_ms": 6.567561,
+          "total_ms": 19.043535,
+          "wal_bytes_before": 741632,
+          "wal_bytes_after": 1095952
+        },
+        {
+          "export": 315,
+          "warmup": false,
+          "begin_capacity_ms": 0.048204,
+          "insert_ms": 12.261359,
+          "commit_ms": 6.219136,
+          "total_ms": 18.528699,
+          "wal_bytes_before": 1095952,
+          "wal_bytes_after": 1483232
+        },
+        {
+          "export": 316,
+          "warmup": false,
+          "begin_capacity_ms": 0.050203,
+          "insert_ms": 11.440302,
+          "commit_ms": 5.338574,
+          "total_ms": 16.829079,
+          "wal_bytes_before": 1483232,
+          "wal_bytes_after": 1833432
+        },
+        {
+          "export": 317,
+          "warmup": false,
+          "begin_capacity_ms": 0.046303,
+          "insert_ms": 12.726492,
+          "commit_ms": 5.694,
+          "total_ms": 18.466795,
+          "wal_bytes_before": 1833432,
+          "wal_bytes_after": 2220712
+        },
+        {
+          "export": 318,
+          "warmup": false,
+          "begin_capacity_ms": 0.057204,
+          "insert_ms": 12.8386,
+          "commit_ms": 4.885442,
+          "total_ms": 17.781246,
+          "wal_bytes_before": 2220712,
+          "wal_bytes_after": 2570912
+        },
+        {
+          "export": 319,
+          "warmup": false,
+          "begin_capacity_ms": 0.040503,
+          "insert_ms": 13.885673,
+          "commit_ms": 5.84921,
+          "total_ms": 19.775386,
+          "wal_bytes_before": 2570912,
+          "wal_bytes_after": 2970552
+        },
+        {
+          "export": 320,
+          "warmup": false,
+          "begin_capacity_ms": 0.043803,
+          "insert_ms": 15.82661,
+          "commit_ms": 5.542388,
+          "total_ms": 21.412801,
+          "wal_bytes_before": 2970552,
+          "wal_bytes_after": 3328992
+        },
+        {
+          "export": 321,
+          "warmup": false,
+          "begin_capacity_ms": 0.056304,
+          "insert_ms": 17.565731,
+          "commit_ms": 5.637895,
+          "total_ms": 23.25993,
+          "wal_bytes_before": 3328992,
+          "wal_bytes_after": 3699792
+        },
+        {
+          "export": 322,
+          "warmup": false,
+          "begin_capacity_ms": 0.043003,
+          "insert_ms": 16.54206,
+          "commit_ms": 5.00455,
+          "total_ms": 21.589613,
+          "wal_bytes_before": 3699792,
+          "wal_bytes_after": 4058232
+        },
+        {
+          "export": 323,
+          "warmup": false,
+          "begin_capacity_ms": 0.043103,
+          "insert_ms": 13.896474,
+          "commit_ms": 14.244398,
+          "total_ms": 28.183975,
+          "wal_bytes_before": 4058232,
+          "wal_bytes_after": 4453752
+        },
+        {
+          "export": 324,
+          "warmup": false,
+          "begin_capacity_ms": 0.075706,
+          "insert_ms": 15.439282,
+          "commit_ms": 7.715141,
+          "total_ms": 23.230129,
+          "wal_bytes_before": 4453752,
+          "wal_bytes_after": 337872
+        },
+        {
+          "export": 325,
+          "warmup": false,
+          "begin_capacity_ms": 0.041803,
+          "insert_ms": 11.105878,
+          "commit_ms": 4.69673,
+          "total_ms": 15.844411,
+          "wal_bytes_before": 337872,
+          "wal_bytes_after": 729272
+        },
+        {
+          "export": 326,
+          "warmup": false,
+          "begin_capacity_ms": 0.038903,
+          "insert_ms": 11.445002,
+          "commit_ms": 4.860341,
+          "total_ms": 16.344246,
+          "wal_bytes_before": 729272,
+          "wal_bytes_after": 1067112
+        },
+        {
+          "export": 327,
+          "warmup": false,
+          "begin_capacity_ms": 0.042302,
+          "insert_ms": 11.759025,
+          "commit_ms": 5.086656,
+          "total_ms": 16.887983,
+          "wal_bytes_before": 1067112,
+          "wal_bytes_after": 1425552
+        },
+        {
+          "export": 328,
+          "warmup": false,
+          "begin_capacity_ms": 0.040403,
+          "insert_ms": 15.064656,
+          "commit_ms": 5.518786,
+          "total_ms": 20.623845,
+          "wal_bytes_before": 1425552,
+          "wal_bytes_after": 1796352
+        },
+        {
+          "export": 329,
+          "warmup": false,
+          "begin_capacity_ms": 0.14161,
+          "insert_ms": 11.991341,
+          "commit_ms": 6.42455,
+          "total_ms": 18.557501,
+          "wal_bytes_before": 1796352,
+          "wal_bytes_after": 2171272
+        },
+        {
+          "export": 330,
+          "warmup": false,
+          "begin_capacity_ms": 0.067905,
+          "insert_ms": 13.597153,
+          "commit_ms": 5.85021,
+          "total_ms": 19.515268,
+          "wal_bytes_before": 2171272,
+          "wal_bytes_after": 2537952
+        },
+        {
+          "export": 331,
+          "warmup": false,
+          "begin_capacity_ms": 0.059104,
+          "insert_ms": 12.26786,
+          "commit_ms": 4.756133,
+          "total_ms": 17.083097,
+          "wal_bytes_before": 2537952,
+          "wal_bytes_after": 2888152
+        },
+        {
+          "export": 332,
+          "warmup": false,
+          "begin_capacity_ms": 0.063204,
+          "insert_ms": 10.103909,
+          "commit_ms": 5.767104,
+          "total_ms": 15.934217,
+          "wal_bytes_before": 2888152,
+          "wal_bytes_after": 3267192
+        },
+        {
+          "export": 333,
+          "warmup": false,
+          "begin_capacity_ms": 0.132809,
+          "insert_ms": 12.833699,
+          "commit_ms": 5.924616,
+          "total_ms": 18.891124,
+          "wal_bytes_before": 3267192,
+          "wal_bytes_after": 3629752
+        },
+        {
+          "export": 334,
+          "warmup": false,
+          "begin_capacity_ms": 0.047903,
+          "insert_ms": 12.991411,
+          "commit_ms": 5.916114,
+          "total_ms": 18.955428,
+          "wal_bytes_before": 3629752,
+          "wal_bytes_after": 4012912
+        },
+        {
+          "export": 335,
+          "warmup": false,
+          "begin_capacity_ms": 0.047003,
+          "insert_ms": 15.189365,
+          "commit_ms": 14.187294,
+          "total_ms": 29.423662,
+          "wal_bytes_before": 4012912,
+          "wal_bytes_after": 4371352
+        },
+        {
+          "export": 336,
+          "warmup": false,
+          "begin_capacity_ms": 0.079505,
+          "insert_ms": 14.172494,
+          "commit_ms": 9.732282,
+          "total_ms": 23.984281,
+          "wal_bytes_before": 4371352,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 337,
+          "warmup": false,
+          "begin_capacity_ms": 0.050503,
+          "insert_ms": 17.818049,
+          "commit_ms": 5.877212,
+          "total_ms": 23.745764,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 729272
+        },
+        {
+          "export": 338,
+          "warmup": false,
+          "begin_capacity_ms": 0.074305,
+          "insert_ms": 16.150232,
+          "commit_ms": 6.111029,
+          "total_ms": 22.335566,
+          "wal_bytes_before": 729272,
+          "wal_bytes_after": 1104192
+        },
+        {
+          "export": 339,
+          "warmup": false,
+          "begin_capacity_ms": 0.044103,
+          "insert_ms": 15.053055,
+          "commit_ms": 5.799207,
+          "total_ms": 20.896365,
+          "wal_bytes_before": 1104192,
+          "wal_bytes_after": 1470872
+        },
+        {
+          "export": 340,
+          "warmup": false,
+          "begin_capacity_ms": 0.047303,
+          "insert_ms": 14.891544,
+          "commit_ms": 9.27425,
+          "total_ms": 24.213097,
+          "wal_bytes_before": 1470872,
+          "wal_bytes_after": 1886992
+        },
+        {
+          "export": 341,
+          "warmup": false,
+          "begin_capacity_ms": 0.174513,
+          "insert_ms": 23.961379,
+          "commit_ms": 7.719541,
+          "total_ms": 31.855433,
+          "wal_bytes_before": 1886992,
+          "wal_bytes_after": 2241312
+        },
+        {
+          "export": 342,
+          "warmup": false,
+          "begin_capacity_ms": 0.084406,
+          "insert_ms": 23.022714,
+          "commit_ms": 7.811747,
+          "total_ms": 30.918867,
+          "wal_bytes_before": 2241312,
+          "wal_bytes_after": 2653312
+        },
+        {
+          "export": 343,
+          "warmup": false,
+          "begin_capacity_ms": 0.29032,
+          "insert_ms": 19.649678,
+          "commit_ms": 6.035823,
+          "total_ms": 25.975821,
+          "wal_bytes_before": 2653312,
+          "wal_bytes_after": 3011752
+        },
+        {
+          "export": 344,
+          "warmup": false,
+          "begin_capacity_ms": 0.049603,
+          "insert_ms": 16.740574,
+          "commit_ms": 6.973489,
+          "total_ms": 23.763666,
+          "wal_bytes_before": 3011752,
+          "wal_bytes_after": 3407272
+        },
+        {
+          "export": 345,
+          "warmup": false,
+          "begin_capacity_ms": 0.074105,
+          "insert_ms": 19.731083,
+          "commit_ms": 5.175363,
+          "total_ms": 24.980551,
+          "wal_bytes_before": 3407272,
+          "wal_bytes_after": 3757472
+        },
+        {
+          "export": 346,
+          "warmup": false,
+          "begin_capacity_ms": 0.050903,
+          "insert_ms": 14.646427,
+          "commit_ms": 15.113659,
+          "total_ms": 29.810989,
+          "wal_bytes_before": 3757472,
+          "wal_bytes_after": 4120032
+        },
+        {
+          "export": 347,
+          "warmup": false,
+          "begin_capacity_ms": 0.087506,
+          "insert_ms": 20.487436,
+          "commit_ms": 10.039604,
+          "total_ms": 30.614546,
+          "wal_bytes_before": 4120032,
+          "wal_bytes_after": 358472
+        },
+        {
+          "export": 348,
+          "warmup": false,
+          "begin_capacity_ms": 0.061504,
+          "insert_ms": 20.995972,
+          "commit_ms": 5.557189,
+          "total_ms": 26.614665,
+          "wal_bytes_before": 358472,
+          "wal_bytes_after": 758112
+        },
+        {
+          "export": 349,
+          "warmup": false,
+          "begin_capacity_ms": 0.074105,
+          "insert_ms": 21.477006,
+          "commit_ms": 7.129,
+          "total_ms": 28.680111,
+          "wal_bytes_before": 758112,
+          "wal_bytes_after": 1137152
+        },
+        {
+          "export": 350,
+          "warmup": false,
+          "begin_capacity_ms": 0.055404,
+          "insert_ms": 19.916596,
+          "commit_ms": 6.27654,
+          "total_ms": 26.24854,
+          "wal_bytes_before": 1137152,
+          "wal_bytes_after": 1553272
+        },
+        {
+          "export": 351,
+          "warmup": false,
+          "begin_capacity_ms": 0.065105,
+          "insert_ms": 16.41205,
+          "commit_ms": 5.444382,
+          "total_ms": 21.921537,
+          "wal_bytes_before": 1553272,
+          "wal_bytes_after": 1919952
+        },
+        {
+          "export": 352,
+          "warmup": false,
+          "begin_capacity_ms": 0.066605,
+          "insert_ms": 15.155462,
+          "commit_ms": 6.194235,
+          "total_ms": 21.416302,
+          "wal_bytes_before": 1919952,
+          "wal_bytes_after": 2298992
+        },
+        {
+          "export": 353,
+          "warmup": false,
+          "begin_capacity_ms": 0.050003,
+          "insert_ms": 15.292072,
+          "commit_ms": 5.071155,
+          "total_ms": 20.41323,
+          "wal_bytes_before": 2298992,
+          "wal_bytes_after": 2694512
+        },
+        {
+          "export": 354,
+          "warmup": false,
+          "begin_capacity_ms": 0.057404,
+          "insert_ms": 14.067986,
+          "commit_ms": 5.586891,
+          "total_ms": 19.712281,
+          "wal_bytes_before": 2694512,
+          "wal_bytes_after": 3085912
+        },
+        {
+          "export": 355,
+          "warmup": false,
+          "begin_capacity_ms": 0.052604,
+          "insert_ms": 15.721602,
+          "commit_ms": 5.85461,
+          "total_ms": 21.628816,
+          "wal_bytes_before": 3085912,
+          "wal_bytes_after": 3473192
+        },
+        {
+          "export": 356,
+          "warmup": false,
+          "begin_capacity_ms": 0.060505,
+          "insert_ms": 13.489645,
+          "commit_ms": 5.122159,
+          "total_ms": 18.672309,
+          "wal_bytes_before": 3473192,
+          "wal_bytes_after": 3806912
+        },
+        {
+          "export": 357,
+          "warmup": false,
+          "begin_capacity_ms": 0.065905,
+          "insert_ms": 16.282641,
+          "commit_ms": 15.998022,
+          "total_ms": 32.346568,
+          "wal_bytes_before": 3806912,
+          "wal_bytes_after": 4194192
+        },
+        {
+          "export": 358,
+          "warmup": false,
+          "begin_capacity_ms": 0.083606,
+          "insert_ms": 16.96929,
+          "commit_ms": 8.765114,
+          "total_ms": 25.81801,
+          "wal_bytes_before": 4194192,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 359,
+          "warmup": false,
+          "begin_capacity_ms": 0.067905,
+          "insert_ms": 13.400239,
+          "commit_ms": 7.519127,
+          "total_ms": 20.987271,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 729272
+        },
+        {
+          "export": 360,
+          "warmup": false,
+          "begin_capacity_ms": 0.065705,
+          "insert_ms": 19.942898,
+          "commit_ms": 6.13373,
+          "total_ms": 26.142333,
+          "wal_bytes_before": 729272,
+          "wal_bytes_after": 1116552
+        },
+        {
+          "export": 361,
+          "warmup": false,
+          "begin_capacity_ms": 0.066305,
+          "insert_ms": 18.018063,
+          "commit_ms": 6.240337,
+          "total_ms": 24.324705,
+          "wal_bytes_before": 1116552,
+          "wal_bytes_after": 1487352
+        },
+        {
+          "export": 362,
+          "warmup": false,
+          "begin_capacity_ms": 0.045503,
+          "insert_ms": 17.290112,
+          "commit_ms": 5.718601,
+          "total_ms": 23.054216,
+          "wal_bytes_before": 1487352,
+          "wal_bytes_after": 1874632
+        },
+        {
+          "export": 363,
+          "warmup": false,
+          "begin_capacity_ms": 0.073505,
+          "insert_ms": 19.731983,
+          "commit_ms": 7.260309,
+          "total_ms": 27.065797,
+          "wal_bytes_before": 1874632,
+          "wal_bytes_after": 2228952
+        },
+        {
+          "export": 364,
+          "warmup": false,
+          "begin_capacity_ms": 0.048303,
+          "insert_ms": 14.214996,
+          "commit_ms": 4.881943,
+          "total_ms": 19.145242,
+          "wal_bytes_before": 2228952,
+          "wal_bytes_after": 2599752
+        },
+        {
+          "export": 365,
+          "warmup": false,
+          "begin_capacity_ms": 0.045604,
+          "insert_ms": 12.927506,
+          "commit_ms": 4.636425,
+          "total_ms": 17.609535,
+          "wal_bytes_before": 2599752,
+          "wal_bytes_after": 3011752
+        },
+        {
+          "export": 366,
+          "warmup": false,
+          "begin_capacity_ms": 0.047403,
+          "insert_ms": 15.97552,
+          "commit_ms": 4.71033,
+          "total_ms": 20.733253,
+          "wal_bytes_before": 3011752,
+          "wal_bytes_after": 3382552
+        },
+        {
+          "export": 367,
+          "warmup": false,
+          "begin_capacity_ms": 0.044903,
+          "insert_ms": 14.404709,
+          "commit_ms": 5.436581,
+          "total_ms": 19.886193,
+          "wal_bytes_before": 3382552,
+          "wal_bytes_after": 3732752
+        },
+        {
+          "export": 368,
+          "warmup": false,
+          "begin_capacity_ms": 0.131109,
+          "insert_ms": 13.791167,
+          "commit_ms": 7.026293,
+          "total_ms": 20.948569,
+          "wal_bytes_before": 3732752,
+          "wal_bytes_after": 4099432
+        },
+        {
+          "export": 369,
+          "warmup": false,
+          "begin_capacity_ms": 0.115808,
+          "insert_ms": 17.733443,
+          "commit_ms": 18.492596,
+          "total_ms": 36.341847,
+          "wal_bytes_before": 4099432,
+          "wal_bytes_after": 4466112
+        },
+        {
+          "export": 370,
+          "warmup": false,
+          "begin_capacity_ms": 0.093707,
+          "insert_ms": 21.942538,
+          "commit_ms": 9.101438,
+          "total_ms": 31.137683,
+          "wal_bytes_before": 4466112,
+          "wal_bytes_after": 370832
+        },
+        {
+          "export": 371,
+          "warmup": false,
+          "begin_capacity_ms": 0.098607,
+          "insert_ms": 16.492656,
+          "commit_ms": 5.84891,
+          "total_ms": 22.440173,
+          "wal_bytes_before": 370832,
+          "wal_bytes_after": 716912
+        },
+        {
+          "export": 372,
+          "warmup": false,
+          "begin_capacity_ms": 0.048604,
+          "insert_ms": 19.110139,
+          "commit_ms": 7.216606,
+          "total_ms": 26.375349,
+          "wal_bytes_before": 716912,
+          "wal_bytes_after": 1112432
+        },
+        {
+          "export": 373,
+          "warmup": false,
+          "begin_capacity_ms": 0.045403,
+          "insert_ms": 13.145121,
+          "commit_ms": 4.640626,
+          "total_ms": 17.83115,
+          "wal_bytes_before": 1112432,
+          "wal_bytes_after": 1446152
+        },
+        {
+          "export": 374,
+          "warmup": false,
+          "begin_capacity_ms": 0.044704,
+          "insert_ms": 14.352906,
+          "commit_ms": 5.376476,
+          "total_ms": 19.774086,
+          "wal_bytes_before": 1446152,
+          "wal_bytes_after": 1841672
+        },
+        {
+          "export": 375,
+          "warmup": false,
+          "begin_capacity_ms": 0.046304,
+          "insert_ms": 14.240098,
+          "commit_ms": 5.338674,
+          "total_ms": 19.625076,
+          "wal_bytes_before": 1841672,
+          "wal_bytes_after": 2191872
+        },
+        {
+          "export": 376,
+          "warmup": false,
+          "begin_capacity_ms": 0.060204,
+          "insert_ms": 14.425812,
+          "commit_ms": 5.303071,
+          "total_ms": 19.789087,
+          "wal_bytes_before": 2191872,
+          "wal_bytes_after": 2550312
+        },
+        {
+          "export": 377,
+          "warmup": false,
+          "begin_capacity_ms": 0.097606,
+          "insert_ms": 16.143332,
+          "commit_ms": 5.292271,
+          "total_ms": 21.533209,
+          "wal_bytes_before": 2550312,
+          "wal_bytes_after": 2896392
+        },
+        {
+          "export": 378,
+          "warmup": false,
+          "begin_capacity_ms": 0.055204,
+          "insert_ms": 16.101129,
+          "commit_ms": 5.820908,
+          "total_ms": 21.977241,
+          "wal_bytes_before": 2896392,
+          "wal_bytes_after": 3271312
+        },
+        {
+          "export": 379,
+          "warmup": false,
+          "begin_capacity_ms": 0.052403,
+          "insert_ms": 13.643657,
+          "commit_ms": 4.808537,
+          "total_ms": 18.504597,
+          "wal_bytes_before": 3271312,
+          "wal_bytes_after": 3654472
+        },
+        {
+          "export": 380,
+          "warmup": false,
+          "begin_capacity_ms": 0.050603,
+          "insert_ms": 14.627125,
+          "commit_ms": 4.733632,
+          "total_ms": 19.41136,
+          "wal_bytes_before": 3654472,
+          "wal_bytes_after": 4033512
+        },
+        {
+          "export": 381,
+          "warmup": false,
+          "begin_capacity_ms": 0.061004,
+          "insert_ms": 18.951528,
+          "commit_ms": 35.014454,
+          "total_ms": 54.026986,
+          "wal_bytes_before": 4033512,
+          "wal_bytes_after": 4408432
+        },
+        {
+          "export": 382,
+          "warmup": false,
+          "begin_capacity_ms": 0.080006,
+          "insert_ms": 15.948218,
+          "commit_ms": 11.431701,
+          "total_ms": 27.459925,
+          "wal_bytes_before": 4408432,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 383,
+          "warmup": false,
+          "begin_capacity_ms": 0.055204,
+          "insert_ms": 15.625695,
+          "commit_ms": 6.818778,
+          "total_ms": 22.499677,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 753992
+        },
+        {
+          "export": 384,
+          "warmup": false,
+          "begin_capacity_ms": 0.069205,
+          "insert_ms": 24.158593,
+          "commit_ms": 7.456823,
+          "total_ms": 31.684621,
+          "wal_bytes_before": 753992,
+          "wal_bytes_after": 1149512
+        },
+        {
+          "export": 385,
+          "warmup": false,
+          "begin_capacity_ms": 0.082405,
+          "insert_ms": 25.052856,
+          "commit_ms": 8.827319,
+          "total_ms": 33.96258,
+          "wal_bytes_before": 1149512,
+          "wal_bytes_after": 1545032
+        },
+        {
+          "export": 386,
+          "warmup": false,
+          "begin_capacity_ms": 0.128609,
+          "insert_ms": 16.299442,
+          "commit_ms": 5.941617,
+          "total_ms": 22.369668,
+          "wal_bytes_before": 1545032,
+          "wal_bytes_after": 1924072
+        },
+        {
+          "export": 387,
+          "warmup": false,
+          "begin_capacity_ms": 0.089407,
+          "insert_ms": 22.321964,
+          "commit_ms": 7.754744,
+          "total_ms": 30.166115,
+          "wal_bytes_before": 1924072,
+          "wal_bytes_after": 2311352
+        },
+        {
+          "export": 388,
+          "warmup": false,
+          "begin_capacity_ms": 0.082106,
+          "insert_ms": 22.356967,
+          "commit_ms": 14.075487,
+          "total_ms": 36.51456,
+          "wal_bytes_before": 2311352,
+          "wal_bytes_after": 2719232
+        },
+        {
+          "export": 389,
+          "warmup": false,
+          "begin_capacity_ms": 0.068805,
+          "insert_ms": 32.087249,
+          "commit_ms": 6.70427,
+          "total_ms": 38.860324,
+          "wal_bytes_before": 2719232,
+          "wal_bytes_after": 3094152
+        },
+        {
+          "export": 390,
+          "warmup": false,
+          "begin_capacity_ms": 0.069004,
+          "insert_ms": 27.983662,
+          "commit_ms": 5.56139,
+          "total_ms": 33.614056,
+          "wal_bytes_before": 3094152,
+          "wal_bytes_after": 3464952
+        },
+        {
+          "export": 391,
+          "warmup": false,
+          "begin_capacity_ms": 0.060104,
+          "insert_ms": 25.95852,
+          "commit_ms": 6.804077,
+          "total_ms": 32.822701,
+          "wal_bytes_before": 3464952,
+          "wal_bytes_after": 3856352
+        },
+        {
+          "export": 392,
+          "warmup": false,
+          "begin_capacity_ms": 0.081405,
+          "insert_ms": 18.911126,
+          "commit_ms": 17.069596,
+          "total_ms": 36.062127,
+          "wal_bytes_before": 3856352,
+          "wal_bytes_after": 4239512
+        },
+        {
+          "export": 393,
+          "warmup": false,
+          "begin_capacity_ms": 0.077106,
+          "insert_ms": 20.568241,
+          "commit_ms": 11.887234,
+          "total_ms": 32.532581,
+          "wal_bytes_before": 4239512,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 394,
+          "warmup": false,
+          "begin_capacity_ms": 0.082906,
+          "insert_ms": 20.584442,
+          "commit_ms": 7.41162,
+          "total_ms": 28.078968,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 766352
+        },
+        {
+          "export": 395,
+          "warmup": false,
+          "begin_capacity_ms": 0.090606,
+          "insert_ms": 19.532969,
+          "commit_ms": 7.945057,
+          "total_ms": 27.568632,
+          "wal_bytes_before": 766352,
+          "wal_bytes_after": 1120672
+        },
+        {
+          "export": 396,
+          "warmup": false,
+          "begin_capacity_ms": 0.081505,
+          "insert_ms": 17.517228,
+          "commit_ms": 4.606923,
+          "total_ms": 22.205656,
+          "wal_bytes_before": 1120672,
+          "wal_bytes_after": 1495592
+        },
+        {
+          "export": 397,
+          "warmup": false,
+          "begin_capacity_ms": 0.067405,
+          "insert_ms": 15.956918,
+          "commit_ms": 5.087957,
+          "total_ms": 21.11228,
+          "wal_bytes_before": 1495592,
+          "wal_bytes_after": 1866392
+        },
+        {
+          "export": 398,
+          "warmup": false,
+          "begin_capacity_ms": 0.052804,
+          "insert_ms": 20.048805,
+          "commit_ms": 7.742243,
+          "total_ms": 27.843852,
+          "wal_bytes_before": 1866392,
+          "wal_bytes_after": 2224832
+        },
+        {
+          "export": 399,
+          "warmup": false,
+          "begin_capacity_ms": 0.078905,
+          "insert_ms": 18.809319,
+          "commit_ms": 7.396818,
+          "total_ms": 26.285042,
+          "wal_bytes_before": 2224832,
+          "wal_bytes_after": 2612112
+        },
+        {
+          "export": 400,
+          "warmup": false,
+          "begin_capacity_ms": 0.075806,
+          "insert_ms": 17.402119,
+          "commit_ms": 5.55359,
+          "total_ms": 23.031515,
+          "wal_bytes_before": 2612112,
+          "wal_bytes_after": 2982912
+        },
+        {
+          "export": 401,
+          "warmup": false,
+          "begin_capacity_ms": 0.061104,
+          "insert_ms": 19.616475,
+          "commit_ms": 10.254019,
+          "total_ms": 29.931598,
+          "wal_bytes_before": 2982912,
+          "wal_bytes_after": 3361952
+        },
+        {
+          "export": 402,
+          "warmup": false,
+          "begin_capacity_ms": 0.077005,
+          "insert_ms": 25.003653,
+          "commit_ms": 9.008531,
+          "total_ms": 34.089189,
+          "wal_bytes_before": 3361952,
+          "wal_bytes_after": 3724512
+        },
+        {
+          "export": 403,
+          "warmup": false,
+          "begin_capacity_ms": 0.089206,
+          "insert_ms": 21.134682,
+          "commit_ms": 7.438621,
+          "total_ms": 28.662509,
+          "wal_bytes_before": 3724512,
+          "wal_bytes_after": 4111792
+        },
+        {
+          "export": 404,
+          "warmup": false,
+          "begin_capacity_ms": 0.048103,
+          "insert_ms": 24.318905,
+          "commit_ms": 18.843121,
+          "total_ms": 43.210129,
+          "wal_bytes_before": 4111792,
+          "wal_bytes_after": 4482592
+        },
+        {
+          "export": 405,
+          "warmup": false,
+          "begin_capacity_ms": 0.056204,
+          "insert_ms": 21.198786,
+          "commit_ms": 7.643036,
+          "total_ms": 28.898026,
+          "wal_bytes_before": 4482592,
+          "wal_bytes_after": 387312
+        },
+        {
+          "export": 406,
+          "warmup": false,
+          "begin_capacity_ms": 0.061905,
+          "insert_ms": 24.477515,
+          "commit_ms": 10.740653,
+          "total_ms": 35.280073,
+          "wal_bytes_before": 387312,
+          "wal_bytes_after": 753992
+        },
+        {
+          "export": 407,
+          "warmup": false,
+          "begin_capacity_ms": 0.071805,
+          "insert_ms": 31.585514,
+          "commit_ms": 7.297611,
+          "total_ms": 38.95493,
+          "wal_bytes_before": 753992,
+          "wal_bytes_after": 1149512
+        },
+        {
+          "export": 408,
+          "warmup": false,
+          "begin_capacity_ms": 0.064005,
+          "insert_ms": 32.470275,
+          "commit_ms": 7.210506,
+          "total_ms": 39.744786,
+          "wal_bytes_before": 1149512,
+          "wal_bytes_after": 1565632
+        },
+        {
+          "export": 409,
+          "warmup": false,
+          "begin_capacity_ms": 0.070405,
+          "insert_ms": 22.216857,
+          "commit_ms": 5.861411,
+          "total_ms": 28.148673,
+          "wal_bytes_before": 1565632,
+          "wal_bytes_after": 1907592
+        },
+        {
+          "export": 410,
+          "warmup": false,
+          "begin_capacity_ms": 0.072905,
+          "insert_ms": 23.488147,
+          "commit_ms": 7.401519,
+          "total_ms": 30.962571,
+          "wal_bytes_before": 1907592,
+          "wal_bytes_after": 2290752
+        },
+        {
+          "export": 411,
+          "warmup": false,
+          "begin_capacity_ms": 0.066905,
+          "insert_ms": 21.910936,
+          "commit_ms": 6.578861,
+          "total_ms": 28.556702,
+          "wal_bytes_before": 2290752,
+          "wal_bytes_after": 2649192
+        },
+        {
+          "export": 412,
+          "warmup": false,
+          "begin_capacity_ms": 0.055604,
+          "insert_ms": 15.851511,
+          "commit_ms": 5.742703,
+          "total_ms": 21.649818,
+          "wal_bytes_before": 2649192,
+          "wal_bytes_after": 3040592
+        },
+        {
+          "export": 413,
+          "warmup": false,
+          "begin_capacity_ms": 0.074505,
+          "insert_ms": 15.375578,
+          "commit_ms": 5.645295,
+          "total_ms": 21.095378,
+          "wal_bytes_before": 3040592,
+          "wal_bytes_after": 3407272
+        },
+        {
+          "export": 414,
+          "warmup": false,
+          "begin_capacity_ms": 0.046704,
+          "insert_ms": 11.70082,
+          "commit_ms": 4.917844,
+          "total_ms": 16.665368,
+          "wal_bytes_before": 3407272,
+          "wal_bytes_after": 3761592
+        },
+        {
+          "export": 415,
+          "warmup": false,
+          "begin_capacity_ms": 0.046804,
+          "insert_ms": 10.962168,
+          "commit_ms": 12.715691,
+          "total_ms": 23.724663,
+          "wal_bytes_before": 3761592,
+          "wal_bytes_after": 4132392
+        },
+        {
+          "export": 416,
+          "warmup": false,
+          "begin_capacity_ms": 0.043303,
+          "insert_ms": 11.433702,
+          "commit_ms": 7.757244,
+          "total_ms": 19.234249,
+          "wal_bytes_before": 4132392,
+          "wal_bytes_after": 366712
+        },
+        {
+          "export": 417,
+          "warmup": false,
+          "begin_capacity_ms": 0.045003,
+          "insert_ms": 11.486705,
+          "commit_ms": 4.779536,
+          "total_ms": 16.311244,
+          "wal_bytes_before": 366712,
+          "wal_bytes_after": 749872
+        },
+        {
+          "export": 418,
+          "warmup": false,
+          "begin_capacity_ms": 0.056804,
+          "insert_ms": 11.285891,
+          "commit_ms": 4.868942,
+          "total_ms": 16.211637,
+          "wal_bytes_before": 749872,
+          "wal_bytes_after": 1104192
+        },
+        {
+          "export": 419,
+          "warmup": false,
+          "begin_capacity_ms": 0.043103,
+          "insert_ms": 12.200955,
+          "commit_ms": 4.405809,
+          "total_ms": 16.649867,
+          "wal_bytes_before": 1104192,
+          "wal_bytes_after": 1479112
+        },
+        {
+          "export": 420,
+          "warmup": false,
+          "begin_capacity_ms": 0.066504,
+          "insert_ms": 13.782266,
+          "commit_ms": 4.467114,
+          "total_ms": 18.315884,
+          "wal_bytes_before": 1479112,
+          "wal_bytes_after": 1849912
+        },
+        {
+          "export": 421,
+          "warmup": false,
+          "begin_capacity_ms": 0.038303,
+          "insert_ms": 13.361836,
+          "commit_ms": 4.757934,
+          "total_ms": 18.158073,
+          "wal_bytes_before": 1849912,
+          "wal_bytes_after": 2245432
+        },
+        {
+          "export": 422,
+          "warmup": false,
+          "begin_capacity_ms": 0.040202,
+          "insert_ms": 13.373738,
+          "commit_ms": 4.933946,
+          "total_ms": 18.347886,
+          "wal_bytes_before": 2245432,
+          "wal_bytes_after": 2616232
+        },
+        {
+          "export": 423,
+          "warmup": false,
+          "begin_capacity_ms": 0.049004,
+          "insert_ms": 11.261389,
+          "commit_ms": 5.401579,
+          "total_ms": 16.711972,
+          "wal_bytes_before": 2616232,
+          "wal_bytes_after": 3003512
+        },
+        {
+          "export": 424,
+          "warmup": false,
+          "begin_capacity_ms": 0.061204,
+          "insert_ms": 13.229927,
+          "commit_ms": 57.302117,
+          "total_ms": 70.593248,
+          "wal_bytes_before": 3003512,
+          "wal_bytes_after": 3403152
+        },
+        {
+          "export": 425,
+          "warmup": false,
+          "begin_capacity_ms": 0.046503,
+          "insert_ms": 12.55318,
+          "commit_ms": 6.020322,
+          "total_ms": 18.620005,
+          "wal_bytes_before": 3403152,
+          "wal_bytes_after": 3794552
+        },
+        {
+          "export": 426,
+          "warmup": false,
+          "begin_capacity_ms": 0.048803,
+          "insert_ms": 11.667918,
+          "commit_ms": 14.168993,
+          "total_ms": 25.885714,
+          "wal_bytes_before": 3794552,
+          "wal_bytes_after": 4136512
+        },
+        {
+          "export": 427,
+          "warmup": false,
+          "begin_capacity_ms": 0.077806,
+          "insert_ms": 17.488225,
+          "commit_ms": 7.640236,
+          "total_ms": 25.206267,
+          "wal_bytes_before": 4136512,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 428,
+          "warmup": false,
+          "begin_capacity_ms": 0.061904,
+          "insert_ms": 19.328355,
+          "commit_ms": 5.408479,
+          "total_ms": 24.798738,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 725152
+        },
+        {
+          "export": 429,
+          "warmup": false,
+          "begin_capacity_ms": 0.058604,
+          "insert_ms": 18.754514,
+          "commit_ms": 5.499086,
+          "total_ms": 24.312204,
+          "wal_bytes_before": 725152,
+          "wal_bytes_after": 1075352
+        },
+        {
+          "export": 430,
+          "warmup": false,
+          "begin_capacity_ms": 0.053204,
+          "insert_ms": 20.196215,
+          "commit_ms": 10.959069,
+          "total_ms": 31.208488,
+          "wal_bytes_before": 1075352,
+          "wal_bytes_after": 1474992
+        },
+        {
+          "export": 431,
+          "warmup": false,
+          "begin_capacity_ms": 0.069005,
+          "insert_ms": 20.470635,
+          "commit_ms": 7.406319,
+          "total_ms": 27.945959,
+          "wal_bytes_before": 1474992,
+          "wal_bytes_after": 1833432
+        },
+        {
+          "export": 432,
+          "warmup": false,
+          "begin_capacity_ms": 0.075105,
+          "insert_ms": 16.903185,
+          "commit_ms": 6.923185,
+          "total_ms": 23.901475,
+          "wal_bytes_before": 1833432,
+          "wal_bytes_after": 2208352
+        },
+        {
+          "export": 433,
+          "warmup": false,
+          "begin_capacity_ms": 0.095206,
+          "insert_ms": 20.040905,
+          "commit_ms": 9.039834,
+          "total_ms": 29.175945,
+          "wal_bytes_before": 2208352,
+          "wal_bytes_after": 2579152
+        },
+        {
+          "export": 434,
+          "warmup": false,
+          "begin_capacity_ms": 0.068704,
+          "insert_ms": 15.015253,
+          "commit_ms": 5.255168,
+          "total_ms": 20.339125,
+          "wal_bytes_before": 2579152,
+          "wal_bytes_after": 2978792
+        },
+        {
+          "export": 435,
+          "warmup": false,
+          "begin_capacity_ms": 0.046303,
+          "insert_ms": 14.713232,
+          "commit_ms": 4.617023,
+          "total_ms": 19.376558,
+          "wal_bytes_before": 2978792,
+          "wal_bytes_after": 3366072
+        },
+        {
+          "export": 436,
+          "warmup": false,
+          "begin_capacity_ms": 0.047103,
+          "insert_ms": 12.869603,
+          "commit_ms": 4.363305,
+          "total_ms": 17.280011,
+          "wal_bytes_before": 3366072,
+          "wal_bytes_after": 3720392
+        },
+        {
+          "export": 437,
+          "warmup": false,
+          "begin_capacity_ms": 0.041303,
+          "insert_ms": 12.761995,
+          "commit_ms": 4.921845,
+          "total_ms": 17.725143,
+          "wal_bytes_before": 3720392,
+          "wal_bytes_after": 4095312
+        },
+        {
+          "export": 438,
+          "warmup": false,
+          "begin_capacity_ms": 0.048504,
+          "insert_ms": 13.349036,
+          "commit_ms": 13.390338,
+          "total_ms": 26.787878,
+          "wal_bytes_before": 4095312,
+          "wal_bytes_after": 4453752
+        },
+        {
+          "export": 439,
+          "warmup": false,
+          "begin_capacity_ms": 0.044903,
+          "insert_ms": 11.437302,
+          "commit_ms": 7.41322,
+          "total_ms": 18.895425,
+          "wal_bytes_before": 4453752,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 440,
+          "warmup": false,
+          "begin_capacity_ms": 0.065405,
+          "insert_ms": 19.325654,
+          "commit_ms": 18.211677,
+          "total_ms": 37.602736,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 770472
+        },
+        {
+          "export": 441,
+          "warmup": false,
+          "begin_capacity_ms": 0.075705,
+          "insert_ms": 20.741454,
+          "commit_ms": 5.568791,
+          "total_ms": 26.38595,
+          "wal_bytes_before": 770472,
+          "wal_bytes_after": 1137152
+        },
+        {
+          "export": 442,
+          "warmup": false,
+          "begin_capacity_ms": 0.048004,
+          "insert_ms": 19.111339,
+          "commit_ms": 6.322344,
+          "total_ms": 25.481687,
+          "wal_bytes_before": 1137152,
+          "wal_bytes_after": 1516192
+        },
+        {
+          "export": 443,
+          "warmup": false,
+          "begin_capacity_ms": 0.056204,
+          "insert_ms": 15.623595,
+          "commit_ms": 5.260569,
+          "total_ms": 20.940368,
+          "wal_bytes_before": 1516192,
+          "wal_bytes_after": 1866392
+        },
+        {
+          "export": 444,
+          "warmup": false,
+          "begin_capacity_ms": 0.049304,
+          "insert_ms": 13.208126,
+          "commit_ms": 6.011621,
+          "total_ms": 19.269051,
+          "wal_bytes_before": 1866392,
+          "wal_bytes_after": 2241312
+        },
+        {
+          "export": 445,
+          "warmup": false,
+          "begin_capacity_ms": 0.051004,
+          "insert_ms": 13.716561,
+          "commit_ms": 6.365946,
+          "total_ms": 20.133511,
+          "wal_bytes_before": 2241312,
+          "wal_bytes_after": 2632712
+        },
+        {
+          "export": 446,
+          "warmup": false,
+          "begin_capacity_ms": 0.088207,
+          "insert_ms": 14.263999,
+          "commit_ms": 4.971449,
+          "total_ms": 19.323655,
+          "wal_bytes_before": 2632712,
+          "wal_bytes_after": 3028232
+        },
+        {
+          "export": 447,
+          "warmup": false,
+          "begin_capacity_ms": 0.050103,
+          "insert_ms": 15.872713,
+          "commit_ms": 5.189364,
+          "total_ms": 21.11218,
+          "wal_bytes_before": 3028232,
+          "wal_bytes_after": 3386672
+        },
+        {
+          "export": 448,
+          "warmup": false,
+          "begin_capacity_ms": 0.049103,
+          "insert_ms": 14.912745,
+          "commit_ms": 5.209165,
+          "total_ms": 20.171013,
+          "wal_bytes_before": 3386672,
+          "wal_bytes_after": 3773952
+        },
+        {
+          "export": 449,
+          "warmup": false,
+          "begin_capacity_ms": 0.051603,
+          "insert_ms": 17.486426,
+          "commit_ms": 14.586622,
+          "total_ms": 32.124651,
+          "wal_bytes_before": 3773952,
+          "wal_bytes_after": 4132392
+        },
+        {
+          "export": 450,
+          "warmup": false,
+          "begin_capacity_ms": 0.048804,
+          "insert_ms": 13.26473,
+          "commit_ms": 8.782615,
+          "total_ms": 22.096149,
+          "wal_bytes_before": 4132392,
+          "wal_bytes_after": 407912
+        },
+        {
+          "export": 451,
+          "warmup": false,
+          "begin_capacity_ms": 0.048003,
+          "insert_ms": 16.629666,
+          "commit_ms": 5.828709,
+          "total_ms": 22.506378,
+          "wal_bytes_before": 407912,
+          "wal_bytes_after": 786952
+        },
+        {
+          "export": 452,
+          "warmup": false,
+          "begin_capacity_ms": 0.052203,
+          "insert_ms": 17.007392,
+          "commit_ms": 6.191334,
+          "total_ms": 23.250929,
+          "wal_bytes_before": 786952,
+          "wal_bytes_after": 1161872
+        },
+        {
+          "export": 453,
+          "warmup": false,
+          "begin_capacity_ms": 0.044403,
+          "insert_ms": 11.606914,
+          "commit_ms": 6.524657,
+          "total_ms": 18.175974,
+          "wal_bytes_before": 1161872,
+          "wal_bytes_after": 1557392
+        },
+        {
+          "export": 454,
+          "warmup": false,
+          "begin_capacity_ms": 0.094206,
+          "insert_ms": 16.993491,
+          "commit_ms": 5.723901,
+          "total_ms": 22.811598,
+          "wal_bytes_before": 1557392,
+          "wal_bytes_after": 1952912
+        },
+        {
+          "export": 455,
+          "warmup": false,
+          "begin_capacity_ms": 0.069105,
+          "insert_ms": 16.598563,
+          "commit_ms": 5.811008,
+          "total_ms": 22.478676,
+          "wal_bytes_before": 1952912,
+          "wal_bytes_after": 2369032
+        },
+        {
+          "export": 456,
+          "warmup": false,
+          "begin_capacity_ms": 0.096507,
+          "insert_ms": 30.170915,
+          "commit_ms": 6.802776,
+          "total_ms": 37.070198,
+          "wal_bytes_before": 2369032,
+          "wal_bytes_after": 2715112
+        },
+        {
+          "export": 457,
+          "warmup": false,
+          "begin_capacity_ms": 0.086106,
+          "insert_ms": 20.802358,
+          "commit_ms": 5.942416,
+          "total_ms": 26.83088,
+          "wal_bytes_before": 2715112,
+          "wal_bytes_after": 3118872
+        },
+        {
+          "export": 458,
+          "warmup": false,
+          "begin_capacity_ms": 0.067605,
+          "insert_ms": 16.317444,
+          "commit_ms": 4.946547,
+          "total_ms": 21.331596,
+          "wal_bytes_before": 3118872,
+          "wal_bytes_after": 3506152
+        },
+        {
+          "export": 459,
+          "warmup": false,
+          "begin_capacity_ms": 0.047103,
+          "insert_ms": 12.960008,
+          "commit_ms": 5.727002,
+          "total_ms": 18.734113,
+          "wal_bytes_before": 3506152,
+          "wal_bytes_after": 3885192
+        },
+        {
+          "export": 460,
+          "warmup": false,
+          "begin_capacity_ms": 0.052204,
+          "insert_ms": 15.817709,
+          "commit_ms": 16.535159,
+          "total_ms": 32.405072,
+          "wal_bytes_before": 3885192,
+          "wal_bytes_after": 4305432
+        },
+        {
+          "export": 461,
+          "warmup": false,
+          "begin_capacity_ms": 0.053003,
+          "insert_ms": 12.873303,
+          "commit_ms": 8.584701,
+          "total_ms": 21.511007,
+          "wal_bytes_before": 4305432,
+          "wal_bytes_after": 370832
+        },
+        {
+          "export": 462,
+          "warmup": false,
+          "begin_capacity_ms": 0.068005,
+          "insert_ms": 18.41219,
+          "commit_ms": 7.26941,
+          "total_ms": 25.749605,
+          "wal_bytes_before": 370832,
+          "wal_bytes_after": 749872
+        },
+        {
+          "export": 463,
+          "warmup": false,
+          "begin_capacity_ms": 0.095207,
+          "insert_ms": 18.360887,
+          "commit_ms": 6.587961,
+          "total_ms": 25.044055,
+          "wal_bytes_before": 749872,
+          "wal_bytes_after": 1116552
+        },
+        {
+          "export": 464,
+          "warmup": false,
+          "begin_capacity_ms": 0.057904,
+          "insert_ms": 20.292722,
+          "commit_ms": 5.413779,
+          "total_ms": 25.764405,
+          "wal_bytes_before": 1116552,
+          "wal_bytes_after": 1474992
+        },
+        {
+          "export": 465,
+          "warmup": false,
+          "begin_capacity_ms": 0.079205,
+          "insert_ms": 19.957099,
+          "commit_ms": 7.049994,
+          "total_ms": 27.086298,
+          "wal_bytes_before": 1474992,
+          "wal_bytes_after": 1858152
+        },
+        {
+          "export": 466,
+          "warmup": false,
+          "begin_capacity_ms": 0.079305,
+          "insert_ms": 18.844121,
+          "commit_ms": 8.690809,
+          "total_ms": 27.614235,
+          "wal_bytes_before": 1858152,
+          "wal_bytes_after": 2208352
+        },
+        {
+          "export": 467,
+          "warmup": false,
+          "begin_capacity_ms": 0.064304,
+          "insert_ms": 17.229908,
+          "commit_ms": 6.213636,
+          "total_ms": 23.507848,
+          "wal_bytes_before": 2208352,
+          "wal_bytes_after": 2587392
+        },
+        {
+          "export": 468,
+          "warmup": false,
+          "begin_capacity_ms": 0.061304,
+          "insert_ms": 19.126541,
+          "commit_ms": 7.826348,
+          "total_ms": 27.014193,
+          "wal_bytes_before": 2587392,
+          "wal_bytes_after": 2954072
+        },
+        {
+          "export": 469,
+          "warmup": false,
+          "begin_capacity_ms": 0.064405,
+          "insert_ms": 17.172403,
+          "commit_ms": 5.820508,
+          "total_ms": 23.057316,
+          "wal_bytes_before": 2954072,
+          "wal_bytes_after": 3312512
+        },
+        {
+          "export": 470,
+          "warmup": false,
+          "begin_capacity_ms": 0.064204,
+          "insert_ms": 28.193776,
+          "commit_ms": 8.896924,
+          "total_ms": 37.154904,
+          "wal_bytes_before": 3312512,
+          "wal_bytes_after": 3679192
+        },
+        {
+          "export": 471,
+          "warmup": false,
+          "begin_capacity_ms": 0.076806,
+          "insert_ms": 27.904755,
+          "commit_ms": 13.066916,
+          "total_ms": 41.048477,
+          "wal_bytes_before": 3679192,
+          "wal_bytes_after": 4045872
+        },
+        {
+          "export": 472,
+          "warmup": false,
+          "begin_capacity_ms": 0.170412,
+          "insert_ms": 31.315295,
+          "commit_ms": 23.429943,
+          "total_ms": 54.91565,
+          "wal_bytes_before": 4045872,
+          "wal_bytes_after": 4412552
+        },
+        {
+          "export": 473,
+          "warmup": false,
+          "begin_capacity_ms": 0.071305,
+          "insert_ms": 37.704543,
+          "commit_ms": 12.577882,
+          "total_ms": 50.35373,
+          "wal_bytes_before": 4412552,
+          "wal_bytes_after": 379072
+        },
+        {
+          "export": 474,
+          "warmup": false,
+          "begin_capacity_ms": 0.056404,
+          "insert_ms": 25.662998,
+          "commit_ms": 8.013362,
+          "total_ms": 33.732764,
+          "wal_bytes_before": 379072,
+          "wal_bytes_after": 737512
+        },
+        {
+          "export": 475,
+          "warmup": false,
+          "begin_capacity_ms": 0.050704,
+          "insert_ms": 21.636116,
+          "commit_ms": 5.873412,
+          "total_ms": 27.560232,
+          "wal_bytes_before": 737512,
+          "wal_bytes_after": 1083592
+        },
+        {
+          "export": 476,
+          "warmup": false,
+          "begin_capacity_ms": 0.051804,
+          "insert_ms": 20.615145,
+          "commit_ms": 7.42902,
+          "total_ms": 28.095969,
+          "wal_bytes_before": 1083592,
+          "wal_bytes_after": 1474992
+        },
+        {
+          "export": 477,
+          "warmup": false,
+          "begin_capacity_ms": 0.080706,
+          "insert_ms": 23.885974,
+          "commit_ms": 7.108998,
+          "total_ms": 31.075678,
+          "wal_bytes_before": 1474992,
+          "wal_bytes_after": 1870512
+        },
+        {
+          "export": 478,
+          "warmup": false,
+          "begin_capacity_ms": 0.073505,
+          "insert_ms": 22.491076,
+          "commit_ms": 6.368847,
+          "total_ms": 28.933428,
+          "wal_bytes_before": 1870512,
+          "wal_bytes_after": 2233072
+        },
+        {
+          "export": 479,
+          "warmup": false,
+          "begin_capacity_ms": 0.061704,
+          "insert_ms": 24.272502,
+          "commit_ms": 7.537228,
+          "total_ms": 31.871434,
+          "wal_bytes_before": 2233072,
+          "wal_bytes_after": 2583272
+        },
+        {
+          "export": 480,
+          "warmup": false,
+          "begin_capacity_ms": 0.067704,
+          "insert_ms": 25.890415,
+          "commit_ms": 5.982119,
+          "total_ms": 31.940238,
+          "wal_bytes_before": 2583272,
+          "wal_bytes_after": 2974672
+        },
+        {
+          "export": 481,
+          "warmup": false,
+          "begin_capacity_ms": 0.074205,
+          "insert_ms": 25.272371,
+          "commit_ms": 6.880383,
+          "total_ms": 32.226959,
+          "wal_bytes_before": 2974672,
+          "wal_bytes_after": 3353712
+        },
+        {
+          "export": 482,
+          "warmup": false,
+          "begin_capacity_ms": 0.072505,
+          "insert_ms": 20.527839,
+          "commit_ms": 6.880682,
+          "total_ms": 27.481026,
+          "wal_bytes_before": 3353712,
+          "wal_bytes_after": 3736872
+        },
+        {
+          "export": 483,
+          "warmup": false,
+          "begin_capacity_ms": 0.081306,
+          "insert_ms": 25.139662,
+          "commit_ms": 7.670537,
+          "total_ms": 32.891505,
+          "wal_bytes_before": 3736872,
+          "wal_bytes_after": 4091192
+        },
+        {
+          "export": 484,
+          "warmup": false,
+          "begin_capacity_ms": 0.107608,
+          "insert_ms": 25.624296,
+          "commit_ms": 16.178134,
+          "total_ms": 41.910038,
+          "wal_bytes_before": 4091192,
+          "wal_bytes_after": 4474352
+        },
+        {
+          "export": 485,
+          "warmup": false,
+          "begin_capacity_ms": 0.054104,
+          "insert_ms": 17.206006,
+          "commit_ms": 8.161372,
+          "total_ms": 25.421482,
+          "wal_bytes_before": 4474352,
+          "wal_bytes_after": 383192
+        },
+        {
+          "export": 486,
+          "warmup": false,
+          "begin_capacity_ms": 0.047603,
+          "insert_ms": 16.69267,
+          "commit_ms": 4.648926,
+          "total_ms": 21.389199,
+          "wal_bytes_before": 383192,
+          "wal_bytes_after": 762232
+        },
+        {
+          "export": 487,
+          "warmup": false,
+          "begin_capacity_ms": 0.048803,
+          "insert_ms": 17.664638,
+          "commit_ms": 13.076417,
+          "total_ms": 30.789858,
+          "wal_bytes_before": 762232,
+          "wal_bytes_after": 1124792
+        },
+        {
+          "export": 488,
+          "warmup": false,
+          "begin_capacity_ms": 0.086706,
+          "insert_ms": 26.598965,
+          "commit_ms": 6.701069,
+          "total_ms": 33.38674,
+          "wal_bytes_before": 1124792,
+          "wal_bytes_after": 1479112
+        },
+        {
+          "export": 489,
+          "warmup": false,
+          "begin_capacity_ms": 0.075806,
+          "insert_ms": 16.897284,
+          "commit_ms": 5.653496,
+          "total_ms": 22.626586,
+          "wal_bytes_before": 1479112,
+          "wal_bytes_after": 1862272
+        },
+        {
+          "export": 490,
+          "warmup": false,
+          "begin_capacity_ms": 0.070605,
+          "insert_ms": 20.065306,
+          "commit_ms": 5.715901,
+          "total_ms": 25.851812,
+          "wal_bytes_before": 1862272,
+          "wal_bytes_after": 2249552
+        },
+        {
+          "export": 491,
+          "warmup": false,
+          "begin_capacity_ms": 0.066204,
+          "insert_ms": 17.174104,
+          "commit_ms": 4.662727,
+          "total_ms": 21.903035,
+          "wal_bytes_before": 2249552,
+          "wal_bytes_after": 2607992
+        },
+        {
+          "export": 492,
+          "warmup": false,
+          "begin_capacity_ms": 0.049103,
+          "insert_ms": 15.738503,
+          "commit_ms": 4.509116,
+          "total_ms": 20.296722,
+          "wal_bytes_before": 2607992,
+          "wal_bytes_after": 2949952
+        },
+        {
+          "export": 493,
+          "warmup": false,
+          "begin_capacity_ms": 0.052204,
+          "insert_ms": 14.97905,
+          "commit_ms": 5.017451,
+          "total_ms": 20.048705,
+          "wal_bytes_before": 2949952,
+          "wal_bytes_after": 3316632
+        },
+        {
+          "export": 494,
+          "warmup": false,
+          "begin_capacity_ms": 0.049104,
+          "insert_ms": 18.808918,
+          "commit_ms": 5.794806,
+          "total_ms": 24.652828,
+          "wal_bytes_before": 3316632,
+          "wal_bytes_after": 3695672
+        },
+        {
+          "export": 495,
+          "warmup": false,
+          "begin_capacity_ms": 0.062604,
+          "insert_ms": 19.149142,
+          "commit_ms": 5.855211,
+          "total_ms": 25.066957,
+          "wal_bytes_before": 3695672,
+          "wal_bytes_after": 4074712
+        },
+        {
+          "export": 496,
+          "warmup": false,
+          "begin_capacity_ms": 0.081005,
+          "insert_ms": 15.138461,
+          "commit_ms": 14.809038,
+          "total_ms": 30.028504,
+          "wal_bytes_before": 4074712,
+          "wal_bytes_after": 4424912
+        },
+        {
+          "export": 497,
+          "warmup": false,
+          "begin_capacity_ms": 0.059705,
+          "insert_ms": 14.857841,
+          "commit_ms": 9.216146,
+          "total_ms": 24.133692,
+          "wal_bytes_before": 4424912,
+          "wal_bytes_after": 362592
+        },
+        {
+          "export": 498,
+          "warmup": false,
+          "begin_capacity_ms": 0.066804,
+          "insert_ms": 24.125091,
+          "commit_ms": 7.093198,
+          "total_ms": 31.285093,
+          "wal_bytes_before": 362592,
+          "wal_bytes_after": 716912
+        },
+        {
+          "export": 499,
+          "warmup": false,
+          "begin_capacity_ms": 0.085706,
+          "insert_ms": 22.911006,
+          "commit_ms": 7.901153,
+          "total_ms": 30.897865,
+          "wal_bytes_before": 716912,
+          "wal_bytes_after": 1087712
+        },
+        {
+          "export": 500,
+          "warmup": false,
+          "begin_capacity_ms": 0.175512,
+          "insert_ms": 33.219828,
+          "commit_ms": 21.10478,
+          "total_ms": 54.50012,
+          "wal_bytes_before": 1087712,
+          "wal_bytes_after": 1466752
+        },
+        {
+          "export": 501,
+          "warmup": false,
+          "begin_capacity_ms": 0.066605,
+          "insert_ms": 30.23972,
+          "commit_ms": 6.867581,
+          "total_ms": 37.173906,
+          "wal_bytes_before": 1466752,
+          "wal_bytes_after": 1841672
+        },
+        {
+          "export": 502,
+          "warmup": false,
+          "begin_capacity_ms": 0.078806,
+          "insert_ms": 15.915816,
+          "commit_ms": 5.764404,
+          "total_ms": 21.759026,
+          "wal_bytes_before": 1841672,
+          "wal_bytes_after": 2212472
+        },
+        {
+          "export": 503,
+          "warmup": false,
+          "begin_capacity_ms": 0.071305,
+          "insert_ms": 15.6926,
+          "commit_ms": 5.723701,
+          "total_ms": 21.487606,
+          "wal_bytes_before": 2212472,
+          "wal_bytes_after": 2583272
+        },
+        {
+          "export": 504,
+          "warmup": false,
+          "begin_capacity_ms": 0.068105,
+          "insert_ms": 19.654277,
+          "commit_ms": 5.663097,
+          "total_ms": 25.385479,
+          "wal_bytes_before": 2583272,
+          "wal_bytes_after": 2970552
+        },
+        {
+          "export": 505,
+          "warmup": false,
+          "begin_capacity_ms": 0.054704,
+          "insert_ms": 13.625955,
+          "commit_ms": 5.061955,
+          "total_ms": 18.742614,
+          "wal_bytes_before": 2970552,
+          "wal_bytes_after": 3341352
+        },
+        {
+          "export": 506,
+          "warmup": false,
+          "begin_capacity_ms": 0.046203,
+          "insert_ms": 14.729332,
+          "commit_ms": 4.812738,
+          "total_ms": 19.588273,
+          "wal_bytes_before": 3341352,
+          "wal_bytes_after": 3769832
+        },
+        {
+          "export": 507,
+          "warmup": false,
+          "begin_capacity_ms": 0.046803,
+          "insert_ms": 12.966409,
+          "commit_ms": 16.579862,
+          "total_ms": 29.593074,
+          "wal_bytes_before": 3769832,
+          "wal_bytes_after": 4144752
+        },
+        {
+          "export": 508,
+          "warmup": false,
+          "begin_capacity_ms": 0.080705,
+          "insert_ms": 21.152583,
+          "commit_ms": 8.786916,
+          "total_ms": 30.020204,
+          "wal_bytes_before": 4144752,
+          "wal_bytes_after": 391432
+        },
+        {
+          "export": 509,
+          "warmup": false,
+          "begin_capacity_ms": 0.043904,
+          "insert_ms": 20.748154,
+          "commit_ms": 6.748973,
+          "total_ms": 27.541031,
+          "wal_bytes_before": 391432,
+          "wal_bytes_after": 758112
+        },
+        {
+          "export": 510,
+          "warmup": false,
+          "begin_capacity_ms": 0.056804,
+          "insert_ms": 18.164073,
+          "commit_ms": 6.095928,
+          "total_ms": 24.316805,
+          "wal_bytes_before": 758112,
+          "wal_bytes_after": 1153632
+        },
+        {
+          "export": 511,
+          "warmup": false,
+          "begin_capacity_ms": 0.052403,
+          "insert_ms": 13.188625,
+          "commit_ms": 4.182293,
+          "total_ms": 17.423321,
+          "wal_bytes_before": 1153632,
+          "wal_bytes_after": 1483232
+        },
+        {
+          "export": 512,
+          "warmup": false,
+          "begin_capacity_ms": 0.040603,
+          "insert_ms": 12.049944,
+          "commit_ms": 5.021052,
+          "total_ms": 17.111599,
+          "wal_bytes_before": 1483232,
+          "wal_bytes_after": 1878752
+        },
+        {
+          "export": 513,
+          "warmup": false,
+          "begin_capacity_ms": 0.039603,
+          "insert_ms": 12.567081,
+          "commit_ms": 4.768434,
+          "total_ms": 17.375118,
+          "wal_bytes_before": 1878752,
+          "wal_bytes_after": 2241312
+        },
+        {
+          "export": 514,
+          "warmup": false,
+          "begin_capacity_ms": 0.042503,
+          "insert_ms": 12.456473,
+          "commit_ms": 5.475884,
+          "total_ms": 17.97486,
+          "wal_bytes_before": 2241312,
+          "wal_bytes_after": 2616232
+        },
+        {
+          "export": 515,
+          "warmup": false,
+          "begin_capacity_ms": 0.085606,
+          "insert_ms": 24.285202,
+          "commit_ms": 8.064365,
+          "total_ms": 32.435173,
+          "wal_bytes_before": 2616232,
+          "wal_bytes_after": 2999392
+        },
+        {
+          "export": 516,
+          "warmup": false,
+          "begin_capacity_ms": 0.102807,
+          "insert_ms": 22.191356,
+          "commit_ms": 6.182133,
+          "total_ms": 28.476296,
+          "wal_bytes_before": 2999392,
+          "wal_bytes_after": 3374312
+        },
+        {
+          "export": 517,
+          "warmup": false,
+          "begin_capacity_ms": 0.050003,
+          "insert_ms": 19.781787,
+          "commit_ms": 5.869611,
+          "total_ms": 25.701401,
+          "wal_bytes_before": 3374312,
+          "wal_bytes_after": 3757472
+        },
+        {
+          "export": 518,
+          "warmup": false,
+          "begin_capacity_ms": 0.064904,
+          "insert_ms": 25.550091,
+          "commit_ms": 18.463194,
+          "total_ms": 44.078189,
+          "wal_bytes_before": 3757472,
+          "wal_bytes_after": 4136512
+        },
+        {
+          "export": 519,
+          "warmup": false,
+          "begin_capacity_ms": 0.056004,
+          "insert_ms": 21.219787,
+          "commit_ms": 8.12737,
+          "total_ms": 29.403161,
+          "wal_bytes_before": 4136512,
+          "wal_bytes_after": 399672
+        },
+        {
+          "export": 520,
+          "warmup": false,
+          "begin_capacity_ms": 0.049204,
+          "insert_ms": 19.40466,
+          "commit_ms": 6.532158,
+          "total_ms": 25.986022,
+          "wal_bytes_before": 399672,
+          "wal_bytes_after": 782832
+        },
+        {
+          "export": 521,
+          "warmup": false,
+          "begin_capacity_ms": 0.047603,
+          "insert_ms": 21.981941,
+          "commit_ms": 5.398679,
+          "total_ms": 27.428223,
+          "wal_bytes_before": 782832,
+          "wal_bytes_after": 1161872
+        },
+        {
+          "export": 522,
+          "warmup": false,
+          "begin_capacity_ms": 0.050103,
+          "insert_ms": 18.229278,
+          "commit_ms": 6.522457,
+          "total_ms": 24.801838,
+          "wal_bytes_before": 1161872,
+          "wal_bytes_after": 1561512
+        },
+        {
+          "export": 523,
+          "warmup": false,
+          "begin_capacity_ms": 0.050403,
+          "insert_ms": 19.283752,
+          "commit_ms": 5.787606,
+          "total_ms": 25.121761,
+          "wal_bytes_before": 1561512,
+          "wal_bytes_after": 1973512
+        },
+        {
+          "export": 524,
+          "warmup": false,
+          "begin_capacity_ms": 0.054404,
+          "insert_ms": 24.730133,
+          "commit_ms": 8.473394,
+          "total_ms": 33.257931,
+          "wal_bytes_before": 1973512,
+          "wal_bytes_after": 2385512
+        },
+        {
+          "export": 525,
+          "warmup": false,
+          "begin_capacity_ms": 0.061104,
+          "insert_ms": 34.09669,
+          "commit_ms": 10.284221,
+          "total_ms": 44.442015,
+          "wal_bytes_before": 2385512,
+          "wal_bytes_after": 2752192
+        },
+        {
+          "export": 526,
+          "warmup": false,
+          "begin_capacity_ms": 0.079206,
+          "insert_ms": 29.096539,
+          "commit_ms": 14.704831,
+          "total_ms": 43.880576,
+          "wal_bytes_before": 2752192,
+          "wal_bytes_after": 3127112
+        },
+        {
+          "export": 527,
+          "warmup": false,
+          "begin_capacity_ms": 0.082006,
+          "insert_ms": 36.986692,
+          "commit_ms": 7.582332,
+          "total_ms": 44.65103,
+          "wal_bytes_before": 3127112,
+          "wal_bytes_after": 3510272
+        },
+        {
+          "export": 528,
+          "warmup": false,
+          "begin_capacity_ms": 0.064905,
+          "insert_ms": 28.177175,
+          "commit_ms": 6.924885,
+          "total_ms": 35.166965,
+          "wal_bytes_before": 3510272,
+          "wal_bytes_after": 3860472
+        },
+        {
+          "export": 529,
+          "warmup": false,
+          "begin_capacity_ms": 0.075105,
+          "insert_ms": 28.123271,
+          "commit_ms": 33.011714,
+          "total_ms": 61.21009,
+          "wal_bytes_before": 3860472,
+          "wal_bytes_after": 4231272
+        },
+        {
+          "export": 530,
+          "warmup": false,
+          "begin_capacity_ms": 0.071605,
+          "insert_ms": 50.916869,
+          "commit_ms": 13.83987,
+          "total_ms": 64.828344,
+          "wal_bytes_before": 4231272,
+          "wal_bytes_after": 329632
+        },
+        {
+          "export": 531,
+          "warmup": false,
+          "begin_capacity_ms": 0.063505,
+          "insert_ms": 44.280504,
+          "commit_ms": 11.401499,
+          "total_ms": 55.745508,
+          "wal_bytes_before": 329632,
+          "wal_bytes_after": 737512
+        },
+        {
+          "export": 532,
+          "warmup": false,
+          "begin_capacity_ms": 0.068605,
+          "insert_ms": 46.121633,
+          "commit_ms": 11.332094,
+          "total_ms": 57.522332,
+          "wal_bytes_before": 737512,
+          "wal_bytes_after": 1091832
+        },
+        {
+          "export": 533,
+          "warmup": false,
+          "begin_capacity_ms": 0.064604,
+          "insert_ms": 31.745425,
+          "commit_ms": 19.097939,
+          "total_ms": 50.907968,
+          "wal_bytes_before": 1091832,
+          "wal_bytes_after": 1458512
+        },
+        {
+          "export": 534,
+          "warmup": false,
+          "begin_capacity_ms": 0.069104,
+          "insert_ms": 49.295556,
+          "commit_ms": 8.452392,
+          "total_ms": 57.817052,
+          "wal_bytes_before": 1458512,
+          "wal_bytes_after": 1845792
+        },
+        {
+          "export": 535,
+          "warmup": false,
+          "begin_capacity_ms": 0.093507,
+          "insert_ms": 30.138712,
+          "commit_ms": 9.356456,
+          "total_ms": 39.588675,
+          "wal_bytes_before": 1845792,
+          "wal_bytes_after": 2216592
+        },
+        {
+          "export": 536,
+          "warmup": false,
+          "begin_capacity_ms": 0.201314,
+          "insert_ms": 36.783278,
+          "commit_ms": 9.957898,
+          "total_ms": 46.94249,
+          "wal_bytes_before": 2216592,
+          "wal_bytes_after": 2579152
+        },
+        {
+          "export": 537,
+          "warmup": false,
+          "begin_capacity_ms": 0.098907,
+          "insert_ms": 45.618598,
+          "commit_ms": 7.588832,
+          "total_ms": 53.306337,
+          "wal_bytes_before": 2579152,
+          "wal_bytes_after": 2949952
+        },
+        {
+          "export": 538,
+          "warmup": false,
+          "begin_capacity_ms": 0.075806,
+          "insert_ms": 57.590036,
+          "commit_ms": 10.334625,
+          "total_ms": 68.000467,
+          "wal_bytes_before": 2949952,
+          "wal_bytes_after": 3316632
+        },
+        {
+          "export": 539,
+          "warmup": false,
+          "begin_capacity_ms": 0.077905,
+          "insert_ms": 42.286764,
+          "commit_ms": 12.70179,
+          "total_ms": 55.066459,
+          "wal_bytes_before": 3316632,
+          "wal_bytes_after": 3675072
+        },
+        {
+          "export": 540,
+          "warmup": false,
+          "begin_capacity_ms": 0.072005,
+          "insert_ms": 43.113922,
+          "commit_ms": 8.192474,
+          "total_ms": 51.378401,
+          "wal_bytes_before": 3675072,
+          "wal_bytes_after": 4049992
+        },
+        {
+          "export": 541,
+          "warmup": false,
+          "begin_capacity_ms": 0.068005,
+          "insert_ms": 48.694113,
+          "commit_ms": 65.135275,
+          "total_ms": 113.897393,
+          "wal_bytes_before": 4049992,
+          "wal_bytes_after": 4416672
+        },
+        {
+          "export": 542,
+          "warmup": false,
+          "begin_capacity_ms": 0.079906,
+          "insert_ms": 56.443826,
+          "commit_ms": 21.250503,
+          "total_ms": 77.774235,
+          "wal_bytes_before": 4416672,
+          "wal_bytes_after": 374952
+        },
+        {
+          "export": 543,
+          "warmup": false,
+          "begin_capacity_ms": 0.115207,
+          "insert_ms": 39.22399,
+          "commit_ms": 13.840113,
+          "total_ms": 53.17931,
+          "wal_bytes_before": 374952,
+          "wal_bytes_after": 741632
+        }
+      ],
+      "reopened_spans": 69632,
+      "reopened_traces": 34816,
+      "duplicate_export_unchanged": true
+    }
+  ],
+  "spans_per_export": 128,
+  "traces_per_export": 64,
+  "warmup_exports": 32
+}

@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- Add a real KafkaJS/official OTel SDK propagation pilot with separate producer
+  and consumer processes, exact broker-offset and exception-hash checks,
+  best-effort/live-strict/strict-ingest validation and sanitized reports. Add a
+  bounded Kafka CI job, contract tests and EN/TR compatibility instructions.
+
+- Extend the trace service map with bounded database, cache, external API and
+  messaging operation observations. Show exact in-snapshot Span Link correlation
+  with accessible evidence navigation, compatible-kind semantic classification
+  and client/server deduplication. Preserve strict privacy and capture defaults;
+  Kafka/target labels use explicit retention opt-ins. Add synthetic examples,
+  EN/TR guides, bounded-render and protocol/transfer regression tests.
+
+- Add opt-in strict evidence packages to the GitHub Action using the existing
+  preview/pack/inspect CLI. Upload only locally verified packages when enabled,
+  expose package status/path and keep raw fallback disabled on failure. Preserve
+  default behavior, child exit codes and explicit privacy/coverage limitations.
+  Cover failed-child status and strict comparison packages in the CI contract.
+
 - Add English/Turkish documentation with a guide-preserving language selector,
   12 reviewed Turkish guides and localized navigation/development notices.
   Preserve command examples, shared screenshots and stable heading anchors;

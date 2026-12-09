@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-09",
+  "scope": "Single diagnostic passes, not an optimization comparison or HTTP latency attribution",
+  "profiles": [
+    {
+      "producers": 4,
+      "gomaxprocs": 4,
+      "exports": 512,
+      "ns_per_export_aggregate": 28706232,
+      "p50_export_ms": 104.8,
+      "p95_export_ms": 193.0,
+      "accepted_spans_per_second": 4459,
+      "profiled": true,
+      "exact_sql_count_assertions_passed": true
+    },
+    {
+      "producers": 16,
+      "gomaxprocs": 4,
+      "exports": 512,
+      "ns_per_export_aggregate": 30634022,
+      "p50_export_ms": 455.2,
+      "p95_export_ms": 719.6,
+      "accepted_spans_per_second": 4178,
+      "profiled": true,
+      "exact_sql_count_assertions_passed": true
+    }
+  ],
+  "default_stages": {
+    "summary_ms": {
+      "begin_capacity": {
+        "max": 0.511836,
+        "p50": 0.064103,
+        "p95": 0.115808,
+        "p99": 0.25751
+      },
+      "commit": {
+        "max": 137.693563,
+        "p50": 6.356645,
+        "p95": 16.535159,
+        "p99": 33.011714
+      },
+      "insert": {
+        "max": 61.080513,
+        "p50": 17.206006,
+        "p95": 36.436199,
+        "p99": 48.694113
+      },
+      "total": {
+        "max": 158.586022,
+        "p50": 24.974727,
+        "p95": 51.378401,
+        "p99": 70.593248
+      }
+    },
+    "elapsed_share_percent": {
+      "begin_capacity": 0.253,
+      "insert": 70.173,
+      "commit": 29.574
+    },
+    "synchronous": 2,
+    "wal_autocheckpoint": 1000,
+    "sqlite_version": "3.54.1",
+    "max_wal_bytes": 4482592,
+    "reopened_spans": 69632,
+    "reopened_traces": 34816,
+    "duplicate_unchanged": true
+  },
+  "production_code_changed": false,
+  "http_span_counts": "derived from accepted exports, not independently recounted; earlier report/provenance wording corrected",
+  "provenance": {
+    "date": "2026-12-09",
+    "source_commit": "1741bd711a135f5eecab1ed40a4c6eae16a5c85a",
+    "test_binary_sha256": "4f8e9a49f11a7734fd4b08ddd47b326446d76fffd8ded8cfbaa7623ba5b90c79",
+    "source_sha256": {
+      "internal/storage/sqlite/concurrent_ingest_bench_test.go": "edac9a1d598e1c2c1313f8386d7ab083e5a2aa4555f599e14dd29ee2f07be7dc",
+      "internal/storage/sqlite/tail_latency_measure_test.go": "66488b104dd1f4463e8189efa6e8a2c1a9ed2bb8189e83439f120563b57769a0",
+      "internal/storage/sqlite/write_queue.go": "b7e020c3a94211d02e5d91da16406e52e414ba4df63c11b047b326520d69ca08",
+      "internal/storage/sqlite/ingest.go": "a90a5ba2303053139976e3c431bb4dfe33554a38574fa4b326ce2de02f6694a4"
+    },
+    "scope": "Existing storage-only diagnostics; no production writer or checkpoint change",
+    "environment": {
+      "cpu_quota": 4,
+      "memory_gib": 3,
+      "external_network": false,
+      "filesystem": "temporary Linux container filesystem"
+    },
+    "profile_caveat": "Profiles include startup, fixture setup, warmups and verification; profiled benchmark rates are not directly comparable to unprofiled HTTP measurements.",
+    "complete": true,
+    "artifact_sha256": {
+      "block-16.pprof": "b38d5a94ca58b06b5239b5cd54916011c42b6de01c836beefa0a766cef6a7177",
+      "block-4.pprof": "3a779a7d665c3f237c1fa25f9d68144efc29f282b0f6de7e22813bee9c14822a",
+      "cpu-16.pprof": "2dfe356031c70cfcbd835fa8d725248a67d08b2a368e77e38039a2525c84c315",
+      "cpu-4.pprof": "9860bb09fd7e525785ef9128c22df4725c3a0359398a950dcbdf91ca7cc00576",
+      "mutex-16.pprof": "f4939fc29bf5ecbfc10ec1b84231364847a29f6e412b0963e07420ea919f6458",
+      "mutex-4.pprof": "e6d336ae8e0077ad14fd9f8ddc3ed29850b704c30244990cd3d576af65f42740",
+      "producers-16.log": "7c7c7630da4eef1fed60f6e393251efbc0786f4541b598357bbe64fc5127aefa",
+      "producers-4.log": "8cca38785bd6651ce75b5fb2028179794dfc77e825b942a29690808cd90633df",
+      "stages.json": "790824190a147dfb911b0d79e186429ff2a28ab337ad7d712fa1f2517d009fa9",
+      "stages.log": "16106cf2f33a95a522769528d0310d8fef2cb43c78bf2981cc9ce7bfe456c7cd"
+    },
+    "validation": {
+      "profile_cases_passed": [
+        4,
+        16
+      ],
+      "default_stage_test_passed": true,
+      "profile_decode": "initial sandbox invocation timed out; subsequent local decoding completed after timed measurements"
+    }
+  }
+}
