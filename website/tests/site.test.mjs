@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile, stat} from 'node:fs/promises';
+import {createRequire} from 'node:module';
 import {resolve, join} from 'node:path';
 import test from 'node:test';
 
@@ -80,4 +81,20 @@ test('every published guide has a Turkish translation, preserving executable exa
     const blocks = (text) => [...text.replaceAll('\r\n', '\n').matchAll(/^```[^\n]*\n([\s\S]*?)^```/gm)].map((match) => match[0]);
     assert.deepEqual(blocks(translated), blocks(source), `${name}: CLI/config examples preserved`);
   }
+});
+
+// package.json overrides replace css-select, css-what and domutils with newer
+// major versions than these packages declare.
+test('packages the build uses still work with the overridden parsers', () => {
+  const require = createRequire(import.meta.url);
+  const PrettyError = require('pretty-error');
+  assert.match(new PrettyError().render(new Error('sample failure')), /sample failure/);
+  const {optimize} = require('svgo');
+  const {data} = optimize('<svg xmlns="http://www.w3.org/2000/svg"><style>.a>.b{fill:red}</style><g class="a"><path class="b" d="M0 0h1"/></g></svg>');
+  assert.match(data, /red/);
+});
+
+test('the blog stays off while its cheerio dependency cannot run on the overrides', async () => {
+  const config = await readFile(resolve(import.meta.dirname, '../docusaurus.config.js'), 'utf8');
+  assert.match(config, /^\s*blog: false,$/m);
 });
