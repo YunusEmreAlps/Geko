@@ -37,7 +37,8 @@ All changes:
   They are now removed once the group has received nothing for the whole
   retention period. Opening an existing database upgrades it to schema 23.
 
-- Update `golang.org/x/net` to v0.64.0 for GO-2026-7051 and GO-2026-7052.
+- Build with Go 1.26.12 and update `golang.org/x/net` to v0.64.0 for
+  GO-2026-7037, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052.
 
 - Add a real KafkaJS/official OTel SDK propagation pilot with separate producer
   and consumer processes, exact broker-offset and exception-hash checks,

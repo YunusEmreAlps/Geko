@@ -36,8 +36,10 @@ selector keeps the current guide. The development server serves one language
 at a time: use `npm start -- --locale tr` for Turkish. To test switching between
 languages, use the full production build and `npm run serve`.
 
-The pinned overrides in `package.json` patch inherited worker-pool, serializer
-and development-server dependencies. Review them when upgrading Docusaurus;
+The pinned overrides in `package.json` patch inherited worker-pool, serializer,
+HTML/CSS parser and development-server dependencies. The parser overrides break
+`cheerio`, which Docusaurus uses only for blog feeds, so keep `blog: false`
+until `cheerio` supports `domutils` 4. Review them when upgrading Docusaurus;
 remove an override only when upstream resolves to a fixed version. Run
 `npm audit` and the clean build/render checks after dependency changes.
 
