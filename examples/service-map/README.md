@@ -16,7 +16,7 @@ shows frontend → checkout → catalog, inventory and payments. Select payments
 to inspect the recorded timeout. Expand **Span waterfall** to inspect timings.
 The printed trace ID can also be pasted into **Go to trace ID**.
 
-Source builds also show synthetic PostgreSQL/Redis operations and unknown or
+From v0.3.0, Geko also shows synthetic PostgreSQL/Redis operations and unknown or
 conflicting client markers. For Kafka send/process observations and their
 explicit Span Link correlation, merge the following into Geko's config and
 restart Geko before running the example:

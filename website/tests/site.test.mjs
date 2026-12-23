@@ -31,7 +31,7 @@ test('published guides disclose development scope and have working local referen
     const html = await readFile(join(build, route, 'index.html'), 'utf8');
     assert(html.includes(route.startsWith('/tr/') ? 'Geliştirme dokümantasyonu' : 'Development documentation'), `${route}: localized development banner`);
     assert.match(html, route.startsWith('/tr/') ? /<html[^>]*lang="tr"/ : /<html[^>]*lang="en"/, `${route}: document language`);
-    assert(html.includes('v0.2.0'), `${route}: released baseline link`);
+    assert(html.includes('v0.3.0'), `${route}: released baseline link`);
     const englishPath = route.startsWith('/tr/') ? route.slice(3) : route;
     const filename = englishPath === '/' ? 'README.md' : englishPath.slice(1, -1) + '.md';
     const editDirectory = route.startsWith('/tr/')
@@ -62,11 +62,11 @@ test('published guides disclose development scope and have working local referen
   }
 });
 
-test('shared Markdown retains native disclosure and source-only evidence labels', async () => {
+test('shared Markdown retains native disclosure and evidence availability labels', async () => {
   const investigation = await readFile(join(build, 'investigate/index.html'), 'utf8');
   assert.match(investigation, /<details(?:\s|>)/, 'native details blocks render');
   const evidence = await readFile(join(build, 'evidence/index.html'), 'utf8');
-  assert(evidence.includes('Unreleased source feature'), 'evidence availability is local as well as global');
+  assert(evidence.includes('These commands require v0.3.0 or later'), 'evidence availability is local as well as global');
   assert(evidence.includes('geko evidence inspect'), 'code examples render');
   assert(!evidence.includes('href="../README.md'), 'repository paths do not leak into site routes');
 });

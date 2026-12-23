@@ -124,7 +124,7 @@ for environment configuration semantics.
 
 ## Real Kafka messaging pilot
 
-The source-build Kafka pilot starts an isolated Kafka broker and two separate
+The Kafka pilot, run from a repository checkout, starts an isolated Kafka broker and two separate
 Node.js applications. KafkaJS publishes and consumes actual messages; official
 OpenTelemetry SDKs export the explicitly instrumented operations to a temporary,
 token-protected Geko. The payload is synthetic. The existing service-map sample

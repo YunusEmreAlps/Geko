@@ -46,7 +46,7 @@ docker compose pull geko && docker compose up -d
 ```
 
 This runs the published image `ghcr.io/yunusemrealps/geko`. Set `GEKO_VERSION`
-in `.env` to pin a release, such as `0.2.0`, or run `docker compose up -d --build`
+in `.env` to pin a release, such as `0.3.0`, or run `docker compose up -d --build`
 to build the checkout instead.
 
 - **Access token** (`GEKO_ACCESS_TOKEN`): signs in to the dashboard with full

@@ -41,7 +41,7 @@ necessarily in an installed release. [CHANGELOG.md](https://github.com/YunusEmre
 **Unreleased** changes from tagged versions; run `geko version` to identify your
 binary. A release archive does not require Go to run.
 
-For source-only features, use the Go version in [go.mod](https://github.com/YunusEmreAlps/geko/blob/master/go.mod), build from
+For unreleased features, use the Go version in [go.mod](https://github.com/YunusEmreAlps/geko/blob/master/go.mod), build from
 the repository root, and invoke that binary explicitly:
 
 ```sh
@@ -50,9 +50,8 @@ go build -o bin/geko ./cmd/geko
 ```
 
 On Windows use `go build -o bin/geko.exe ./cmd/geko` and `./bin/geko.exe`.
-Run comparisons, offline evidence commands and the source-only workflows marked
-in their guides are not part of the documented v0.2.0 baseline. Avoid mixing a
-new source guide with an older binary or Action tag. Dashboard assets are
+Guides name the first release of newer features, such as "From v0.3.0". Avoid
+mixing a new source guide with an older binary or Action tag. Dashboard assets are
 embedded, so restart/rebuild after changing them.
 
 ## Maintain and validate

@@ -86,7 +86,7 @@ latency, throughput, production reliability, or agent-performance claims.
 
 ## Include a portable evidence package
 
-The source build also supports an opt-in offline handoff. Use a **new** work
+From v0.3.0, the walkthrough also supports an opt-in offline handoff. Use a **new** work
 directory and add `--package-evidence` to both phases:
 
 ```sh
@@ -101,7 +101,7 @@ reports, with strict trace redaction, and records `evidence-package.json` inside
 the corresponding report. Existing package directories are refused. An error or
 timeout fails the harness and leaves any partial output for inspection; use a
 fresh work directory on retry. Without the flag the existing walkthrough is
-unchanged. These commands require a source build and are not in v0.2.0.
+unchanged.
 
 The baseline package contains one failing trace. The verify package contains no
 failing trace files and includes the recomputed `comparison.json`. Both snapshots

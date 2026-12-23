@@ -84,4 +84,4 @@ root, or build `go build -o bin/geko ./cmd/geko` and invoke `./bin/geko`.
 On Windows build `go build -o bin/geko.exe ./cmd/geko` and invoke `./bin/geko.exe`.
 Dashboard assets are embedded: rebuild/restart
 after editing them. New source features may differ from the
-[v0.2.0 documentation baseline](https://github.com/YunusEmreAlps/geko/tree/v0.2.0/docs).
+[v0.3.0 documentation baseline](https://github.com/YunusEmreAlps/geko/tree/v0.3.0/docs).

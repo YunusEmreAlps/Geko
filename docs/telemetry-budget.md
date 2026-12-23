@@ -56,8 +56,7 @@ dedicated rows reserved for configured service limits.
 
 ## Optional volume history
 
-**Unreleased source feature:** persistent history and `--hour` require a build
-newer than v0.2.0. Enable them explicitly in YAML:
+Persistent history and `--hour` require v0.3.0 or later. Enable them explicitly in YAML:
 
 ```yaml
 telemetry_budget:
@@ -144,7 +143,7 @@ about the exact latency cost in a real workload.
 
 ## Change reporting limits while running
 
-In source builds after v0.2.0, an administrator can open **Settings → Budget
+From v0.3.0, an administrator can open **Settings → Budget
 limits**, edit the reporting YAML and choose **Save Budget limits**. Budget must
 already be enabled with a loaded writable configuration. Changes apply to the
 existing tracker without resetting volume, cardinality observations or history.

@@ -33,16 +33,19 @@ package-manager or participant validation. Those remain separate gates.
 
 ## Steps
 
-Choose the intended version first; `0.2.1` below is an example, not a scheduled
+Choose the intended version first; `0.3.1` below is an example, not a scheduled
 release. Keep the same value for tagging, downloads and package manifests:
 
 ```sh
-VERSION=0.2.1
+VERSION=0.3.1
 ```
 
 1. Check that CI passes on `master`, including the release snapshot job.
 2. Move the entries under **Unreleased** in [CHANGELOG.md](../CHANGELOG.md) to a
-   section for the version and date, and commit.
+   section for the version and date. Replace "unreleased" notes in the English
+   and Turkish guides with "From vX.Y.Z", and update the documentation baseline
+   under `website`, the Action examples and the default version in
+   `release-validation.yml`. Commit.
 3. Tag and push. The tag is public as soon as it is pushed:
 
    ```sh

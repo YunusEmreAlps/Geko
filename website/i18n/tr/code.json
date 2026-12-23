@@ -331,7 +331,7 @@
     "description": "Development documentation scope; keep command and baseline placeholders."
   },
   "site.baselineDocumentation": {
-    "message": "v0.2.0 sürümünün belgeleri",
+    "message": "v0.3.0 sürümünün belgeleri",
     "description": "A documented baseline, not a claim about the latest release."
   }
 }

@@ -86,5 +86,5 @@ Sonraki komutlarda deponun kök dizininde `geko` yerine `go run ./cmd/geko` kull
 `go build -o bin/geko.exe ./cmd/geko` ile derleyip `./bin/geko.exe` çağırın.
 Arayüz dosyaları çalıştırılabilir dosyaya gömülüdür; düzenledikten sonra yeniden derleyip
 başlatın. Kaynaktaki yeni özellikler
-[v0.2.0 sürümünün belgelerinden](https://github.com/YunusEmreAlps/geko/tree/v0.2.0/docs)
+[v0.3.0 sürümünün belgelerinden](https://github.com/YunusEmreAlps/geko/tree/v0.3.0/docs)
 farklı olabilir.

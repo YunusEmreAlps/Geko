@@ -17,7 +17,7 @@ Find a failure, follow its trace, and triage recurring errors. [Documentation in
 
 ## Save recurring project views
 
-In source builds after v0.2.0, open **Saved views** below the filters in **All
+From v0.3.0, open **Saved views** below the filters in **All
 traces**, **Failures** or **Error groups**. Apply your application/service/time
 filters, enter a name and choose **Save current view**. Up to 12 views can be
 saved; names have at most 64 characters. Reusing a name (ignoring case) replaces
@@ -54,7 +54,7 @@ normal server-rendered filters and trace lookup keep working.
 
 ## Inspect dependency operations
 
-In source builds after v0.2.0, **Service map** also shows captured database,
+From v0.3.0, **Service map** also shows captured database,
 cache, external HTTP/RPC and messaging operations. PostgreSQL/Redis clients can
 be classified from existing DB attributes; Kafka activities require retained
 messaging system and operation fields. [Optional capture keys](connect.md#capture-dependency-labels)
@@ -115,7 +115,7 @@ list and waterfall page through the whole trace.
 
 ## Inspect observed span timing
 
-In source builds after v0.2.0, open **Observed timing** in **Span details**.
+From v0.3.0, open **Observed timing** in **Span details**.
 The native disclosure is collapsed initially and also works without JavaScript.
 It uses the same retained snapshot as the map, up to 500 spans, with no extra
 query or background collection.
@@ -188,7 +188,7 @@ entry span and no failure evidence for the same application, namespace,
 service, operation and environment. The comparison shows both request
 durations, the difference, span counts and a link to each trace.
 
-In source builds after v0.2.0, the comparison page also offers **Successful
+From v0.3.0, the comparison page also offers **Successful
 trace ID → Compare selected trace**. Open **All traces**, find a suitable
 successful request, and paste its 32-character ID. The chosen trace can be older
 than the automatic reference; service versions may differ. The same eligibility
@@ -259,9 +259,11 @@ Triage a group from its summary: **Resolve** hides it until a matching trace is
 received again, when it returns to the open list marked **Reopened**. **Mute**
 hides it for good and stops its notifications. **Open**, **Resolved** and **Muted**
 next to the view switcher list each state. Groups first received since your
-last visit to the open list are marked **New** in that browser. Triage states
-expire with trace retention. Because the application is part of a group's
-identity, changing a service mapping starts new groups.
+last visit to the open list are marked **New** in that browser. A group keeps
+its triage state while it has stored traces, and Geko forgets the state once the
+group has received nothing for the whole retention period. Because the
+application is part of a group's identity, changing a service mapping starts new
+groups.
 
 Enter the release that contains the fix in **Fixed in version** when you resolve
 a group. Geko then reopens it only for traces whose evidence service reports
@@ -272,7 +274,7 @@ while no matching trace from that version has arrived.
 Use **Add a note or issue link** in the summary to record what the team knows
 and link the Jira, Linear or GitHub issue. The group list shows an **Issue**
 link, and `list_failure_groups` on `/mcp` returns them as `note` and `issue_url`. Notes
-expire with trace retention, like triage states. Anyone who can triage can edit
+are kept as long as triage states. Anyone who can triage can edit
 them; the audit log records the change without the note's text.
 
 **Pin trace** on a trace page keeps that trace past retention and capacity
@@ -305,6 +307,13 @@ stream; browsers that send a cross-site `Sec-Fetch-Site` header are refused.
 Set `GEKO_WEBHOOK_URL` to send a message when an error group is first received,
 or when a resolved group recurs. Muted groups never notify. Geko checks every
 30 seconds and sends at most five messages per check, then one summary.
+
+If a webhook is unreachable or answers HTTP 408, 425, 429 or 5xx,
+Geko retries for up to 24 hours, waiting longer after each failure, up to 15
+minutes. Other webhooks are not delayed, and a group muted in the meantime is
+not sent. Other 4xx answers are logged and not retried. Retries of new groups
+are kept in memory, so a restart drops them. The weekly digest and test
+notifications are not retried.
 
 `GEKO_WEBHOOK_FORMAT` is `slack`, `discord`, `ntfy` or `json`. Slack, Discord and
 ntfy.sh URLs are recognized automatically; any other URL receives JSON with an

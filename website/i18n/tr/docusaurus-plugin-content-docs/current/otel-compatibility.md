@@ -65,7 +65,7 @@ Genişletilmiş matris yol başına on bir, toplamda 33 hücre içerir. Yukarıd
 
 ## Gerçek Kafka mesajlaşma testi {#real-kafka-messaging-pilot}
 
-Kaynak derlemesindeki Kafka testi, bağımsız bir broker ve iki ayrı Node.js
+Depo kopyasından çalıştırılan Kafka testi, bağımsız bir broker ve iki ayrı Node.js
 uygulaması başlatır. KafkaJS gerçek mesaj gönderip alır; resmi OpenTelemetry
 SDK'ları, uygulamada açıkça oluşturulan span'leri geçici ve token korumalı Geko'ya
 gönderir. Mesaj içeriği test verisidir. Mevcut service-map örneği ise ayrı bir

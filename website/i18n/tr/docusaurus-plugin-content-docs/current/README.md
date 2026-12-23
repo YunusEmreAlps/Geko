@@ -43,7 +43,7 @@ sürümünüzde bulunmayabilir. [CHANGELOG.md](https://github.com/YunusEmreAlps/
 sürümünü öğrenmek için `geko version` çalıştırın. Yayımlanan sürümleri çalıştırmak
 için Go kurulu olması gerekmez.
 
-Yalnızca kaynakta bulunan özellikler için [go.mod](https://github.com/YunusEmreAlps/geko/blob/master/go.mod)
+Henüz yayımlanmamış özellikler için [go.mod](https://github.com/YunusEmreAlps/geko/blob/master/go.mod)
 dosyasındaki Go sürümünü kullanın, deponun kök dizininde derleyin ve oluşan çalıştırılabilir dosyayı doğrudan çağırın:
 
 ```sh
@@ -52,9 +52,8 @@ go build -o bin/geko ./cmd/geko
 ```
 
 Windows'ta `go build -o bin/geko.exe ./cmd/geko` ve `./bin/geko.exe` kullanın.
-Çalıştırma karşılaştırmaları, çevrimdışı kanıt komutları ve rehberlerde yalnızca kaynakta
-bulunduğu belirtilen akışlar, belgelenmiş v0.2.0 referans sürümünde yoktur. Yeni
-kaynak rehberini eski bir çalıştırılabilir dosya veya Action etiketiyle karıştırmayın. Arayüz
+Rehberler, yeni özelliklerin ilk yayımlandığı sürümü "v0.3.0 sürümünden itibaren"
+gibi belirtir. Yeni kaynak rehberini eski bir çalıştırılabilir dosya veya Action etiketiyle karıştırmayın. Arayüz
 dosyaları çalıştırılabilir dosyaya gömülüdür; değişiklikten sonra yeniden derleyip başlatın.
 
 ## Bakım ve doğrulama {#maintain-and-validate}

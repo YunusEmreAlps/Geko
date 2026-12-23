@@ -17,7 +17,7 @@ Bir hata bulun, trace'ini inceleyin ve yinelenen hataları değerlendirin. [Dok�
 
 ## Sık kullandığınız proje görünümlerini kaydedin {#save-recurring-project-views}
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümlerde **All traces**, **Failures** veya
+v0.3.0 sürümünden itibaren **All traces**, **Failures** veya
 **Error groups** bölümlerindeki filtrelerin altında **Saved views** bölümünü açın.
 Uygulama/servis/zaman filtrelerinizi uygulayın, bir ad girin ve **Save current view**
 seçeneğini seçin. En fazla 12 görünüm kaydedilebilir; adlar en fazla 64 karakter
@@ -58,7 +58,7 @@ kullanılamıyorsa normal, sunucuda oluşturulan filtreler ve trace araması ça
 
 ## Bağımlılık işlemlerini inceleyin {#inspect-dependency-operations}
 
-v0.2.0 sonrasındaki kaynak derlemelerinde **Service map**, kaydedilmiş veritabanı,
+v0.3.0 sürümünden itibaren **Service map**, kaydedilmiş veritabanı,
 cache, dış HTTP/RPC ve mesajlaşma işlemlerini de gösterir. PostgreSQL/Redis
 çağrıları mevcut DB özniteliklerinden sınıflandırılabilir. Kafka aktiviteleri için
 mesajlaşma sistemi ve işlem türünün saklanmış olması gerekir.
@@ -123,7 +123,7 @@ halinde gösterir.
 
 ## Gözlemlenen span zamanlamasını inceleyin {#inspect-observed-span-timing}
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümlerde **Span details** içindeki
+v0.3.0 sürümünden itibaren **Span details** içindeki
 **Observed timing** bölümünü açın. Bu açılır bölüm başlangıçta kapalıdır ve
 JavaScript olmadan da çalışır. Ek sorgu çalıştırmadan veya arka planda veri toplamadan,
 haritayla aynı saklanan anlık görüntüdeki en fazla 500 span'i kullanır.
@@ -200,7 +200,7 @@ seçeneğini seçin. Geko aynı uygulama, ad alanı, servis, işlem ve ortam iç
 giriş span'i bulunan ve hata kanıtı içermeyen, en son alınan trace'i seçer. Karşılaştırma
 her iki isteğin süresini, aradaki farkı, span sayılarını ve her trace'e bir bağlantıyı gösterir.
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümlerde karşılaştırma sayfası ayrıca
+v0.3.0 sürümünden itibaren karşılaştırma sayfası ayrıca
 **Successful trace ID → Compare selected trace** seçeneğini sunar. **All traces**
 bölümünü açın, uygun bir başarılı istek bulun ve 32 karakterlik kimliğini yapıştırın.
 Seçilen trace otomatik seçilen referans trace'ten daha eski olabilir; servis sürümleri farklı olabilir.
@@ -273,9 +273,10 @@ Bir grubu özetinden değerlendirin: **Resolve**, tekrar eşleşen bir trace al�
 grubu gizler; ardından grup **Reopened** işaretiyle açık listeye döner. **Mute** grubu
 kalıcı olarak gizler ve bildirimlerini durdurur. Görünüm değiştiricinin yanındaki
 **Open**, **Resolved** ve **Muted** her durumu listeler. Açık listeye son ziyaretinizden
-bu yana ilk kez alınan gruplar o tarayıcıda **New** olarak işaretlenir. Değerlendirme
-durumlarının süresi trace saklama süresiyle birlikte dolar. Uygulama grup kimliğinin
-bir parçası olduğundan servis eşlemesini değiştirmek yeni gruplar başlatır.
+bu yana ilk kez alınan gruplar o tarayıcıda **New** olarak işaretlenir. Bir grup, kayıtlı
+trace'i olduğu sürece değerlendirme durumunu korur; Geko bu durumu ancak grup saklama
+süresi boyunca hiç trace almadığında siler. Uygulama grup kimliğinin bir parçası
+olduğundan servis eşlemesini değiştirmek yeni gruplar başlatır.
 
 Bir grubu çözüldü olarak işaretlerken düzeltmeyi içeren sürümü **Fixed in version**
 alanına girin. Geko bundan sonra grubu yalnızca kanıt servisi o `service.version`
@@ -286,8 +287,8 @@ trace gelmediği sürece grup listesi **Resolved in 1.4.2** gösterir.
 Ekibin bildiklerini kaydetmek ve Jira, Linear veya GitHub kaydına bağlantı vermek
 için özetteki **Add a note or issue link** seçeneğini kullanın. Grup listesi bir
 **Issue** bağlantısı gösterir; `/mcp` üzerindeki `list_failure_groups` bunları `note`
-ve `issue_url` olarak döndürür. Notların süresi, değerlendirme durumları gibi trace
-saklama süresiyle birlikte dolar. Değerlendirme yapabilen herkes bunları düzenleyebilir;
+ve `issue_url` olarak döndürür. Notlar, değerlendirme durumları kadar
+saklanır. Değerlendirme yapabilen herkes bunları düzenleyebilir;
 denetim günlüğü değişikliği not metnini içermeden kaydeder.
 
 Trace sayfasındaki **Pin trace**, örneğin bir hata kaydına eklenen yeniden üretim kanıtını
@@ -322,6 +323,13 @@ Bir hata grubu ilk kez alındığında veya çözülmüş bir grup tekrarlandı�
 göndermek için `GEKO_WEBHOOK_URL` ayarlayın. Susturulmuş gruplar hiçbir zaman bildirim
 göndermez. Geko her 30 saniyede bir kontrol eder ve her kontrolde en fazla beş mesaj,
 ardından bir özet gönderir.
+
+Webhook'a ulaşılamazsa veya webhook HTTP 408, 425, 429 ya da 5xx yanıtı verirse Geko
+24 saate kadar yeniden dener; her başarısızlıktan sonra en fazla 15 dakikaya çıkan daha
+uzun bir süre bekler. Diğer webhook'lar gecikmez ve bu arada susturulan bir grup
+gönderilmez. Diğer 4xx yanıtları günlüğe yazılır ve yeniden denenmez. Yeni grupların
+yeniden denemeleri bellekte tutulur; yeniden başlatma bunları siler. Haftalık özet ve
+test bildirimleri yeniden denenmez.
 
 `GEKO_WEBHOOK_FORMAT`, `slack`, `discord`, `ntfy` veya `json` değerini alır. Slack,
 Discord ve ntfy.sh URL'leri otomatik tanınır; diğer URL'lere `event` (`new_group`,

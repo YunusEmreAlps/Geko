@@ -146,7 +146,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: YunusEmreAlps/geko@v0.2.0
+      - uses: YunusEmreAlps/geko@v0.3.0
         with:
           run: go test ./...
 ```
@@ -172,16 +172,14 @@ failure-count PR comment. It preserves the child command's exit code. The report
 quotes every telemetry value as code, so a planted
 mention, link or image in an exception message stays plain text.
 
-### Optional verified package (source builds)
+### Optional verified package
 
-**Unreleased source feature:** both the Action checkout and the Geko binary
-must include the evidence commands; v0.2.0 does not support this input. For
-example, inside a Geko checkout with a source-built `./bin/geko`:
+From v0.3.0, the Action can upload a checked package instead of raw reports.
+Both the Action tag and the Geko binary must be v0.3.0 or later:
 
 ```yaml
-- uses: ./
+- uses: YunusEmreAlps/geko@v0.3.0
   with:
-    geko-binary: ./bin/geko
     run: go test ./...
     package-evidence: "true"
     comment: "false"
@@ -207,14 +205,12 @@ and follow the [package privacy limits](evidence.md).
 
 Use `geko evidence preview`, `pack` and `inspect` to hand off bounded run reports.
 See [Offline evidence packages](evidence.md) for commands, limits, redaction,
-inspection and package comparison. These commands require a source build; they
-are not in v0.2.0.
+inspection and package comparison. These commands require v0.3.0 or later.
 
 ## Compare two runs
 
-**Unreleased source feature:** the commands and `baseline` Action input below
-require a build from this checkout; they are not in v0.2.0. Keep using the
-released Action without `baseline`, or supply a newly built `geko-binary`.
+The commands and `baseline` Action input below require v0.3.0 or later, for both
+the Action tag and the Geko binary.
 
 ```sh
 geko run --report before -- <your test command>
@@ -279,15 +275,14 @@ database and is covered by the retained-only warning, not invented loss counts.
 
 ### Explicit CI baseline
 
-Build Geko from the checkout and provide a baseline `run.json` downloaded by
-your workflow, or copied from an earlier step. Geko does not select or download
+Provide a baseline `run.json` downloaded by your workflow, or copied from an
+earlier step. Geko does not select or download
 another PR's artifacts automatically:
 
 ```yaml
-- uses: ./
+- uses: YunusEmreAlps/geko@v0.3.0
   id: evidence
   with:
-    geko-binary: ./bin/geko
     run: npm test
     baseline: ./baseline/run.json
     comment: "false"

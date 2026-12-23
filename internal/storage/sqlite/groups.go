@@ -152,9 +152,9 @@ func (s *Store) SetGroupState(ctx context.Context, key string, state investigati
 		return s.changed(writeError(err))
 	case investigation.GroupResolved, investigation.GroupMuted:
 		return s.changed(s.withinCapacity(ctx, func(tx *sql.Tx) error {
-			_, err := tx.ExecContext(ctx, `INSERT INTO group_states (group_key, state, changed_ns, version, changed_by) VALUES (?, ?, ?, ?, ?)
+			_, err := tx.ExecContext(ctx, `INSERT INTO group_states (group_key, state, changed_ns, version, changed_by, active_ns) VALUES (?1, ?2, ?3, ?4, ?5, ?3)
  ON CONFLICT (group_key) DO UPDATE SET state = excluded.state, changed_ns = excluded.changed_ns, version = excluded.version,
- changed_by = excluded.changed_by`, key, string(state), now.UnixNano(), version, by)
+ changed_by = excluded.changed_by, active_ns = excluded.active_ns`, key, string(state), now.UnixNano(), version, by)
 			return err
 		}))
 	default:
@@ -179,9 +179,9 @@ func (s *Store) SetGroupNote(ctx context.Context, key, note, issueURL, by string
 		return s.changed(writeError(err))
 	}
 	return s.changed(s.withinCapacity(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, `INSERT INTO group_notes (group_key, note, issue_url, changed_ns, changed_by) VALUES (?, ?, ?, ?, ?)
+		_, err := tx.ExecContext(ctx, `INSERT INTO group_notes (group_key, note, issue_url, changed_ns, changed_by, active_ns) VALUES (?1, ?2, ?3, ?4, ?5, ?4)
  ON CONFLICT (group_key) DO UPDATE SET note = excluded.note, issue_url = excluded.issue_url, changed_ns = excluded.changed_ns,
- changed_by = excluded.changed_by`, key, note, issueURL, now.UnixNano(), by)
+ changed_by = excluded.changed_by, active_ns = excluded.active_ns`, key, note, issueURL, now.UnixNano(), by)
 		return err
 	}))
 }

@@ -1,6 +1,43 @@
 # Changelog
 
-## Unreleased
+## v0.3.0 (2026-12-23)
+
+Highlights:
+
+- **Compare two test runs.** `geko run --baseline` and `geko compare-runs` show
+  which error groups are new, recurring or no longer observed, also in the
+  GitHub Action and through MCP.
+- **Hand over a failure offline.** `geko evidence preview`, `pack` and `inspect`
+  turn a run report into a checked, redacted package.
+- **See dependencies in a trace.** The service map shows database, cache,
+  external API and messaging operations, and follows Span Links.
+- **Change settings without a restart.** Administrators can edit retention,
+  capacity, redaction, trace links, owners, budget limits and the digest.
+- **Triage and notifications that hold.** A muted or resolved group keeps its
+  state while it is active, and a failed webhook delivery is retried.
+
+Upgrading from v0.2.0:
+
+- The first start upgrades the database from schema 20 to 23 in one
+  transaction. v0.2.0 can't open it afterwards, so back up the file first if
+  you may need to go back.
+- A state or note that v0.2.0 already expired is not restored. Mute or resolve
+  such a group again.
+
+All changes:
+
+- Retry new and reopened group notifications for up to 24 hours when a webhook
+  is unreachable or temporarily failing, with per-webhook backoff and without
+  repeating delivered messages. Previously one failed delivery, or one failed
+  query while checking for new groups, dropped the notification permanently.
+
+- Keep an error group's resolved or muted state, note and issue link while the
+  group is active. Previously they expired one retention period after they were
+  set, so a muted group that kept failing reopened after seven days by default.
+  They are now removed once the group has received nothing for the whole
+  retention period. Opening an existing database upgrades it to schema 23.
+
+- Update `golang.org/x/net` to v0.64.0 for GO-2026-7051 and GO-2026-7052.
 
 - Add a real KafkaJS/official OTel SDK propagation pilot with separate producer
   and consumer processes, exact broker-offset and exception-hash checks,

@@ -137,3 +137,18 @@ func (discard) SetGroupNote(context.Context, string, string, string, string, tim
 func (discard) SetTracePin(context.Context, telemetry.TraceID, bool, string, time.Time) error {
 	return nil
 }
+
+// The trace page describes a span without captured metadata as one written by
+// an older Geko, which a new demo dataset never is.
+func TestSpansCarryCapturedMetadata(t *testing.T) {
+	now := time.Now()
+	dataset, err := Seed(t.Context(), discard{}, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, span := range dataset.Trace(now) {
+		if !span.OTel.Present {
+			t.Fatalf("%s %s looks like a record from an older version", span.ServiceName, span.Name)
+		}
+	}
+}

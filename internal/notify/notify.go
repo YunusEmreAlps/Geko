@@ -99,6 +99,8 @@ type Notifier struct {
 	// settled holds groups a full check has seen, so later checks can skip
 	// grouping every stored failure while nothing new appears.
 	settled map[string]time.Time
+	// retries holds webhooks with undelivered notifications, by URL.
+	retries map[string]retry
 }
 
 // New returns a notifier that reports groups first received after start.
@@ -108,7 +110,7 @@ func New(webhook string, format Format, baseURL string, store Store, start time.
 	return &Notifier{
 		webhook: Webhook{webhook, format}, baseURL: strings.TrimRight(baseURL, "/"), store: store,
 		client: &http.Client{Timeout: 10 * time.Second}, since: start, recent: make(map[string]time.Time),
-		settled: make(map[string]time.Time),
+		settled: make(map[string]time.Time), retries: make(map[string]retry),
 	}
 }
 
@@ -225,21 +227,28 @@ func (n *Notifier) groups(ctx context.Context, from *time.Time, window time.Time
 }
 
 // Check sends notifications for groups first received, or reopened, since the
-// previous check.
+// previous check, and retries those a webhook failed to receive.
 func (n *Notifier) Check(ctx context.Context, now time.Time) error {
 	window := n.since.Add(-overlap)
+	oldest := n.oldestWindow(now, window)
 	// Only failures since the window can raise an event. Group the whole store,
 	// which a new group needs for its first observation, only when one of them
 	// belongs to a group no full check has seen, or reopens one unannounced.
-	groups, err := n.groups(ctx, &window, window)
+	received, err := n.groups(ctx, &window, window)
 	if err != nil {
 		return err
 	}
-	full := false
-	for _, group := range groups {
+	full := n.retryDue(now)
+	for _, group := range received {
+		if full {
+			break
+		}
 		if _, seen := n.settled[group.Key]; !seen {
 			full = true
 			break
+		}
+		if webhook, _ := n.destination(group.Application); n.waiting(webhook.URL, now) {
+			continue
 		}
 		if group.State == investigation.GroupReopened && group.StateChanged != nil {
 			notified, err := n.store.GroupNotified(ctx, group.Key)
@@ -252,7 +261,15 @@ func (n *Notifier) Check(ctx context.Context, now time.Time) error {
 			}
 		}
 	}
-	for _, group := range groups {
+	var sendErr error
+	if full {
+		// A failed query returns before the groups settle, so the next check
+		// looks at them again.
+		if sendErr, err = n.notify(ctx, now, window, oldest); err != nil {
+			return err
+		}
+	}
+	for _, group := range received {
 		n.settled[group.Key] = now
 	}
 	for key, seen := range n.settled {
@@ -260,24 +277,30 @@ func (n *Notifier) Check(ctx context.Context, now time.Time) error {
 			delete(n.settled, key)
 		}
 	}
-	if !full {
-		n.advance(now, window)
-		return nil
-	}
-	if groups, err = n.groups(ctx, nil, window); err != nil {
-		return err
+	n.advance(now, oldest)
+	return sendErr
+}
+
+// notify groups every stored failure and sends the events since window, or
+// since the window of a webhook being retried. err is a failed query, before
+// anything was sent.
+func (n *Notifier) notify(ctx context.Context, now, window, oldest time.Time) (sendErr, err error) {
+	groups, err := n.groups(ctx, nil, oldest)
+	if err != nil {
+		return nil, err
 	}
 	var events []event
 	for _, group := range groups {
+		webhook, _ := n.destination(group.Application)
 		switch {
-		case group.State == investigation.GroupOpen && !group.FirstObserved.Before(window):
+		case group.State == investigation.GroupOpen && !group.FirstObserved.Before(n.windowFor(webhook.URL, now, window)):
 			if _, sent := n.recent[group.Key]; !sent {
 				events = append(events, event{Kind: "new_group", Group: group, Owner: n.owners.For(group.Application, group.Service)})
 			}
 		case group.State == investigation.GroupReopened && group.StateChanged != nil:
 			notified, err := n.store.GroupNotified(ctx, group.Key)
 			if err != nil {
-				return err
+				return nil, err
 			}
 			if notified.Before(*group.StateChanged) {
 				events = append(events, event{Kind: "reopened_group", Group: group, Owner: n.owners.For(group.Application, group.Service)})
@@ -285,13 +308,15 @@ func (n *Notifier) Check(ctx context.Context, now time.Time) error {
 		}
 	}
 
-	// Each webhook gets at most maxMessages, then one summary of the rest.
-	var sendErr error
+	// handled events are not sent again: delivered, summarized or rejected by
+	// their webhook, or without one.
+	var handled []event
 	var order []string
 	pending := make(map[string][]event)
 	for _, e := range events {
 		webhook, ok := n.destination(e.Group.Application)
 		if !ok {
+			handled = append(handled, e)
 			continue
 		}
 		if _, seen := pending[webhook.URL]; !seen {
@@ -300,27 +325,28 @@ func (n *Notifier) Check(ctx context.Context, now time.Time) error {
 		pending[webhook.URL] = append(pending[webhook.URL], e)
 	}
 	for _, target := range order {
+		if n.waiting(target, now) {
+			continue
+		}
 		queued := pending[target]
 		webhook, _ := n.destination(queued[0].Group.Application)
-		for i, e := range queued {
-			if i == maxMessages {
-				sendErr = errors.Join(sendErr, n.send(ctx, webhook, n.summary(len(queued)-maxMessages, n.ownApplication(e.Group.Application))))
-				break
-			}
-			e.URL = n.groupURL(e.Group.Key)
-			sendErr = errors.Join(sendErr, n.send(ctx, webhook, e))
+		count, retry, err := n.deliver(ctx, webhook, queued)
+		handled = append(handled, queued[:count]...)
+		sendErr = errors.Join(sendErr, err)
+		if retry {
+			n.postpone(target, now, window)
 		}
 	}
-	// Record every event, including summarized ones, so none repeats.
-	for _, e := range events {
+	// A webhook whose retry was due and didn't fail again has nothing left.
+	maps.DeleteFunc(n.retries, func(_ string, r retry) bool { return !now.Before(r.at) })
+	for _, e := range handled {
 		if e.Kind == "new_group" {
 			n.recent[e.Group.Key] = now
 		} else if err := n.store.MarkGroupNotified(ctx, e.Group.Key, now); err != nil {
 			sendErr = errors.Join(sendErr, err)
 		}
 	}
-	n.advance(now, window)
-	return sendErr
+	return sendErr, nil
 }
 
 // Test sends a sample message to every webhook to confirm they work.
@@ -504,8 +530,8 @@ func (n *Notifier) send(ctx context.Context, webhook Webhook, e event) error {
 	}
 	defer response.Body.Close()
 	_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, 64<<10))
-	if response.StatusCode < 200 || response.StatusCode > 299 {
-		return fmt.Errorf("send webhook to %s: %s", webhook.Host(), response.Status)
+	if err := responseError(response); err != nil {
+		return fmt.Errorf("send webhook to %s: %w", webhook.Host(), err)
 	}
 	return nil
 }

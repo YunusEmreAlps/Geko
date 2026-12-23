@@ -60,7 +60,7 @@ base keeps shared guide and asset changes within the build's input scope.
 No Go server, SQLite file, access token or API secret is needed by this site.
 
 All pages are development documentation. The non-dismissible banner links the
-v0.2.0 documentation baseline without claiming it is the latest release.
+v0.3.0 documentation baseline without claiming it is the latest release.
 Keep source-only availability notes next to affected commands. Update this
 policy deliberately when released documentation becomes the default.
 

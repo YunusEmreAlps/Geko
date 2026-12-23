@@ -15,7 +15,7 @@ source: default, YAML, or environment.
 
 ## Live settings
 
-In source builds after v0.2.0, administrators can change **Trace link URL** and
+From v0.3.0, administrators can change **Trace link URL** and
 **Link name** under **Settings → Live settings**. **Save and apply** writes the
 loaded YAML file and updates links on subsequent trace-page requests without
 restarting. Clear both fields to disable the link. The URL must be HTTP(S),
@@ -314,8 +314,9 @@ relative `GEKO_DB_PATH` resolves from the working directory.
   and are checked like an export, also before the first export after startup.
   When the file is full and has no reusable pages, setting one fails with the
   same capacity error; clearing a note or reopening a group always works.
-  Notes and states of groups with no stored trace are kept, so a resolved or
-  muted group stays so when it recurs, and expire with the retention period.
+  Notes and states are kept while a group has stored traces, and until it has
+  received nothing for the whole retention period, so a resolved or muted group
+  stays so when it recurs, also after its traces were evicted.
 - The WAL and shared-memory files use space beyond the limit. Stop the server
   and run `geko compact` to shrink the main file. `geko doctor` reports each
   file's size and the reusable pages.
@@ -397,8 +398,8 @@ accepted span volume and attribute cardinality.
 | `geko backup <file>` | Write a consistent copy of the database to a new file, while the server runs. |
 | `geko run -- <command>` | Run a command with exporters pointing at Geko, then list the failures received meanwhile. See [Check a test run](agents.md#check-a-test-run). |
 | `geko version` | Print build information. |
-| `geko compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE` | Compare observed run groups from IDs, snapshot files or verified package directories, locally or with `--server`; `--json` returns structured results. Unreleased; see [Compare two runs](agents.md#compare-two-runs). |
-| `geko evidence preview\|pack\|inspect --from DIR` | Prepare or verify an offline run-report package; pack requires `--out NEW_DIR`. Unreleased; see [Offline evidence packages](evidence.md). |
+| `geko compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE` | Compare observed run groups from IDs, snapshot files or verified package directories, locally or with `--server`; `--json` returns structured results. From v0.3.0; see [Compare two runs](agents.md#compare-two-runs). |
+| `geko evidence preview\|pack\|inspect --from DIR` | Prepare or verify an offline run-report package; pack requires `--out NEW_DIR`. From v0.3.0; see [Offline evidence packages](evidence.md). |
 
 The dashboard's data is also available as JSON on the dashboard listener, which
 is the shared HTTP listener unless `dashboard_addr` is set:

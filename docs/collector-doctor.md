@@ -50,7 +50,7 @@ for Collector-side options.
 
 ## Return to a connection check
 
-In source builds after v0.2.0, opening Collector Doctor from **Connect → Delivery
+From v0.3.0, opening Collector Doctor from **Connect → Delivery
 diagnostics** keeps a validated local return context through Refresh and sample
 comparison. **Back to connection check** restores the service/application,
 protocol, configured token name and observation start. An old observation can

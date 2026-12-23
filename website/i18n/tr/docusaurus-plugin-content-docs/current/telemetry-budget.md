@@ -35,7 +35,7 @@ Kardinalite, seçilen span ve kaynak özniteliklerindeki farklı skaler değerle
 
 ## İsteğe bağlı hacim geçmişi {#optional-volume-history}
 
-**Henüz yayımlanmamış, kaynak kodda bulunan özellik:** kalıcı geçmiş ve `--hour` için v0.2.0 sonrasında kaynak koddan derlenmiş bir sürüm gerekir. Bunları YAML içinde açıkça etkinleştirin:
+Kalıcı geçmiş ve `--hour` v0.3.0 veya sonrasını gerektirir. Bunları YAML içinde açıkça etkinleştirin:
 
 ```yaml
 telemetry_budget:
@@ -77,7 +77,7 @@ go test ./internal/storage/sqlite -run '^$' -bench '^BenchmarkBudgetHistoryWrite
 
 ## Çalışırken raporlama sınırlarını değiştirin {#change-reporting-limits-while-running}
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümlerde bir yönetici **Settings → Budget limits** bölümünü açabilir, raporlama YAML'ını düzenleyebilir ve **Save Budget limits** seçeneğini kullanabilir. Bütçe önceden etkinleştirilmiş, yapılandırma yüklenmiş ve dosya yazılabilir durumda olmalıdır. Değişiklikler; hacmi, kardinalite gözlemlerini veya geçmişi sıfırlamadan mevcut izleyiciye uygulanır. Hem canlı hem de geçmiş raporlar mevcut sınırları kullanır. Toplanacak öznitelikleri değiştirmek veya bütçeyi etkinleştirip devre dışı bırakmak hâlâ yeniden başlatma gerektirir. Geçmişin saklama süresi **Operational settings** altında değiştirilebilir.
+v0.3.0 sürümünden itibaren bir yönetici **Settings → Budget limits** bölümünü açabilir, raporlama YAML'ını düzenleyebilir ve **Save Budget limits** seçeneğini kullanabilir. Bütçe önceden etkinleştirilmiş, yapılandırma yüklenmiş ve dosya yazılabilir durumda olmalıdır. Değişiklikler; hacmi, kardinalite gözlemlerini veya geçmişi sıfırlamadan mevcut izleyiciye uygulanır. Hem canlı hem de geçmiş raporlar mevcut sınırları kullanır. Toplanacak öznitelikleri değiştirmek veya bütçeyi etkinleştirip devre dışı bırakmak hâlâ yeniden başlatma gerektirir. Geçmişin saklama süresi **Operational settings** altında değiştirilebilir.
 
 Doğrulama, kaynaklar, satır sınırları ve yönetici API'si için [Canlı bütçe raporlama sınırlarına](configuration.md#live-budget-reporting-limits) bakın.
 

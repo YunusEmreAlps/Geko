@@ -10,7 +10,7 @@ inputs:
     description: Command to run in bash, such as `go test ./...`. Its OpenTelemetry SDK must read the standard OTEL_* variables.
     required: true
   version:
-    description: Geko release to install, such as 0.2.0, or latest.
+    description: Geko release to install, such as 0.3.0, or latest.
     default: latest
   geko-binary:
     description: Path to a geko binary to use instead of installing a release.
@@ -19,10 +19,10 @@ inputs:
     description: "Comment on the pull request when a run records failures (true or false). Needs the pull-requests: write permission."
     default: "true"
   baseline:
-    description: Explicit baseline run.json path, or a run ID in this instance. Requires a binary with compare-runs support.
+    description: Explicit baseline run.json path, or a run ID in this instance. Requires Geko v0.3.0 or later.
     default: ""
   package-evidence:
-    description: "Upload only an integrity-checked strict evidence package instead of raw reports (true or false). Requires evidence commands; not supported by v0.2.0."
+    description: "Upload only an integrity-checked strict evidence package instead of raw reports (true or false). Requires Geko v0.3.0 or later."
     default: "false"
   github-token:
     description: Token for the pull request comment.

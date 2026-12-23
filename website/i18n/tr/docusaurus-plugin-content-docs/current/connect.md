@@ -71,7 +71,7 @@ Bunlar SDK ortam ayarlarıdır; kabuğunuzun ortam değişkeni sözdizimini kull
 
 ## Teslimat kanıtlarını izleyin {#follow-delivery-evidence}
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümlerde **Connect → Delivery diagnostics**, mevcut dört kaynağı bir araya getirir. Açılır bölüm 60 saniyelik bir kontrol başladığında açılır; tanılama kaynaklarından biri okunamasa bile dışa aktarıcı kurulumuna devam edilebilir.
+v0.3.0 sürümünden itibaren **Connect → Delivery diagnostics**, mevcut dört kaynağı bir araya getirir. Açılır bölüm 60 saniyelik bir kontrol başladığında açılır; tanılama kaynaklarından biri okunamasa bile dışa aktarıcı kurulumuna devam edilebilir.
 
 | Aşama | Kanıt ve kapsam | Sonraki adım |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Depolama tanılaması arayüzün sorgu kabul mekanizmasını paylaşır ve 500 m
 
 ## Yakalanan OpenTelemetry bağlamı {#captured-opentelemetry-context}
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümler sınırlandırılmış Span Links verilerini, bayrakları, filtrelenmiş trace durumunu, kaynak/kapsam şema URL'lerini ve üreticinin bildirdiği atılan öğe sayılarını korur. Trace inceleyici, **SDK-reported drops** ile **Geko filtering** bilgilerini ayırır. Bunlar yalnızca alınan span'e ilişkin gözlemlerdir; verinin uçtan uca eksiksiz olduğunu göstermez. Filtrelenmiş öznitelik sayıları, çıkarılan anahtar/değer çiftlerini belirtir; saklanan metin de maskeleme sonucu değiştirilmiş değerler içerebilir. Hiçbir sayaç tüm hassas metnin tespit edildiğini kanıtlamaz. SDK sayaçları, Geko'ya ulaşmadan önce örneklemeyle tamamen elenen trace'leri saymaz.
+v0.3.0 sürümünden itibaren Geko, sınırlandırılmış Span Links verilerini, bayrakları, filtrelenmiş trace durumunu, kaynak/kapsam şema URL'lerini ve üreticinin bildirdiği atılan öğe sayılarını korur. Trace inceleyici, **SDK-reported drops** ile **Geko filtering** bilgilerini ayırır. Bunlar yalnızca alınan span'e ilişkin gözlemlerdir; verinin uçtan uca eksiksiz olduğunu göstermez. Filtrelenmiş öznitelik sayıları, çıkarılan anahtar/değer çiftlerini belirtir; saklanan metin de maskeleme sonucu değiştirilmiş değerler içerebilir. Hiçbir sayaç tüm hassas metnin tespit edildiğini kanıtlamaz. SDK sayaçları, Geko'ya ulaşmadan önce örneklemeyle tamamen elenen trace'leri saymaz.
 
 Mevcut veritabanı kayıtları korunur. Bu kayıtların yeni meta veri alanı varsayılan olarak bilinmiyor değerini alır; bu, atılan öğe sayısının sıfır olduğu anlamına gelmez. Geçersiz/sıfır bağlantı kimlikleri ve span başına 128'i aşan bağlantılar, diğer alanları geçerli olan span atılmadan çıkarılır ve sayılır. Bağlantılar, başvurulan trace'i/span'i açar; hedef örnekleme, ayrı dışa aktarımlar veya saklama politikası nedeniyle bulunmayabilir. Her olayda, üreticinin bildirdiği atılan öznitelik sayısı korunur.
 
@@ -111,7 +111,7 @@ Test edilen protokol matrisi ve bunun nasıl yeniden üretileceği için [SDK/Co
 
 ## Bağımlılık etiketlerini yakalayın {#capture-dependency-labels}
 
-Kaynak derlemesindeki bağımlılık haritası, saklanan span özniteliklerini kullanır.
+v0.3.0 sürümünden itibaren bağımlılık haritası, saklanan span özniteliklerini kullanır.
 Best-effort mod seçili `db.*`/`rpc.*` alanlarını ve HTTP yöntemlerini zaten saklar;
 mesajlaşma sistemi, hedefi veya sunucu adreslerini varsayılan olarak saklamaz.
 Bunlara ihtiyacınız varsa aşağıdaki tam anahtarları mevcut YAML ayarlarınıza

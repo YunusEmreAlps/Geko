@@ -6,7 +6,7 @@ on:
       version:
         description: Published release version without v (must match package manifests)
         required: true
-        default: '0.2.0'
+        default: '0.3.0'
         type: string
 
 permissions:
@@ -156,8 +156,8 @@ jobs:
           [[ "$FAILURES" =~ ^[1-9][0-9]*\+?$ ]]
 
   action-published-tag:
-    name: Published v0.2.0 Action
-    if: inputs.version == '0.2.0'
+    name: Published v0.3.0 Action
+    if: inputs.version == '0.3.0'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -171,9 +171,9 @@ jobs:
         run: python -m pip install -r examples/sdk/python/requirements.txt
       - name: Run the published Action tag through its release installer
         id: geko
-        uses: YunusEmreAlps/geko@v0.2.0
+        uses: YunusEmreAlps/geko@v0.3.0
         with:
-          version: '0.2.0'
+          version: '0.3.0'
           comment: 'false'
           run: python examples/sdk/python/main.py
       - name: Require observed failure evidence from the SDK example

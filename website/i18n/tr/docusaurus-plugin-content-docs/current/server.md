@@ -50,7 +50,7 @@ cp .env.example .env   # set GEKO_DOMAIN, GEKO_ACCESS_TOKEN and GEKO_INGEST_TOKE
 docker compose pull geko && docker compose up -d
 ```
 
-Bu, yayımlanmış `ghcr.io/yunusemrealps/geko` imajını çalıştırır. `0.2.0` gibi bir
+Bu, yayımlanmış `ghcr.io/yunusemrealps/geko` imajını çalıştırır. `0.3.0` gibi bir
 sürümü sabitlemek için `.env` içinde `GEKO_VERSION` ayarlayın veya bunun yerine
 yerel kaynak kodu derlemek için `docker compose up -d --build` çalıştırın.
 

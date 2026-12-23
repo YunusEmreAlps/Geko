@@ -191,7 +191,7 @@ Engineering notes and validation evidence remain in the repository.
 | [Run Geko for a team](https://geko-docs.netlify.app/server/) | Docker with a token, Compose with Caddy, access, ingest, read and triage tokens, roles, sign-in through a proxy, the audit log, token reload |
 | [Recorded agent investigation](https://geko-docs.netlify.app/agent-walkthrough/) | A genuine agent investigation of a deliberate fixture: MCP evidence, source-linked fix and repeated run verification |
 | [Coding agents and test runs](https://geko-docs.netlify.app/agents/) | CLI/MCP access, `geko run`, run comparisons and the GitHub Action |
-| [Offline evidence packages](https://geko-docs.netlify.app/evidence/) | Preview, strict packaging, inspection and comparisons without a live server; source build required |
+| [Offline evidence packages](https://geko-docs.netlify.app/evidence/) | Preview, strict packaging, inspection and comparisons without a live server |
 | [Connect your application](https://geko-docs.netlify.app/connect/) | Delivery diagnostics, ports, OTLP/gRPC, receiver limits |
 | [Configuration and reference](https://geko-docs.netlify.app/configuration/) | Every setting, retention and capacity, privacy modes, upgrades, CLI, JSON API |
 | [Collector Doctor](https://geko-docs.netlify.app/collector-doctor/) | Diagnose Collector pipelines, export failures and queue pressure |

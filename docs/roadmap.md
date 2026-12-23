@@ -516,7 +516,7 @@ release availability must be checked against [the changelog](../CHANGELOG.md).
 | Observed span timing and root comparison | Implemented with bounded, qualified observations; [usage](investigate.md#inspect-observed-span-timing). |
 | Offline evidence packages | Preview, pack, inspect, readable summaries and verified package comparison implemented; [usage](evidence.md). |
 | Archive-backed browser validation | CI wiring implemented and local archived-binary browser run passed; hosted execution is a separate result. |
-| GitHub Action package upload | Implemented in source with strict preview/pack/inspect and no raw fallback; [usage](agents.md#optional-verified-package-source-builds). Hosted delivery remains separate validation. |
+| GitHub Action package upload | Implemented in source with strict preview/pack/inspect and no raw fallback; [usage](agents.md#optional-verified-package). Hosted delivery remains separate validation. |
 | Test-case pilot and case comparison (21–22) | Await a sanitized real producer report and stable case/attempt/trace identities. |
 | Client-attempt timing links and adapter (23/25) | Depend on the producer contract and demonstrated demand. |
 | Platform/project/participant gates | Need actual observations; source tests, agent reviews and synthetic fixtures cannot complete them. |

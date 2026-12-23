@@ -91,11 +91,11 @@ func TestGroupStateLifecycle(t *testing.T) {
 		t.Fatal("accepted reopened as a stored state")
 	}
 
-	// Retention removes states older than the cutoff with the traces.
+	// Retention removes states with the last of the group's traces.
 	if err := store.SetGroupState(ctx, key, investigation.GroupMuted, "", "", received); err != nil {
 		t.Fatal(err)
 	}
-	if err := store.Prune(ctx, received.Add(time.Second)); err != nil {
+	if err := store.Prune(ctx, received.Add(time.Hour)); err != nil {
 		t.Fatal(err)
 	}
 	var states int
@@ -203,5 +203,142 @@ func TestGroupNote(t *testing.T) {
 	}
 	if got := group(); got.Note != "" || got.IssueURL != "" || got.NoteChanged != nil {
 		t.Fatalf("cleared group = %+v", got)
+	}
+}
+
+// Triage belongs to a group for as long as it keeps failing, however long ago
+// someone set it, and is forgotten once the group has been quiet.
+func TestTriageOutlivesRetentionWhileGroupIsActive(t *testing.T) {
+	ctx := t.Context()
+	const retention = 7 * 24 * time.Hour
+	start := time.Unix(1_700_000_000, 0).UTC()
+	for _, state := range []investigation.GroupState{investigation.GroupMuted, investigation.GroupResolved} {
+		t.Run(string(state), func(t *testing.T) {
+			store, err := Open(ctx, filepath.Join(t.TempDir(), "active.db"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer store.Close()
+			if err := store.WriteSpans(ctx, start, []telemetry.Span{failingSpan(1)}); err != nil {
+				t.Fatal(err)
+			}
+			groups := func() []investigation.FailureGroup {
+				t.Helper()
+				result, err := store.FailureGroups(ctx, investigation.FailureFilter{Limit: 10, GroupState: investigation.GroupAll}, nil)
+				if err != nil {
+					t.Fatal(err)
+				}
+				return result.Items
+			}
+			key := groups()[0].Key
+			version, want := "", state
+			if state == investigation.GroupResolved {
+				version = "2.0.0" // Only this version reopens it; the test never sends it.
+			}
+			if err := store.SetGroupState(ctx, key, state, version, "qa", start); err != nil {
+				t.Fatal(err)
+			}
+			if err := store.SetGroupNote(ctx, key, "Known issue", "", "qa", start); err != nil {
+				t.Fatal(err)
+			}
+
+			// One failure every three days keeps the group active for a month.
+			last := start
+			for i := byte(2); i <= 12; i++ {
+				last = last.Add(3 * 24 * time.Hour)
+				if err := store.WriteSpans(ctx, last, []telemetry.Span{failingSpan(i)}); err != nil {
+					t.Fatal(err)
+				}
+				if err := store.Prune(ctx, last.Add(-retention)); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if got := groups(); len(got) != 1 || got[0].State != want || got[0].Note != "Known issue" || got[0].ChangedBy != "qa" {
+				t.Fatalf("active group after a month = %+v", got)
+			}
+
+			// Quiet for the whole retention period: nothing of it is left.
+			if err := store.Prune(ctx, last.Add(time.Second)); err != nil {
+				t.Fatal(err)
+			}
+			if err := store.WriteSpans(ctx, last.Add(retention), []telemetry.Span{failingSpan(99)}); err != nil {
+				t.Fatal(err)
+			}
+			if got := groups(); len(got) != 1 || got[0].State != investigation.GroupOpen || got[0].Note != "" {
+				t.Fatalf("group after a quiet period = %+v", got)
+			}
+		})
+	}
+}
+
+// triagedStore holds one muted and noted group last received at the time it
+// returns; states reports how many states and notes remain.
+func triagedStore(t *testing.T) (store *Store, received time.Time, states func() int) {
+	t.Helper()
+	store, err := Open(t.Context(), filepath.Join(t.TempDir(), "triaged.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	start := time.Unix(1_700_000_000, 0).UTC()
+	received = start.Add(6 * 24 * time.Hour)
+	for i, at := range []time.Time{start, received} {
+		if err := store.WriteSpans(t.Context(), at, []telemetry.Span{failingSpan(byte(i + 1))}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	groups, err := store.FailureGroups(t.Context(), investigation.FailureFilter{Limit: 1}, nil)
+	if err != nil || len(groups.Items) != 1 {
+		t.Fatalf("groups = %+v, %v", groups, err)
+	}
+	key := groups.Items[0].Key
+	if err := store.SetGroupState(t.Context(), key, investigation.GroupMuted, "", "", start); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.SetGroupNote(t.Context(), key, "Known issue", "", "", start); err != nil {
+		t.Fatal(err)
+	}
+	return store, received, func() (count int) {
+		t.Helper()
+		if err := store.read.QueryRowContext(t.Context(), "SELECT (SELECT count(*) FROM group_states)+(SELECT count(*) FROM group_notes)").Scan(&count); err != nil {
+			t.Fatal(err)
+		}
+		return count
+	}
+}
+
+// A full database evicts traces well before retention would.
+func TestTriageOutlivesEvictedTraces(t *testing.T) {
+	store, received, states := triagedStore(t)
+	if err := store.Prune(t.Context(), received.Add(-7*24*time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.db.ExecContext(t.Context(), "DELETE FROM traces"); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.Prune(t.Context(), received.Add(-time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if got := states(); got != 2 {
+		t.Fatalf("%d of 2 kept for a group received within retention", got)
+	}
+	if err := store.Prune(t.Context(), received.Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	if got := states(); got != 0 {
+		t.Fatalf("%d kept for a group quiet for the whole retention period", got)
+	}
+}
+
+func TestTriageOutlivesRetentionOfPinnedTrace(t *testing.T) {
+	store, received, states := triagedStore(t)
+	if err := store.SetTracePin(t.Context(), telemetry.TraceID{1}, true, "", received); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.Prune(t.Context(), received.Add(30*24*time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if got := states(); got != 2 {
+		t.Fatalf("%d of 2 kept while a pinned trace still shows the group", got)
 	}
 }

@@ -16,7 +16,7 @@ varsayılan, YAML veya ortam.
 
 ## Canlı ayarlar {#live-settings}
 
-v0.2.0 sonrasında kaynak koddan derlenen sürümlerde yöneticiler, **Settings → Live settings**
+v0.3.0 sürümünden itibaren yöneticiler, **Settings → Live settings**
 altından **Trace link URL** ve **Link name** alanlarını değiştirebilir.
 **Save and apply**, değişiklikleri yüklenmiş YAML dosyasına kaydeder; sonraki
 trace sayfası isteklerinde bağlantılar yeniden başlatma gerektirmeden güncellenir. Bağlantıyı kapatmak için iki alanı
@@ -335,9 +335,10 @@ Göreli `GEKO_DB_PATH`, çalışma dizinine göre çözümlenir.
   dahildir ve başlangıçtan sonraki ilk dışa aktarımdan önce de dışa aktarım gibi
   kontrol edilir. Dosya doluysa ve yeniden kullanılabilir sayfa yoksa bunlardan
   birini ayarlamak aynı kapasite hatasıyla başarısız olur; notu temizleme veya
-  grubu yeniden açma işlemleri bu sınıra takılmaz. Kayıtlı trace'i olmayan grupların notları
-  ve durumları korunur; böylece çözülmüş veya sessize alınmış bir grup tekrar
-  oluştuğunda durumunu korur. Bu not ve durum kayıtları da saklama süresi dolunca silinir.
+  grubu yeniden açma işlemleri bu sınıra takılmaz. Notlar ve durumlar, grubun
+  kayıtlı trace'i olduğu sürece ve grup saklama süresi boyunca hiç trace almayana kadar
+  korunur; böylece çözülmüş veya sessize alınmış bir grup, trace'leri kapasite nedeniyle
+  silinmiş olsa bile tekrar oluştuğunda durumunu korur.
 - WAL ve paylaşılan bellek dosyaları sınırın dışında yer kullanır. Ana dosyayı
   küçültmek için sunucuyu durdurup `geko compact` çalıştırın. `geko doctor`,
   her dosyanın boyutunu ve yeniden kullanılabilir sayfaları raporlar.
@@ -420,8 +421,8 @@ kardinalitesini izlemek için [Telemetri Bütçesi](telemetry-budget.md) sayfala
 | `geko backup <file>` | Sunucu çalışırken veritabanının tutarlı kopyasını yeni dosyaya yazar. |
 | `geko run -- <command>` | Dışa aktarıcıları Geko'ya yönlendirerek bir komut çalıştırır, ardından bu çalıştırmaya ait hataları listeler. Bkz. [Test çalıştırmasını kontrol etme](agents.md#check-a-test-run). |
 | `geko version` | Derleme bilgilerini yazdırır. |
-| `geko compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE` | Kimlikler, anlık görüntü dosyaları veya doğrulanmış paket dizinlerinden gözlemlenen çalıştırma gruplarını yerelde veya `--server` ile karşılaştırır; `--json` yapılandırılmış sonuç döndürür. Henüz yayımlanmadı; bkz. [İki çalıştırmayı karşılaştırma](agents.md#compare-two-runs). |
-| `geko evidence preview\|pack\|inspect --from DIR` | Çevrimdışı çalıştırma raporu paketi hazırlar veya doğrular; pack için `--out NEW_DIR` gerekir. Henüz yayımlanmadı; bkz. [Çevrimdışı kanıt paketleri](evidence.md). |
+| `geko compare-runs --baseline ID_FILE_OR_PACKAGE --candidate ID_FILE_OR_PACKAGE` | Kimlikler, anlık görüntü dosyaları veya doğrulanmış paket dizinlerinden gözlemlenen çalıştırma gruplarını yerelde veya `--server` ile karşılaştırır; `--json` yapılandırılmış sonuç döndürür. v0.3.0 ve sonrasında; bkz. [İki çalıştırmayı karşılaştırma](agents.md#compare-two-runs). |
+| `geko evidence preview\|pack\|inspect --from DIR` | Çevrimdışı çalıştırma raporu paketi hazırlar veya doğrular; pack için `--out NEW_DIR` gerekir. v0.3.0 ve sonrasında; bkz. [Çevrimdışı kanıt paketleri](evidence.md). |
 
 Arayüzdeki verilere, arayüz dinleyicisi üzerinden JSON olarak da erişilebilir.
 `dashboard_addr` ayarlanmadığında bu, ortak HTTP dinleyicisidir:

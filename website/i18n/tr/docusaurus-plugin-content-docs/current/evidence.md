@@ -3,8 +3,7 @@
 Toplanan çalıştırma kanıtlarını çalışan bir Geko örneği olmadan paylaşın.
 [Dokümantasyon dizini](README.md).
 
-**Henüz yayımlanmamış, kaynak kodda bulunan özellik:** Yerel kaynak koddan derleyin;
-bu komutlar v0.2.0'da bulunmaz. `geko run --report after -- <your test command>`
+Bu komutlar v0.3.0 veya sonrasını gerektirir. `geko run --report after -- <your test command>`
 tamamlandıktan sonra:
 
 ```sh
@@ -98,12 +97,12 @@ ilişkisini geri yüklemez. Trace referansları mevcut arayüzde kullanılamayab
 
 ## GitHub Action ile paylaşma {#github-action-handoff}
 
-Action'ın kaynak kod sürümünde `package-evidence: "true"` ile aynı katı
+v0.3.0 sürümünden itibaren Action'da `package-evidence: "true"` ile aynı katı
 maskeleme ve preview/pack/inspect akışını kullanabilirsiniz. Yalnızca doğrulanmış
 paket yüklenebilir; paket alınamazsa ham raporlara dönülmez ve test komutunun
 çıkış kodu değişmez. Varsayılan davranış, mevcut ham rapor artifact'ini yüklemektir.
-Hem Action hem de Geko sürümü bu özelliği desteklemelidir; v0.2.0'da bulunmaz.
-[Action yapılandırmasını ve çıktıların anlamını](agents.md#optional-verified-package-source-builds) inceleyin.
+Hem Action etiketi hem de Geko sürümü v0.3.0 veya sonrası olmalıdır.
+[Action yapılandırmasını ve çıktıların anlamını](agents.md#optional-verified-package) inceleyin.
 Paket bütünlüğü gizliliği doğrulamaz; bu seçenek mevcut iş özetini, PR yorumunu
 veya komut günlüklerini maskelemez.
 

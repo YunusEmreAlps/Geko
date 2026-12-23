@@ -148,7 +148,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: YunusEmreAlps/geko@v0.2.0
+      - uses: YunusEmreAlps/geko@v0.3.0
         with:
           run: go test ./...
 ```
@@ -175,16 +175,14 @@ içeren PR yorumunun oluşturulmaması sonucunu doğurur. Alt süreç komutunun 
 kodunu korur. Rapor her telemetri değerini kod olarak alıntılar; böylece
 istisna mesajına yerleştirilmiş bir kullanıcı etiketi, bağlantı veya görsel düz metin olarak kalır.
 
-### İsteğe bağlı doğrulanmış paket (kaynak koddan derlenen sürümler) {#optional-verified-package-source-builds}
+### İsteğe bağlı doğrulanmış paket {#optional-verified-package}
 
-**Henüz yayımlanmamış özellik:** hem Action kaynak kodu hem de Geko sürümü kanıt
-komutlarını desteklemelidir; v0.2.0 bu seçeneği desteklemez. Örneğin, kaynak koddan
-derlenmiş `./bin/geko` dosyasının bulunduğu bir Geko deposunda:
+v0.3.0 sürümünden itibaren Action, ham raporlar yerine doğrulanmış bir paket
+yükleyebilir. Hem Action etiketi hem de Geko sürümü v0.3.0 veya sonrası olmalıdır:
 
 ```yaml
-- uses: ./
+- uses: YunusEmreAlps/geko@v0.3.0
   with:
-    geko-binary: ./bin/geko
     run: go test ./...
     package-evidence: "true"
     comment: "false"
@@ -213,14 +211,12 @@ Bunları ayrıca inceleyin ve [paketlerin gizlilik sınırlarını](evidence.md)
 Boyut ve içerik sınırları belirlenmiş çalıştırma raporlarını paylaşmak için `geko evidence preview`,
 `pack` ve `inspect` kullanın. Komutlar, sınırlar, maskeleme, inceleme ve paket
 karşılaştırması için [Çevrimdışı kanıt paketleri](evidence.md) sayfasına bakın.
-Bu komutlar kaynak koddan derlenen sürüm gerektirir; v0.2.0 içinde bulunmazlar.
+Bu komutlar v0.3.0 veya sonrasını gerektirir.
 
 ## İki çalıştırmayı karşılaştırma {#compare-two-runs}
 
-**Henüz yayımlanmamış, kaynak kodda bulunan özellik:** Aşağıdaki komutlar ve
-`baseline` Action girdisi yerel kaynak koddan derlenen sürümü gerektirir; v0.2.0 içinde
-bulunmazlar. Yayımlanmış Action'ı `baseline` olmadan kullanmaya devam edin veya
-yeni derlenmiş bir `geko-binary` sağlayın.
+Aşağıdaki komutlar ve `baseline` Action girdisi için hem Action etiketi hem de Geko
+sürümü v0.3.0 veya sonrası olmalıdır.
 
 ```sh
 geko run --report before -- <your test command>
@@ -291,15 +287,14 @@ verilerle sınırlı olduğu uyarısı gösterilir.
 
 ### CI referansını açıkça belirtme {#explicit-ci-baseline}
 
-Geko'yu yerel kaynak koddan derleyin ve iş akışınızın indirdiği veya önceki bir
-adımdan kopyaladığınız referans `run.json` dosyasını sağlayın. Geko başka bir PR'ın
+İş akışınızın indirdiği veya önceki bir adımdan kopyaladığınız referans `run.json`
+dosyasını sağlayın. Geko başka bir PR'ın
 çıktılarını otomatik seçmez veya indirmez:
 
 ```yaml
-- uses: ./
+- uses: YunusEmreAlps/geko@v0.3.0
   id: evidence
   with:
-    geko-binary: ./bin/geko
     run: npm test
     baseline: ./baseline/run.json
     comment: "false"

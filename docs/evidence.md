@@ -2,8 +2,7 @@
 
 Share captured run evidence without a running Geko instance. [Documentation index](README.md).
 
-**Unreleased source feature:** build from this checkout; these commands are not
-in v0.2.0. After `geko run --report after -- <your test command>` finishes:
+These commands require v0.3.0 or later. After `geko run --report after -- <your test command>` finishes:
 
 ```sh
 geko evidence preview --from after --json
@@ -89,12 +88,12 @@ membership. Trace citations can be unavailable in the current dashboard.
 
 ## GitHub Action handoff
 
-The source Action can opt into the same strict preview/pack/inspect workflow
+From v0.3.0, the Action can opt into the same strict preview/pack/inspect workflow
 with `package-evidence: "true"`. Only a verified package is eligible for upload;
 unavailable packaging has no raw-report fallback and does not replace the test
 command's exit code. The default remains the existing raw-report artifact.
-Both the Action and binary must support the feature; it is not in v0.2.0.
-See [Action configuration and output guarantees](agents.md#optional-verified-package-source-builds).
+Both the Action tag and the binary must be v0.3.0 or later.
+See [Action configuration and output guarantees](agents.md#optional-verified-package).
 Package integrity does not verify privacy; this option does not redact the
 existing job summary, PR comment or command logs.
 

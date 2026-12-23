@@ -174,6 +174,8 @@ func (t *trace) span(parent int, s service, kind telemetry.SpanKind, name string
 		},
 		Scope:      telemetry.Scope{Name: "io.opentelemetry." + s.language},
 		Attributes: attributes,
+		// These spans skip the receiver, which would set this.
+		OTel: telemetry.Metadata{Present: true},
 	}
 	if parent >= 0 {
 		span.ParentID = t.spans[parent].ID

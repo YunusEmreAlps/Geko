@@ -124,3 +124,37 @@ func TestSchema18UpgradeBudgetsLossesWithoutDiscardingCounts(t *testing.T) {
 		t.Fatalf("migration discarded historical counts: memberships=%d global=%d", total, usage.EvictedTraces)
 	}
 }
+
+func TestSchema22UpgradeKeepsTriageUntilRetention(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "triage22.db")
+	legacy, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer legacy.Close()
+	for _, statement := range append(migrations[:22:22],
+		"INSERT INTO group_states (group_key,state,changed_ns) VALUES ('[]','muted',2000)",
+		"INSERT INTO group_notes (group_key,note,changed_ns) VALUES ('[]','Known issue',2000)",
+		fmt.Sprintf("PRAGMA application_id=%d; PRAGMA user_version=22;", applicationID)) {
+		if _, err := legacy.ExecContext(t.Context(), statement); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := legacy.Close(); err != nil {
+		t.Fatal(err)
+	}
+	store, err := Open(t.Context(), path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	for _, step := range []struct{ cutoff, want int64 }{{2000, 2}, {2001, 0}} {
+		if err := store.Prune(t.Context(), time.Unix(0, step.cutoff)); err != nil {
+			t.Fatal(err)
+		}
+		var kept int64
+		if err := store.read.QueryRowContext(t.Context(), "SELECT (SELECT count(*) FROM group_states)+(SELECT count(*) FROM group_notes)").Scan(&kept); err != nil || kept != step.want {
+			t.Fatalf("cutoff %d kept %d rows, want %d: %v", step.cutoff, kept, step.want, err)
+		}
+	}
+}

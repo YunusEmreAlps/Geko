@@ -52,14 +52,8 @@ func (s *Store) Prune(ctx context.Context, cutoff time.Time) error {
 		}
 	}
 
-	for _, table := range []string{"group_states", "group_notes"} {
-		result, err := s.db.ExecContext(ctx, "DELETE FROM "+table+" WHERE changed_ns < ?", cutoff.UnixNano())
-		if err != nil {
-			return fmt.Errorf("expire %s: %w", table, err)
-		}
-		if deleted, err := result.RowsAffected(); err == nil && deleted > 0 {
-			s.revision.Add(1)
-		}
+	if err := s.pruneTriage(ctx, cutoff); err != nil {
+		return err
 	}
 
 	if !removed {

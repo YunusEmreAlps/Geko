@@ -94,7 +94,7 @@ limits, and the receiver counters shown in Settings.
 
 ## Follow delivery evidence
 
-In source builds after v0.2.0, **Connect → Delivery diagnostics** brings four
+From v0.3.0, **Connect → Delivery diagnostics** brings four
 existing sources together. The disclosure opens when a 60-second check starts;
 exporter setup remains available even if one diagnostic source cannot be read.
 
@@ -124,7 +124,7 @@ commands retain their behavior.
 
 ## Captured OpenTelemetry context
 
-Source builds after v0.2.0 preserve bounded Span Links, flags, filtered trace
+From v0.3.0, Geko preserves bounded Span Links, flags, filtered trace
 state, resource/scope schema URLs and producer-reported dropped counts. The
 trace inspector separates **SDK-reported drops** from **Geko filtering**. These
 are observations of this received span, not an end-to-end completeness claim.
@@ -178,7 +178,7 @@ protocol matrix and how to reproduce it.
 
 ## Capture dependency labels
 
-The source-build dependency map reuses retained span attributes. Best-effort
+From v0.3.0, the dependency map reuses retained span attributes. Best-effort
 capture already includes selected `db.*`/`rpc.*` fields and HTTP methods; it does
 not retain messaging system/destination or server addresses by default. To opt
 in, merge these exact keys into your existing YAML and restart Geko:
